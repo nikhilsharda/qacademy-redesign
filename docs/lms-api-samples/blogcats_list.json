@@ -1,0 +1,23 @@
+{
+ "_request": "GET https://learnqacdstg.wpenginepowered.com/wp-json/lmscourses/v2/blog-categories",
+ "_full_response_bytes": 990,
+ "_captured": "2026-11-28",
+ "response": [
+  {
+   "id": 65,
+   "name": "Artificial Intelligence",
+   "slug": "artificial-intelligence"
+  },
+  {
+   "id": 76,
+   "name": "AWS",
+   "slug": "aws"
+  },
+  {
+   "id": 66,
+   "name": "Big Data",
+   "slug": "big-data"
+  },
+  "... 13 more items"
+ ]
+}

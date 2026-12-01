@@ -1,0 +1,13 @@
+{
+ "_request": "GET https://learnqacdstg.wpenginepowered.com/wp-json/lmscourses/v2/view-blog-details?id=<post_name>&time=<ms>",
+ "_full_response_bytes": 13200,
+ "_captured": "2026-11-28",
+ "response": {
+  "id": "9641",
+  "title": "Why Continuous Learning Is the Key to Long-Term Success in the IT Industry ",
+  "content": "<!-- wp:paragraph -->\n<p>A software developer can know the programming language they learned five years ago extremely well and still find that their career has ... [12343 chars]",
+  "image": null,
+  "date": "August 26, 2026",
+  "post_name": "why-continuous-learning-is-the-key-to-long-term-success-in-the-it-industry"
+ }
+}

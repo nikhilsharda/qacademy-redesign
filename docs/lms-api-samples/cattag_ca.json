@@ -1,0 +1,129 @@
+{
+ "_request": "GET https://learn.qacademy.tech/wp-json/lmscourses/v2/category-tag-courses?time=<ms>",
+ "_full_response_bytes": 3282874,
+ "_captured": "2026-11-28",
+ "response": [
+  {
+   "id": 46,
+   "count": 43,
+   "description": "Courses designed for corporate... [355 chars]",
+   "link": "https://learn.qacademy.tech/co... [86 chars]",
+   "name": "Corporate",
+   "slug": "corporate",
+   "taxonomy": "course-category",
+   "parent": 0,
+   "meta": [],
+   "_links": {
+    "self": [
+     {
+      "href": "https://learn.qacademy.tech/wp... [60 chars]",
+      "targetHints": {
+       "allow": [
+        "GET"
+       ]
+      }
+     }
+    ],
+    "collection": [
+     {
+      "href": "https://learn.qacademy.tech/wp... [57 chars]"
+     }
+    ],
+    "about": [
+     {
+      "href": "https://learn.qacademy.tech/wp... [68 chars]"
+     }
+    ],
+    "wp:post_type": [
+     {
+      "href": "https://learn.qacademy.tech/wp... [68 chars]"
+     }
+    ],
+    "curies": [
+     {
+      "name": "wp",
+      "href": "https://api.w.org/{rel}",
+      "templated": true
+     }
+    ]
+   },
+   "courses": [
+    {
+     "ID": 8394,
+     "post_author": "3055",
+     "post_date": "2025-08-21 15:02:56",
+     "post_date_gmt": "2025-08-21 09:32:56",
+     "post_content": "<ul>\r\n \t<li data-start=\"68\" da... [1268 chars]",
+     "post_title": "Personal Financial Services",
+     "post_excerpt": "",
+     "post_status": "publish",
+     "comment_status": "closed",
+     "ping_status": "closed",
+     "post_password": "",
+     "post_name": "per_fin_serv",
+     "to_ping": "",
+     "pinged": "",
+     "post_modified": "2026-06-03 23:46:00",
+     "post_modified_gmt": "2026-06-03 18:16:00",
+     "post_content_filtered": "",
+     "post_parent": 0,
+     "guid": "https://learn.qacademy.tech/?p... [58 chars]",
+     "menu_order": 0,
+     "post_type": "courses",
+     "post_mime_type": "",
+     "comment_count": "0",
+     "filter": "raw",
+     "course_level": "expert",
+     "course_duration": {
+      "hours": 75,
+      "minutes": 0,
+      "seconds": 0
+     },
+     "course_price_type": "paid",
+     "course_requirements": [
+      "Laptop with good internet"
+     ],
+     "course_target_audience": "Financial professionals such a... [289 chars]",
+     "course_settings": {
+      "maximum_students": 0,
+      "content_drip_type": "unlock_by_date"
+     },
+     "course_material_includes": [
+      "Live hands-on sessions",
+      "... 5 more items"
+     ],
+     "course_tutor_enable_qa": "yes",
+     "course_is_public_course": "no",
+     "course_benefits": [
+      "1. Determine effective approac... [106 chars]",
+      "... 5 more items"
+     ],
+     "course_started": "1755788708",
+     "course_certificate_template": "none",
+     "video": {
+      "source": "youtube",
+      "source_video_id": "",
+      "poster": "",
+      "source_external_url": "",
+      "source_shortcode": "",
+      "source_youtube": "https://youtu.be/B51eeV0Kso0",
+      "source_vimeo": "",
+      "source_embedded": ""
+     },
+     "images": [
+      {
+       "ID": 8629,
+       "post_author": "3055",
+       "post_date": "2025-10-14 19:42:13",
+       "post_date_gmt": "2025-10-14 14:12:13",
+       "post_content": "",
+       "post_title": "1708945824",
+       "post_excerpt": "",
+       "post_status": "inherit",
+       "comment_status": "open",
+       "ping_status": "closed",
+       "post_password": "",
+       "post_name": "1708945824",
+       "to_ping": "",
+   
+... [truncated at ~3.4 KB, not valid JSON past this point]

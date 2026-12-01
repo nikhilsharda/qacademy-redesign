@@ -1,0 +1,47 @@
+// Scroll-driven stacking cards. Adapted from "Stacking Cards" on 21st.dev
+// (https://21st.dev/@danielpetho/components/stacking-cards, author Khoa Phan), built with Motion.
+import { createContext, useContext, useRef, type HTMLAttributes, type PropsWithChildren } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue, type UseScrollOptions } from 'motion/react'
+
+type Ctx = { progress: MotionValue<number>; scaleMultiplier?: number; totalCards: number }
+const StackingCardsContext = createContext<Ctx | null>(null)
+
+interface StackingCardsProps extends PropsWithChildren, HTMLAttributes<HTMLDivElement> {
+  scrollOptions?: UseScrollOptions
+  scaleMultiplier?: number
+  totalCards: number
+}
+
+export default function StackingCards({ children, className, scrollOptions, scaleMultiplier, totalCards, ...props }: StackingCardsProps) {
+  const targetRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ offset: ['start start', 'end end'], ...scrollOptions, target: targetRef })
+  return (
+    <StackingCardsContext.Provider value={{ progress: scrollYProgress, scaleMultiplier, totalCards }}>
+      <div className={className} ref={targetRef} {...props}>
+        {children}
+      </div>
+    </StackingCardsContext.Provider>
+  )
+}
+
+interface StackingCardItemProps extends HTMLAttributes<HTMLDivElement>, PropsWithChildren {
+  index: number
+  topPosition?: string
+}
+
+export function StackingCardItem({ index, topPosition, className = '', children, ...props }: StackingCardItemProps) {
+  const ctx = useContext(StackingCardsContext)
+  if (!ctx) throw new Error('StackingCardItem must be used within StackingCards')
+  const reduce = useReducedMotion()
+  const { progress, scaleMultiplier, totalCards } = ctx
+  const scaleTo = 1 - (totalCards - index) * (scaleMultiplier ?? 0.03)
+  const scale = useTransform(progress, [index * (1 / totalCards), 1], [1, scaleTo])
+  const top = topPosition ?? `${5 + index * 3}%`
+  return (
+    <div className={`sticky top-0 h-full ${className}`} {...props}>
+      <motion.div className="relative h-full origin-top" style={{ top, scale: reduce ? 1 : scale }}>
+        {children}
+      </motion.div>
+    </div>
+  )
+}

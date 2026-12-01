@@ -1,0 +1,109 @@
+{
+ "_request": "GET https://learn.qacademy.tech/wp-json/lmscourses/v2/courses?id=0&course_category=0&course_tag=0",
+ "_full_response_bytes": 3994483,
+ "_captured": "2026-11-28",
+ "response": [
+  {
+   "ID": 10914,
+   "post_author": "3120",
+   "post_date": "2026-08-28 16:51:06",
+   "post_date_gmt": "2026-08-28 11:21:06",
+   "post_content": "<ul>\r\n \t<li>The <strong data-start=\"4\" data-end=\"46\">Portfolio Management Techniques (PMT)</strong> course provides advanced knowledge and practical skills for ... [1542 chars]",
+   "post_title": "Portfolio Management Techniques",
+   "post_excerpt": "",
+   "post_status": "publish",
+   "comment_status": "closed",
+   "ping_status": "closed",
+   "post_password": "",
+   "post_name": "pmt",
+   "to_ping": "",
+   "pinged": "",
+   "post_modified": "2026-08-28 16:57:06",
+   "post_modified_gmt": "2026-08-28 11:27:06",
+   "post_content_filtered": "",
+   "post_parent": 0,
+   "guid": "https://learn.qacademy.tech/?post_type=courses&#038;p=10914",
+   "menu_order": 0,
+   "post_type": "courses",
+   "post_mime_type": "",
+   "comment_count": "0",
+   "filter": "raw",
+   "course_level": "intermediate",
+   "course_duration": {
+    "hours": 90,
+    "minutes": 0,
+    "seconds": 0
+   },
+   "course_price_type": "paid",
+   "course_requirements": [
+    "Laptop with good internet speed"
+   ],
+   "course_target_audience": "",
+   "course_settings": {
+    "maximum_students": 0,
+    "content_drip_type": "unlock_by_date"
+   },
+   "course_material_includes": [
+    ""
+   ],
+   "course_tutor_enable_qa": "yes",
+   "course_is_public_course": "no",
+   "course_benefits": [
+    "Details on the new investment product development process",
+    "... 9 more items"
+   ],
+   "course_started": "",
+   "course_certificate_template": "",
+   "video": {
+    "source": "-1",
+    "source_video_id": "",
+    "poster": "",
+    "source_external_url": "",
+    "source_shortcode": "",
+    "source_youtube": "",
+    "source_vimeo": "",
+    "source_embedded": ""
+   },
+   "images": [
+    {
+     "ID": 10915,
+     "post_author": "3120",
+     "post_date": "2026-08-28 16:49:25",
+     "post_date_gmt": "2026-08-28 11:19:25",
+     "post_content": "",
+     "post_title": "Portfolio Management Techniques_CourseCover",
+     "post_excerpt": "",
+     "post_status": "inherit",
+     "comment_status": "open",
+     "ping_status": "closed",
+     "post_password": "",
+     "post_name": "portfolio-management-techniques_coursecover",
+     "to_ping": "",
+     "pinged": "",
+     "post_modified": "2026-08-28 16:49:25",
+     "post_modified_gmt": "2026-08-28 11:19:25",
+     "post_content_filtered": "",
+     "post_parent": 0,
+     "guid": "https://learn.qacademy.tech/wp-content/uploads/2026/08/Portfolio-Management-Techniques_CourseCover.png",
+     "menu_order": 0,
+     "post_type": "attachment",
+     "post_mime_type": "image/png",
+     "comment_count": "0",
+     "filter": "raw"
+    }
+   ],
+   "topics": [],
+   "pdfs": [],
+   "sale_price": "",
+   "price": "",
+   "regular_price": "1100",
+   "product_id": "10916",
+   "categories": [],
+   "cat_ids": [],
+   "category_names": "",
+   "tags": [],
+   "tag_ids": []
+  },
+  "... 195 more items"
+ ]
+}

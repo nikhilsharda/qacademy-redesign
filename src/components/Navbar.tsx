@@ -1,0 +1,328 @@
+import { IMG } from '../lib/images'
+// Adapted from the 21st.dev "Mega Menu Navbar" (anelkabag/navbar2):
+// same animated shared dropdown and mobile slide-down, rebuilt for react-router,
+// Phosphor icons, Q Academy content and the site's design tokens.
+import { useEffect, useMemo, useRef, useState } from 'react'
+import CiroTicker from './CiroTicker'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { CaretDown, List, X, ArrowRight, MagnifyingGlass, SignIn, ShoppingCart } from '@phosphor-icons/react'
+import { useCart } from '../lib/cart'
+import { STUDENT_LOGIN } from '../lib/lms'
+import { useCatalog, type Category } from '../lib/catalog'
+import { CIRO_LABEL } from '../data/ciro'
+
+type MegaLink = { label: string; to: string; note?: string }
+type Mega = { columns: { heading: string; links: MegaLink[] }[]; image: { src: string; alt: string; caption: string; to: string } }
+
+function buildMenus(CATALOG: Category[]): Record<string, Mega> {
+const half = Math.ceil(CATALOG.length / 2)
+const subjectLinks = CATALOG.map((c) => ({ label: c.category, to: `/courses/subject/${c.slug}` }))
+
+return {
+  'Finance & CIRO': {
+    columns: [
+      {
+        heading: 'Learning paths',
+        links: [
+          { label: 'Retail Banking', to: '/ciro#retail-banking' },
+          { label: 'Financial Planning and Insurance', to: '/ciro#planning' },
+          { label: `All ${CIRO_LABEL} courses`, to: '/ciro' },
+        ],
+      },
+      {
+        heading: 'Tools and teams',
+        links: [
+          { label: 'CE course finder', to: '/ciro#finder' },
+          { label: 'For firms and branches', to: '/ciro#firms' },
+          { label: 'More banking and finance courses', to: '/courses/subject/finance' },
+        ],
+      },
+    ],
+    image: { src: IMG.finance, alt: 'An advisor reviewing a financial plan with a colleague', caption: `${CIRO_LABEL} courses`, to: '/ciro' },
+  },
+  Courses: {
+    columns: [
+      { heading: 'Subject areas', links: subjectLinks.slice(0, half) },
+      { heading: ' ', links: subjectLinks.slice(half) },
+      {
+        heading: 'By accreditation body',
+        links: [
+          { label: 'CIRO (finance CE)', to: '/ciro' },
+          ...(['Microsoft', 'AWS', 'CompTIA', 'EC-Council', '(ISC)²'] as const).map((b) => ({ label: b, to: `/courses?body=${encodeURIComponent(b)}` })),
+        ],
+      },
+    ],
+    image: { src: IMG.it, alt: 'A learner working through a coding exercise', caption: 'Browse all courses', to: '/courses' },
+  },
+  'Who we train': {
+    columns: [
+      {
+        heading: 'Audiences',
+        links: [
+          { label: 'Individuals', to: '/for-individuals' },
+          { label: 'Employers and government', to: '/for-corporate' },
+          { label: 'Universities and colleges', to: '/for-universities-colleges' },
+          { label: 'Finance professionals', to: '/finance' },
+        ],
+      },
+      {
+        heading: 'Ways to learn',
+        links: [
+          { label: 'Self-paced courses', to: '/courses?collection=Self%20Paced' },
+          { label: 'Trending programs', to: '/courses?collection=Trending' },
+          { label: `${CIRO_LABEL} courses`, to: '/ciro' },
+          { label: 'Self-paced or live online', to: '/for-corporate#formats' },
+        ],
+      },
+    ],
+    image: { src: IMG.hero, alt: 'An instructor leading a small group session', caption: 'Live training for teams across Canada', to: '/for-corporate' },
+  },
+  About: {
+    columns: [
+      {
+        heading: 'Company',
+        links: [
+          { label: 'About us', to: '/about-us' },
+          { label: 'Our instructors', to: '/instructors' },
+          { label: 'Life at Q Academy', to: '/life-at-qacademy' },
+          { label: 'How to enrol', to: '/how-to-enrol' },
+          { label: 'FAQ', to: '/faq' },
+        ],
+      },
+      {
+        heading: 'Resources',
+        links: [
+                  { label: 'Become an instructor', to: '/become-an-instructor' },
+          { label: 'Become a partner', to: '/become-a-partner' },
+          { label: 'Contact us', to: '/contact-us' },
+        ],
+      },
+    ],
+    image: { src: '/media/site/life-at-qacademy-hero-team.jpg', alt: 'The Q Academy team', caption: 'Good questions built this place', to: '/life-at-qacademy' },
+  },
+}
+}
+
+const NAV = [
+  { label: 'Finance & CIRO', menu: true },
+  { label: 'Courses', menu: true },
+  { label: 'Who we train', menu: true },
+  { label: 'About', menu: true },
+  { label: 'Contact', to: '/contact-us' },
+] as const
+
+export default function Navbar() {
+  const [open, setOpen] = useState<string | null>(null)
+  const [mobile, setMobile] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  const location = useLocation()
+  const reduce = useReducedMotion()
+  const ease = [0.22, 1, 0.36, 1] as const
+
+  useEffect(() => {
+    setOpen(null)
+    setMobile(false)
+  }, [location.pathname, location.hash])
+
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && setOpen(null)
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null)
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  const { CATALOG } = useCatalog()
+  const MENUS = useMemo(() => buildMenus(CATALOG), [CATALOG])
+  const active = open ? MENUS[open] : null
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-4">
+      <div ref={ref} className="mx-auto w-full max-w-7xl">
+        <motion.div
+          layout={!reduce}
+          transition={{ duration: 0.35, ease }}
+          className="soft-shadow overflow-hidden rounded-2xl border border-line bg-surface/95 backdrop-blur-md"
+        >
+          <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
+            <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Q Academy home">
+              <img src={IMG.logo} alt="" width={44} height={33} className="h-8 w-auto" />
+              <span className="text-[17px] font-semibold tracking-tight">Q Academy</span>
+            </Link>
+
+            <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+              {NAV.map((item) =>
+                'menu' in item ? (
+                  <button
+                    key={item.label}
+                    onClick={() => setOpen((c) => (c === item.label ? null : item.label))}
+                    aria-expanded={open === item.label}
+                    className={`flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full px-3 text-[15px] font-medium transition-colors xl:px-3.5 ${
+                      open === item.label ? 'bg-surface-2 text-ink' : 'text-ink-2 hover:bg-surface-2 hover:text-ink'
+                    }`}
+                  >
+                    {item.label}
+                    <CaretDown size={14} weight="bold" className={`transition-transform duration-300 ${open === item.label ? 'rotate-180' : ''}`} />
+                  </button>
+                ) : (
+                  <NavLink
+                    key={item.label}
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-[15px] font-medium transition-colors xl:px-3.5 ${
+                        isActive ? 'text-ink' : 'text-ink-2 hover:bg-surface-2 hover:text-ink'
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                ),
+              )}
+            </nav>
+
+            <div className="hidden shrink-0 items-center gap-1 lg:flex">
+              <Link to="/courses?search=1" aria-label="Search courses" className="hidden size-11 items-center justify-center rounded-full text-ink-2 hover:bg-surface-2 hover:text-ink xl:flex">
+                <MagnifyingGlass size={20} />
+              </Link>
+              <CartLink />
+              <a href={STUDENT_LOGIN} aria-label="Student log in" title="Student log in" className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-[15px] font-medium text-ink-2 hover:bg-surface-2 hover:text-ink 2xl:px-3.5">
+                <SignIn size={20} /> <span className="hidden 2xl:inline">Log in</span>
+              </a>
+              <Link to="/contact-us" className="hidden min-h-11 items-center whitespace-nowrap rounded-full px-4 text-[15px] font-semibold text-accent-text hover:bg-accent-soft xl:flex">
+                Talk to an advisor
+              </Link>
+              <Link to="/courses" className="flex min-h-11 items-center rounded-full bg-accent px-5 text-[15px] font-semibold text-on-accent transition-colors hover:bg-accent-hover active:scale-[0.98]">
+                Browse courses
+              </Link>
+            </div>
+
+            <div className="flex items-center lg:hidden">
+            <CartLink />
+            <Link to="/courses?search=1" aria-label="Search courses" className="flex size-11 items-center justify-center rounded-full text-ink">
+              <MagnifyingGlass size={22} />
+            </Link>
+            <button
+              onClick={() => setMobile((v) => !v)}
+              className="flex size-11 items-center justify-center rounded-full text-ink"
+              aria-label={mobile ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobile}
+            >
+              {mobile ? <X size={24} /> : <List size={24} />}
+            </button>
+            </div>
+          </div>
+
+          <AnimatePresence initial={false}>
+            {active && (
+              <motion.div
+                key={open}
+                initial={reduce ? false : { height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                transition={{ duration: 0.35, ease }}
+                className="hidden overflow-hidden lg:block"
+              >
+                <div className={`grid gap-10 border-t border-line px-6 py-7 ${active.columns.length === 3 ? 'grid-cols-[1fr_1fr_0.8fr_16rem]' : 'grid-cols-[1fr_1fr_18rem]'}`}>
+                  {active.columns.map((col, i) => (
+                    <div key={i}>
+                      <p className="mb-3 text-sm text-muted">{col.heading}</p>
+                      <ul className="flex flex-col">
+                        {col.links.map((l) => (
+                          <li key={l.label}>
+                            <Link to={l.to} className="group flex items-baseline justify-between gap-3 rounded-lg py-1.5 text-[15px] font-medium text-ink hover:text-accent-text">
+                              {l.label}
+                              {l.note && <span className="text-sm tabular-nums text-muted">{l.note}</span>}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  <Link to={active.image.to} className="group relative flex h-60 flex-col justify-end overflow-hidden rounded-2xl">
+                    <img src={active.image.src} alt={active.image.alt} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div className="relative bg-gradient-to-t from-[#06121f]/85 to-transparent p-4 pt-12">
+                      <p className="flex items-center gap-2 text-sm font-medium text-white">
+                        {active.image.caption} <ArrowRight size={14} weight="bold" />
+                      </p>
+                    </div>
+                  </Link>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <AnimatePresence initial={false}>
+            {mobile && (
+              <motion.div
+                initial={reduce ? false : { height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease }}
+                className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-line lg:hidden"
+              >
+                <div className="flex flex-col gap-1 p-4">
+                  {NAV.map((item) =>
+                    'menu' in item ? (
+                      <div key={item.label}>
+                        <button
+                          onClick={() => setOpen((c) => (c === item.label ? null : item.label))}
+                          aria-expanded={open === item.label}
+                          className="flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-left text-base font-medium"
+                        >
+                          {item.label}
+                          <CaretDown size={16} className={`transition-transform ${open === item.label ? 'rotate-180' : ''}`} />
+                        </button>
+                        {open === item.label && (
+                          <div className="ml-3 flex flex-col border-l border-line pl-3">
+                            {MENUS[item.label].columns.flatMap((c) => c.links).map((l) => (
+                              <Link key={l.label} to={l.to} className="flex min-h-10 items-center text-[15px] text-ink-2">
+                                {l.label}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <Link key={item.label} to={item.to} className="flex min-h-11 items-center rounded-xl px-3 text-base font-medium">
+                        {item.label}
+                      </Link>
+                    ),
+                  )}
+                  <div className="mt-3 grid gap-2 border-t border-line pt-4">
+                    <Link to="/courses" className="flex min-h-11 items-center justify-center rounded-full bg-accent font-semibold text-on-accent">
+                      Browse courses
+                    </Link>
+                    <Link to="/contact-us" className="flex min-h-11 items-center justify-center rounded-full border border-line font-semibold">
+                      Talk to an advisor
+                    </Link>
+                    <a href={STUDENT_LOGIN} className="flex min-h-11 items-center justify-center gap-2 rounded-full font-semibold text-accent-text">
+                      <SignIn size={18} /> Student log in
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+        <CiroTicker />
+      </div>
+    </header>
+  )
+}
+
+/** Cart icon with a count badge; hidden until something is in the cart. */
+function CartLink() {
+  const { items } = useCart()
+  if (!items.length) return null
+  return (
+    <Link to="/cart" aria-label={`Cart, ${items.length} ${items.length === 1 ? 'course' : 'courses'}`} title="Your cart" className="relative flex size-11 items-center justify-center rounded-full text-ink-2 hover:bg-surface-2 hover:text-ink">
+      <ShoppingCart size={21} />
+      <span className="absolute right-1 top-1 flex min-w-[1.15rem] items-center justify-center rounded-full bg-accent px-1 text-[11px] font-semibold leading-[1.15rem] text-on-accent tabular-nums">{items.length}</span>
+    </Link>
+  )
+}

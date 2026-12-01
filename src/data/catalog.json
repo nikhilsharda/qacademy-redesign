@@ -1,0 +1,1134 @@
+[
+  {
+    "category": "Computer Basics",
+    "description": "This program is designed for beginners to develop essential digital literacy skills required for everyday tasks and entry-level job roles. It focuses on building confidence in using computers, navigating operating systems, and understanding basic applications.",
+    "careers": [
+      "Administrative Assistant",
+      "Office Assistant",
+      "Data Entry Operator",
+      "Front Desk Executive",
+      "Retail Associate",
+      "Computer Operator",
+      "Customer Support Executive",
+      "Back Office Executive"
+    ],
+    "courses": [
+      {
+        "name": "Computer Basics Level 1",
+        "hours": 6,
+        "price": 475
+      },
+      {
+        "name": "Computer Basics Level 2",
+        "hours": 6,
+        "price": 475
+      },
+      {
+        "name": "Computer Basics Level 3",
+        "hours": 6,
+        "price": 475
+      }
+    ],
+    "slug": "computer-basics"
+  },
+  {
+    "category": "Computer Fundamentals",
+    "description": "This course provides a strong foundation in core computing concepts, including hardware, software, and networking fundamentals. It enables learners to understand how computer systems operate and supports progression into IT and technical roles.",
+    "careers": [
+      "IT Support Assistant",
+      "Help Desk Executive",
+      "Desktop Support Technician",
+      "Computer Operator",
+      "Technical Support Associate",
+      "System Support Assistant",
+      "Network Support Trainee",
+      "Back Office Executive"
+    ],
+    "courses": [
+      {
+        "name": "Computer Fundamentals Level 1",
+        "hours": 10,
+        "price": 2250
+      },
+      {
+        "name": "Computer Fundamentals Level 2",
+        "hours": 10,
+        "price": 2250
+      },
+      {
+        "name": "Computer Fundamentals Level 3",
+        "hours": 10,
+        "price": 2250
+      }
+    ],
+    "slug": "computer-fundamentals"
+  },
+  {
+    "category": "Microsoft Applications",
+    "description": "This category includes specialized Microsoft tool-based training programs designed to build practical workplace skills across productivity, data analysis, project management, collaboration, and cloud technologies. These courses help learners strengthen their ability to use Microsoft applications efficiently in business, administrative, technical, and analytics-focused roles.",
+    "careers": [
+      "Administrative Assistant",
+      "Office Manager",
+      "Project Coordinator",
+      "Data Analyst"
+    ],
+    "courses": [
+      {
+        "name": "Data Analysis with MS Excel",
+        "hours": 30,
+        "price": 1550
+      },
+      {
+        "name": "Data Engineering on Microsoft Azure - DP 203",
+        "hours": 30,
+        "price": 1550
+      },
+      {
+        "name": "Microsoft Access Level 1",
+        "hours": 20,
+        "price": 900
+      },
+      {
+        "name": "Microsoft Access Level 2",
+        "hours": 20,
+        "price": 950
+      },
+      {
+        "name": "Microsoft Access Level 3",
+        "hours": 20,
+        "price": 1100
+      },
+      {
+        "name": "Microsoft Excel Level 1",
+        "hours": 20,
+        "price": 900
+      },
+      {
+        "name": "Microsoft Excel Level 2",
+        "hours": 20,
+        "price": 950
+      },
+      {
+        "name": "Microsoft Excel Level 3",
+        "hours": 20,
+        "price": 900
+      },
+      {
+        "name": "Microsoft Excel Level 3 with Drills",
+        "hours": 20,
+        "price": 950
+      },
+      {
+        "name": "Microsoft Excel Level 4",
+        "hours": 20,
+        "price": 1100
+      },
+      {
+        "name": "Microsoft Excel Level 5",
+        "hours": 20,
+        "price": 1100
+      },
+      {
+        "name": "Microsoft OneNote Level 1",
+        "hours": 20,
+        "price": 800
+      },
+      {
+        "name": "Microsoft OneNote Level 2",
+        "hours": 20,
+        "price": 800
+      },
+      {
+        "name": "Microsoft Outlook Level 1",
+        "hours": 20,
+        "price": 850
+      },
+      {
+        "name": "Microsoft Outlook Level 2",
+        "hours": 20,
+        "price": 900
+      },
+      {
+        "name": "Microsoft Outlook Level 3",
+        "hours": 20,
+        "price": 900
+      },
+      {
+        "name": "Microsoft PowerPoint Level 1",
+        "hours": 20,
+        "price": 850
+      },
+      {
+        "name": "Microsoft PowerPoint Level 2",
+        "hours": 20,
+        "price": 900
+      },
+      {
+        "name": "Microsoft Project Level 1",
+        "hours": 20,
+        "price": 950
+      },
+      {
+        "name": "Microsoft Project Level 2",
+        "hours": 20,
+        "price": 1050
+      },
+      {
+        "name": "Microsoft Project Level 3",
+        "hours": 20,
+        "price": 1050
+      },
+      {
+        "name": "Microsoft Publisher Level 1",
+        "hours": 20,
+        "price": 800
+      },
+      {
+        "name": "Microsoft Publisher Level 2",
+        "hours": 20,
+        "price": 800
+      },
+      {
+        "name": "Microsoft Teams",
+        "hours": 20,
+        "price": 1000
+      },
+      {
+        "name": "Microsoft Visio Level 1",
+        "hours": 20,
+        "price": 850
+      },
+      {
+        "name": "Microsoft Visio Level 2",
+        "hours": 20,
+        "price": 900
+      },
+      {
+        "name": "Microsoft Word Level 1",
+        "hours": 20,
+        "price": 850
+      },
+      {
+        "name": "Microsoft Word Level 2",
+        "hours": 20,
+        "price": 900
+      },
+      {
+        "name": "Microsoft Word Level 3",
+        "hours": 20,
+        "price": 900
+      },
+      {
+        "name": "Microsoft Word Level 3 With Drills",
+        "hours": 20,
+        "price": 900
+      },
+      {
+        "name": "Microsoft Word Level 4",
+        "hours": 20,
+        "price": 900
+      },
+      {
+        "name": "MS Word: Beginner to Advanced",
+        "hours": 20,
+        "price": 900
+      },
+      {
+        "name": "PowerBI",
+        "hours": 20,
+        "price": 1100
+      },
+      {
+        "name": "SharePoint End User",
+        "hours": 20,
+        "price": 1000
+      }
+    ],
+    "slug": "microsoft"
+  },
+  {
+    "category": "Accounting",
+    "description": "This program provides comprehensive knowledge of accounting principles, financial processes, and industry-standard software used in modern finance roles. It combines theoretical understanding with hands-on practice using accounting tools and real-world scenarios.",
+    "careers": [
+      "Accounts Assistant",
+      "Junior Accountant",
+      "Bookkeeping Executive",
+      "Billing Executive",
+      "Accounts Payable/ Receivable Executive",
+      "Tally/QuickBooks Operator",
+      "Finance Assistant",
+      "Payroll Executive"
+    ],
+    "courses": [
+      {
+        "name": "Accounting Basics",
+        "hours": 9,
+        "price": 675
+      },
+      {
+        "name": "Intro to Sage",
+        "hours": 30,
+        "price": 2250
+      },
+      {
+        "name": "Introduction to Accounting",
+        "hours": 40,
+        "price": 1900
+      },
+      {
+        "name": "Introduction to Accounting Terminology",
+        "hours": 40,
+        "price": 1900
+      },
+      {
+        "name": "Introduction to QuickBooks",
+        "hours": 20,
+        "price": 1100
+      },
+      {
+        "name": "Introduction to Sage",
+        "hours": 20,
+        "price": 1100
+      },
+      {
+        "name": "QuickBooks",
+        "hours": 40,
+        "price": 2100
+      }
+    ],
+    "slug": "accounting"
+  },
+  {
+    "category": "Sales and Marketing",
+    "description": "This program focuses on developing strong sales, marketing, and negotiation skills required in dynamic business environments. It emphasizes practical strategies, customer engagement, and digital marketing techniques to drive business growth.",
+    "careers": [
+      "Sales Executive",
+      "Business Development Executive",
+      "Retail Sales Associate",
+      "Marketing Executive",
+      "Inside Sales Representative",
+      "Customer Acquisition Executive",
+      "Digital Marketing Associate",
+      "Territory Sales Representative"
+    ],
+    "courses": [
+      {
+        "name": "Conflict Management And Negotiation Strategies For Sales",
+        "hours": 40,
+        "price": 2795
+      },
+      {
+        "name": "Marketing Research and Planning to Increase Sales Leads",
+        "hours": 40,
+        "price": 2795
+      },
+      {
+        "name": "Intermediate Sales Skills",
+        "hours": 40,
+        "price": 2795
+      },
+      {
+        "name": "Intro to Marketing Online Strategies",
+        "hours": 100,
+        "price": 6995
+      },
+      {
+        "name": "BootCamp - Digital Marketing",
+        "hours": 20,
+        "price": 2700
+      },
+      {
+        "name": "Certificate Program in Digital Marketing",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Introduction to Sales",
+        "hours": 20,
+        "price": 1100
+      },
+      {
+        "name": "Introduction to the Marketing Online Strategies",
+        "hours": 40,
+        "price": 1800
+      },
+      {
+        "name": "Marketing 101",
+        "hours": 40,
+        "price": 2000
+      }
+    ],
+    "slug": "sales-marketing"
+  },
+  {
+    "category": "Business and Entrepreneurship",
+    "description": "This program is designed to develop strong business acumen, entrepreneurial thinking, and professional skills required to manage and grow organizations. It combines core business concepts with practical applications such as marketing, communication, and strategy development.",
+    "careers": [
+      "Business Executive",
+      "Entrepreneur / Startup Founder",
+      "Business Development Executive",
+      "Operations Executive",
+      "Marketing Executive",
+      "Project Coordinator",
+      "Management Trainee",
+      "Small Business Owner"
+    ],
+    "courses": [
+      {
+        "name": "Business Administration",
+        "hours": 30,
+        "price": 2250
+      },
+      {
+        "name": "Introduction To Business Marketing",
+        "hours": 30,
+        "price": 2250
+      },
+      {
+        "name": "Effective Time Management",
+        "hours": 9,
+        "price": 675
+      },
+      {
+        "name": "Effective Interpersonal Communication",
+        "hours": 9,
+        "price": 675
+      },
+      {
+        "name": "Effective Business Writing",
+        "hours": 9,
+        "price": 675
+      },
+      {
+        "name": "Managing Conflict",
+        "hours": 9,
+        "price": 675
+      },
+      {
+        "name": "Building A Marketing Plan for Your Business",
+        "hours": 20,
+        "price": 1100
+      },
+      {
+        "name": "Business Law",
+        "hours": 40,
+        "price": 2100
+      },
+      {
+        "name": "Innovation and Entrepreneurship",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Introduction to Branding and Marketing",
+        "hours": 40,
+        "price": 1900
+      },
+      {
+        "name": "Introduction to Business Administration",
+        "hours": 20,
+        "price": 1050
+      }
+    ],
+    "slug": "business"
+  },
+  {
+    "category": "Communication and Professional Skills",
+    "description": "This program focuses on enhancing communication, analytical thinking, leadership, and interpersonal skills required for professional success. It prepares learners to effectively communicate, solve problems, and lead teams in workplace environments.",
+    "careers": [
+      "Customer Service Executive",
+      "HR Executive (Entry-Level)",
+      "Training Coordinator",
+      "Public Relations Executive",
+      "Client Relationship Executive",
+      "Team Leader (Entry-Level)",
+      "Communication Specialist",
+      "Corporate Trainer (Junior)"
+    ],
+    "courses": [
+      {
+        "name": "Advanced Analytical Thinking and Problem Solving Certificate",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Advanced Business Communication and Professional Writing",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Aptitude Mastery: Logical Reasoning and Quantitative Analysis",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Comprehensive Aptitude Skills Training Program",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Effective Business Communication",
+        "hours": 40,
+        "price": 1800
+      },
+      {
+        "name": "Effective Communication and Interpersonal Skills Certification",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Introduction to Leadership Skills",
+        "hours": 40,
+        "price": 1900
+      },
+      {
+        "name": "Introduction to Organizational Behavior",
+        "hours": 20,
+        "price": 1000
+      },
+      {
+        "name": "Organizational Leadership and Team Dynamics",
+        "hours": 35,
+        "price": 1800
+      },
+      {
+        "name": "Public Speaking and Persuasive Communication Training",
+        "hours": 40,
+        "price": 2000
+      }
+    ],
+    "slug": "professional-skills"
+  },
+  {
+    "category": "Data, Analytics and AI",
+    "description": "This program is designed to build strong capabilities in data analytics, artificial intelligence, machine learning, and big data technologies. It focuses on hands-on learning using real datasets, tools, and industry use cases to help learners make data- driven decisions and develop intelligent solutions.",
+    "careers": [
+      "Data Analyst",
+      "Business Intelligence Analyst",
+      "Data Scientist",
+      "AI/ML Engineer",
+      "Big Data Engineer",
+      "SQL Developer",
+      "Analytics Consultant",
+      "AI Specialist"
+    ],
+    "courses": [
+      {
+        "name": "Big Data using Apache Hadoop",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Big Data using Apache Hadoop for Beginners",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Certificate Program in Agri-Data Analytics",
+        "hours": 80,
+        "price": 3800
+      },
+      {
+        "name": "Certificate Program in Big Data Analytics with Hadoop",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Certification Program in AI and Gen AI",
+        "hours": 120,
+        "price": 6000
+      },
+      {
+        "name": "Certification Program in Applied Artificial Intelligence",
+        "hours": 80,
+        "price": 3800
+      },
+      {
+        "name": "Certification Program in Artificial Intelligence Fundamental",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Certification Program in Data Analytics",
+        "hours": 120,
+        "price": 5600
+      },
+      {
+        "name": "Certification Program in Data Science",
+        "hours": 120,
+        "price": 5600
+      },
+      {
+        "name": "Certification Program in Generative Artificial Intelligence",
+        "hours": 80,
+        "price": 3800
+      },
+      {
+        "name": "Data Analysis and Wrangling with SQL",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Data Science Program",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Data Science Program for Beginners",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Foundational Certification in Machine Learning Techniques",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Introduction to Business Intelligence and Analytics",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Introduction to Data Science",
+        "hours": 80,
+        "price": 3800
+      },
+      {
+        "name": "Skilling with Data Platforms",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Smart Farming Specialist with AI Certification Program",
+        "hours": 80,
+        "price": 3800
+      },
+      {
+        "name": "Statistics for Decision Making",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Storytelling with Advanced Visualization - Tableau",
+        "hours": 40,
+        "price": 2000
+      }
+    ],
+    "slug": "data-ai"
+  },
+  {
+    "category": "Programming and Software Development",
+    "description": "This program is designed to build strong programming, software development, and full-stack development skills across multiple technologies such as Python, Java, C/C++, and web development frameworks. It focuses on hands-on coding, real-world projects, and industry-relevant tools to prepare learners for software development careers.",
+    "careers": [
+      "Software Developer",
+      "Web Developer",
+      "Full Stack Developer",
+      "Python Developer",
+      "Java Developer",
+      "Backend Developer",
+      "Frontend Developer",
+      "DevOps Engineer"
+    ],
+    "courses": [
+      {
+        "name": "Certificate Program in Python Full Stack Development",
+        "hours": 80,
+        "price": 3800
+      },
+      {
+        "name": "Certification Program in Java Full Stack Development",
+        "hours": 80,
+        "price": 3800
+      },
+      {
+        "name": "Fundamentals of C",
+        "hours": 30,
+        "price": 1550
+      },
+      {
+        "name": "Fundamentals of C++",
+        "hours": 30,
+        "price": 1550
+      },
+      {
+        "name": "Fundamentals of Data Structure with C",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Fundamentals of DevOps",
+        "hours": 20,
+        "price": 1100
+      },
+      {
+        "name": "Fundamentals of Java Full Stack Program",
+        "hours": 120,
+        "price": 5600
+      },
+      {
+        "name": "Fundamentals of Python for Analytics",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Insight to Java Full Stack Program",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Introduction to Data Structure with Python",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Introduction to Data Structures with C++",
+        "hours": 80,
+        "price": 3800
+      },
+      {
+        "name": "Introduction to Java FullStack with DevOps",
+        "hours": 80,
+        "price": 3800
+      },
+      {
+        "name": "Introduction to Principles of Programming",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Java Full Stack Program",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Learn Python as Expert",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Mastering in Pythonic Python",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Predictive Analytics with R Programming",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Python Full Stack Web Development",
+        "hours": 80,
+        "price": 3800
+      },
+      {
+        "name": "Python Full Stack Web Development in 120 Hours",
+        "hours": 120,
+        "price": 5600
+      },
+      {
+        "name": "QRangers: Introduction to Coding with Python",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Ruby on Rails for Beginners",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Skilling with PL/SQL",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Software Developer",
+        "hours": 40,
+        "price": 2200
+      },
+      {
+        "name": "Web Developer",
+        "hours": 40,
+        "price": 2200
+      },
+      {
+        "name": "Web Development with Python Full Stack",
+        "hours": 120,
+        "price": 5600
+      }
+    ],
+    "slug": "programming"
+  },
+  {
+    "category": "Cloud and IT Infrastructure",
+    "description": "This program is designed to build expertise in cloud computing, virtualization, system administration, and IT infrastructure management. It focuses on hands-on learning using platforms like AWS and Azure, along with real-world cloud environments and deployment practices.",
+    "careers": [
+      "Cloud Engineer",
+      "Cloud Administrator",
+      "AWS Engineer",
+      "Azure Administrator",
+      "DevOps Engineer",
+      "System Administrator",
+      "Infrastructure Engineer",
+      "Network Engineer"
+    ],
+    "courses": [
+      {
+        "name": "AWS Cloud Practitioner",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "AWS Data Engineer",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "AWS Solutions Architect",
+        "hours": 40,
+        "price": 2200
+      },
+      {
+        "name": "Azure Fundamentals - AZ 900",
+        "hours": 30,
+        "price": 1550
+      },
+      {
+        "name": "Certification Program in Cloud Data Engineering",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Cloud Administrator",
+        "hours": 40,
+        "price": 2200
+      },
+      {
+        "name": "Deep Dive into Cloud Computing",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Fundamental of Virtualization with VMWare",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Introduction to Cloud Computing",
+        "hours": 30,
+        "price": 1550
+      },
+      {
+        "name": "Learn AWS Database and Migration",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Learn Cloud Computing, Storages and Ingestion",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Linux System and Administration",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "System Installation and configuration",
+        "hours": 30,
+        "price": 1550
+      },
+      {
+        "name": "Understand AWS Networking and Security",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Understanding V-Server",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Unlock the potential with Cloud Internship",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Workshop on Getting started with AWS",
+        "hours": 40,
+        "price": 2000
+      }
+    ],
+    "slug": "cloud"
+  },
+  {
+    "category": "Cyber Security",
+    "description": "This program is designed to build strong expertise in cybersecurity, ethical hacking, cloud security, and information security governance. It focuses on hands-on learning through cyber labs, simulations, and real-world security scenarios to prepare learners for protecting systems and networks.",
+    "careers": [
+      "Cyber Security Analyst",
+      "Ethical Hacker",
+      "Information Security Analyst",
+      "Security Operations Analyst",
+      "Cloud Security Engineer",
+      "Penetration Tester",
+      "SOC Analyst",
+      "Risk & Compliance Analyst"
+    ],
+    "courses": [
+      {
+        "name": "Certified Cloud Security Professional",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Certified Ethical Hacker",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Certified Information Systems Security Professional",
+        "hours": 40,
+        "price": 2200
+      },
+      {
+        "name": "Cyber Security: CompTIA Security+ Bootcamp",
+        "hours": 40,
+        "price": 2200
+      },
+      {
+        "name": "Fundamentals of Cyber Security",
+        "hours": 30,
+        "price": 1550
+      },
+      {
+        "name": "Information Systems Security and Cloud Security Professional",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Introduction to Cyber Security CompTIA S+ and CEH",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Introduction to Cyber Security CompTIA Security+ and Certified Ethical Hacker",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Introduction to Cyber Security (Self-Paced)",
+        "hours": 30,
+        "price": 1550
+      },
+      {
+        "name": "Security Analyst",
+        "hours": 40,
+        "price": 2200
+      }
+    ],
+    "slug": "cyber-security"
+  },
+  {
+    "category": "Blockchain",
+    "description": "This program is designed to provide in-depth knowledge of blockchain technology, cryptography, and decentralized systems. It focuses on practical applications of blockchain in real-world scenarios, including smart contracts and Web3 technologies.",
+    "careers": [
+      "Blockchain Developer",
+      "Smart Contract Developer",
+      "Web3 Developer",
+      "Blockchain Analyst",
+      "Crypto Analyst",
+      "Decentralized Application (DApp) Developer"
+    ],
+    "courses": [
+      {
+        "name": "Certification Program in Blockchain",
+        "hours": 60,
+        "price": 2900
+      }
+    ],
+    "slug": "blockchain"
+  },
+  {
+    "category": "Banking, Finance and Insurance",
+    "description": "This program is designed to build strong expertise in banking operations, financial planning, investment strategies, insurance, and financial advisory services. It focuses on real-world financial scenarios, case studies, and practical tools used in the BFSI sector.",
+    "careers": [
+      "Banking Executive",
+      "Financial Analyst",
+      "Investment Advisor",
+      "Relationship Manager",
+      "Loan Officer",
+      "Insurance Advisor",
+      "Wealth Manager",
+      "Financial Planner"
+    ],
+    "courses": [
+      {
+        "name": "Advanced Financial Planning Strategies",
+        "hours": 110,
+        "price": 3700
+      },
+      {
+        "name": "Advanced Legal, Estate & Tax Advisory (ALETA)",
+        "hours": 70,
+        "price": 2900
+      },
+      {
+        "name": "Canadian Investment Fund Essentials",
+        "hours": 90,
+        "price": 3400
+      },
+      {
+        "name": "Canadian Investment and Securities Essentials",
+        "hours": 140,
+        "price": 4700
+      },
+      {
+        "name": "Compliance Management for Branch Operations",
+        "hours": 45,
+        "price": 2000
+      },
+      {
+        "name": "Comprehensive BFSI Management Program",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Comprehensive Financial Planning Enhancement",
+        "hours": 70,
+        "price": 2900
+      },
+      {
+        "name": "Consumer Lending and Mortgage Planning",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Digital Payment Ecosystems and Technologies Certification",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Essential Strategies in Wealth Planning",
+        "hours": 110,
+        "price": 3700
+      },
+      {
+        "name": "Ethical Standards in Insurance Practice",
+        "hours": 40,
+        "price": 1800
+      },
+      {
+        "name": "Financial Planning Integration Course (FPIC)",
+        "hours": 50,
+        "price": 2200
+      },
+      {
+        "name": "Foundations of Banking Management",
+        "hours": 35,
+        "price": 1800
+      },
+      {
+        "name": "Foundations of Financial Planning Strategies",
+        "hours": 90,
+        "price": 3400
+      },
+      {
+        "name": "Foundations of Lending, Retirement & Insurance",
+        "hours": 40,
+        "price": 2000
+      },
+      {
+        "name": "Investment and Portfolio Planning",
+        "hours": 50,
+        "price": null
+      },
+      {
+        "name": "Mutual Fund Strategy & Client Advisory Program",
+        "hours": 50,
+        "price": 2200
+      },
+      {
+        "name": "Personal Financial Services",
+        "hours": 75,
+        "price": 3000
+      },
+      {
+        "name": "Professional Financial Planning Certification",
+        "hours": 50,
+        "price": 2200
+      },
+      {
+        "name": "Strategic Business Development in Banking",
+        "hours": 30,
+        "price": 1800
+      },
+      {
+        "name": "Strategic Financial Planning Course",
+        "hours": 50,
+        "price": null
+      },
+      {
+        "name": "Strategic Retirement Savings",
+        "hours": 50,
+        "price": null
+      }
+    ],
+    "slug": "finance"
+  },
+  {
+    "category": "Digital Marketing, Design and Automation",
+    "description": "This program is designed to develop creative, marketing, and automation skills using modern tools and technologies. It focuses on design thinking, animation, and process automation to help learners build innovative digital solutions and enhance business efficiency.",
+    "careers": [
+      "Digital Marketing Executive",
+      "Graphic Designer",
+      "UI/UX Designer",
+      "Automation Specialist",
+      "RPA Developer",
+      "Creative Designer",
+      "Marketing Analyst",
+      "Content Creator"
+    ],
+    "courses": [
+      {
+        "name": "3D Animation",
+        "hours": 30,
+        "price": 1550
+      },
+      {
+        "name": "Certification Program in Design Thinking",
+        "hours": 60,
+        "price": 2900
+      },
+      {
+        "name": "Certification Program in Robotic Process Automation",
+        "hours": 40,
+        "price": 2900
+      }
+    ],
+    "slug": "design-automation"
+  },
+  {
+    "category": "Healthcare and Medical",
+    "description": "This program is designed to build foundational knowledge in medical terminology and healthcare administration. It focuses on understanding medical language, documentation, and healthcare workflows required in clinical and administrative settings.",
+    "careers": [
+      "Medical Administrative Assistant",
+      "Medical Billing Executive",
+      "Healthcare Coordinator",
+      "Clinical Support Executive",
+      "Medical Records Technician",
+      "Hospital Front Desk Executive"
+    ],
+    "courses": [
+      {
+        "name": "Medical Terminology (1:1 or Custom Schedule)",
+        "hours": 20,
+        "price": 1600
+      },
+      {
+        "name": "Medical Terminology (Group Classes)",
+        "hours": 40,
+        "price": 1800
+      }
+    ],
+    "slug": "healthcare"
+  }
+]

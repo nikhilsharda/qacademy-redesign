@@ -1,0 +1,119 @@
+{
+ "_request": "GET https://learn.qacademy.tech/wp-json/lmscourses/v2/courses-by-slug?course_name=powerbi",
+ "_full_response_bytes": 15885,
+ "_captured": "2026-11-28",
+ "response": [
+  {
+   "ID": "4090",
+   "post_author": "45",
+   "post_date": "2023-09-07 11:26:24",
+   "post_date_gmt": "2023-09-07 05:56:24",
+   "post_content": "<strong>Course Description:</s... [2336 chars]",
+   "post_title": "PowerBI",
+   "post_excerpt": "",
+   "post_status": "publish",
+   "comment_status": "closed",
+   "ping_status": "closed",
+   "post_password": "",
+   "post_name": "powerbi",
+   "to_ping": "",
+   "pinged": "",
+   "post_modified": "2024-06-08 20:43:17",
+   "post_modified_gmt": "2024-06-08 15:13:17",
+   "post_content_filtered": "",
+   "post_parent": "0",
+   "guid": "https://learn.qacademy.tech/?p... [58 chars]",
+   "menu_order": "0",
+   "post_type": "courses",
+   "post_mime_type": "",
+   "comment_count": "0",
+   "course_level": "intermediate",
+   "course_duration": {
+    "hours": 40,
+    "minutes": 0,
+    "seconds": 0
+   },
+   "course_price_type": "paid",
+   "course_requirements": [
+    "Laptop/ Desktop with webcam is... [40 chars]",
+    "... 3 more items"
+   ],
+   "course_target_audience": "",
+   "course_settings": {
+    "maximum_students": 0,
+    "content_drip_type": "unlock_by_date"
+   },
+   "course_material_includes": [
+    "    Live hands-on Sessions",
+    "... 3 more items"
+   ],
+   "course_tutor_enable_qa": "yes",
+   "course_is_public_course": "no",
+   "course_benefits": [
+    "    Data Preparation and Trans... [219 chars]",
+    "... 10 more items"
+   ],
+   "course_started": "1695928439",
+   "course_certificate_template": "",
+   "video": {
+    "source": "-1",
+    "source_video_id": "",
+    "poster": "",
+    "source_external_url": "",
+    "source_shortcode": "",
+    "source_youtube": "",
+    "source_vimeo": "",
+    "source_embedded": ""
+   },
+   "images": [
+    {
+     "ID": 6902,
+     "post_author": "45",
+     "post_date": "2024-06-08 20:43:05",
+     "post_date_gmt": "2024-06-08 15:13:05",
+     "post_content": "",
+     "post_title": "2150169850",
+     "post_excerpt": "",
+     "post_status": "inherit",
+     "comment_status": "open",
+     "ping_status": "closed",
+     "post_password": "",
+     "post_name": "2150169850",
+     "to_ping": "",
+     "pinged": "",
+     "post_modified": "2024-06-08 20:43:05",
+     "post_modified_gmt": "2024-06-08 15:13:05",
+     "post_content_filtered": "",
+     "post_parent": 4090,
+     "guid": "https://learn.qacademy.tech/wp... [69 chars]",
+     "menu_order": 0,
+     "post_type": "attachment",
+     "post_mime_type": "image/png",
+     "comment_count": "0",
+     "filter": "raw"
+    }
+   ],
+   "topics": [
+    {
+     "ID": 4096,
+     "post_author": "45",
+     "post_date": "2023-09-07 11:36:21",
+     "post_date_gmt": "2023-09-07 06:06:21",
+     "post_content": "",
+     "post_title": "Module 1: Introduction to Powe... [33 chars]",
+     "post_excerpt": "",
+     "post_status": "publish",
+     "comment_status": "closed",
+     "ping_status": "closed",
+     "post_password": "",
+     "post_name": "module-1-introduction-to-power... [32 chars]",
+     "to_ping": "",
+     "pinged": "",
+     "post_modified": "2023-09-07 11:36:21",
+     "post_modified_gmt": "2023-09-07 06:06:21",
+     "post_content_filtered": "",
+     "post_parent": 4090,
+     "guid": "https://learn.qacademy.tech/to... [68 chars]",
+     "menu_order": 1,
+     "post_type": "
+... [truncated at ~3.4 KB, not valid JSON past this point]

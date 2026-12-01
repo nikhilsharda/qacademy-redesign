@@ -1,0 +1,18 @@
+{
+ "_request": "GET https://learnqacdstg.wpenginepowered.com/wp-json/lmscourses/v2/blogs-by-categories?category_id=65",
+ "_full_response_bytes": 23970,
+ "_captured": "2026-11-28",
+ "response": {
+  "blogs": [
+   {
+    "id": 9605,
+    "title": "AI Courses in Canada: How Artificial Intelligence Is Creating the Next Generation of Tech Careers",
+    "content": "<!-- wp:paragraph -->\n<p>If you have searched for tech jobs in Canada recently, you have noticed something unusual.&nbsp;</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:pa... [10841 chars]",
+    "image": "https://learnqacdstg.wpenginepowered.com/wp-content/uploads/2026/07/ai.png",
+    "post_name": "ai-courses-in-canada-how-artificial-intelligence-is-creating-the-next-generation-of-tech-careers",
+    "date": "July 31, 2026"
+   },
+   "... 2 more items"
+  ]
+ }
+}

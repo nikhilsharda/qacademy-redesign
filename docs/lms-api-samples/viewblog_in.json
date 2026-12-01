@@ -1,0 +1,26 @@
+{
+ "_request": "GET https://learnqacdstg.wpenginepowered.com/wp-json/lmscourses/v2/view-blog?ss=ss",
+ "_full_response_bytes": 20441,
+ "_captured": "2026-11-28",
+ "response": {
+  "blogs": [
+   {
+    "id": 9641,
+    "title": "Why Continuous Learning Is the Key to Long-Term Success in the IT Industry ",
+    "content": "A software developer can know the programming language they learned five years ago extremely well and still find that their&hellip;",
+    "image": "https://learnqacdstg.wpenginepowered.com/wp-content/uploads/2026/08/IT-Industry.png",
+    "date": "August 26, 2026",
+    "post_name": "why-continuous-learning-is-the-key-to-long-term-success-in-the-it-industry"
+   },
+   {
+    "id": 9638,
+    "title": "From Classroom to Workplace: How Industry-Focused IT Training Improves Employability ",
+    "content": "From Classroom to Workplace: How Industry-Focused IT Training Improves Employability&nbsp; A software course can teach you how to write code.&hellip;",
+    "image": "https://learnqacdstg.wpenginepowered.com/wp-content/uploads/2026/08/focused-it.png",
+    "date": "August 22, 2026",
+    "post_name": "from-classroom-to-workplace-how-industry-focused-it-training-improves-employability"
+   },
+   "... 40 more items"
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "_request": "GET https://learnqacdstg.wpenginepowered.com/wp-json/lmscourses/v2/blog-categories-with-blogs",
+ "_full_response_bytes": 15164,
+ "_captured": "2026-11-28",
+ "response": [
+  {
+   "category_id": 65,
+   "category_name": "Artificial Intelligence",
+   "category_slug": "artificial-intelligence",
+   "blogs": [
+    {
+     "id": 9605,
+     "title": "AI Courses in Canada: How Artificial Intelligence Is Creating the Next Generation of Tech Careers",
+     "image": "https://learnqacdstg.wpenginepowered.com/wp-content/uploads/2026/07/ai.png",
+     "created_date": null,
+     "post_name": null
+    },
+    {
+     "id": 9567,
+     "title": "AI Is Changing Software Development: Why Learning Python in Canada Matters More Than Ever",
+     "image": "https://learnqacdstg.wpenginepowered.com/wp-content/uploads/2026/06/ai-changing-software-development.png",
+     "created_date": null,
+     "post_name": null
+    },
+    "... 1 more items"
+   ]
+  },
+  {
+   "category_id": 76,
+   "category_name": "AWS",
+   "category_slug": "aws",
+   "blogs": [
+    {
+     "id": 9631,
+     "title": "AWS Certifications in Canada: Are They Worth It for Your Tech Career? ",
+     "image": "https://learnqacdstg.wpenginepowered.com/wp-content/uploads/2026/08/aws.png",
+     "created_date": null,
+     "post_name": null
+    },
+    {
+     "id": 9470,
+     "title": "Why AWS Solutions Architect Skills Are Crucial for Enterprise Cloud Success",
+     "image": "https://learnqacdstg.wpenginepowered.com/wp-content/uploads/2025/12/Why-AWS-Solutions-Architect-Skills-Are-Critical-for-Modern-Enterprise-Cloud-Teams-scaled.jpg",
+     "created_date": null,
+     "post_name": null
+    }
+   ]
+  },
+  "... 14 more items"
+ ]
+}

@@ -1,0 +1,1012 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build && node scripts/prerender.mjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/(courses|blog|careers)/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/courses/subject/:subject",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/finance/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(cart|checkout-success|checkout-failed|success_message|failed_message)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/courses/view/all",
+      "destination": "/courses",
+      "permanent": true
+    },
+    {
+      "source": "/course/computer-basics-level-1/:id*",
+      "destination": "/courses/computer-basics-level-1",
+      "permanent": true
+    },
+    {
+      "source": "/course/computer-basics-level-2/:id*",
+      "destination": "/courses/computer-basics-level-2",
+      "permanent": true
+    },
+    {
+      "source": "/course/computer-basics-level-3/:id*",
+      "destination": "/courses/computer-basics-level-3",
+      "permanent": true
+    },
+    {
+      "source": "/course/computer-fundamentals-level-1-10-days/:id*",
+      "destination": "/courses/computer-fundamentals-level-1-10-days",
+      "permanent": true
+    },
+    {
+      "source": "/course/computer-fundamentals-level-2-10-days/:id*",
+      "destination": "/courses/computer-fundamentals-level-2-10-days",
+      "permanent": true
+    },
+    {
+      "source": "/course/computer-fundamentals-level-3-10-days/:id*",
+      "destination": "/courses/computer-fundamentals-level-3-10-days",
+      "permanent": true
+    },
+    {
+      "source": "/course/computer-fundamentals-level-4-10-days/:id*",
+      "destination": "/courses/computer-fundamentals-level-4-10-days",
+      "permanent": true
+    },
+    {
+      "source": "/course/computer-fundamentals-level-5-10-days/:id*",
+      "destination": "/courses/computer-fundamentals-level-5-10-days",
+      "permanent": true
+    },
+    {
+      "source": "/course/data-analysis-with-ms-excel/:id*",
+      "destination": "/courses/data-analysis-with-ms-excel",
+      "permanent": true
+    },
+    {
+      "source": "/course/data-engineering-on-microsoft-azure-dp-203/:id*",
+      "destination": "/courses/data-engineering-on-microsoft-azure-dp-203",
+      "permanent": true
+    },
+    {
+      "source": "/course/excel-deep-dive-spreadsheet-analysis/:id*",
+      "destination": "/courses/excel-deep-dive-spreadsheet-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/course/excel-deep-dive-vba-macros/:id*",
+      "destination": "/courses/excel-deep-dive-vba-macros",
+      "permanent": true
+    },
+    {
+      "source": "/course/excel-deep-dive-pivottables/:id*",
+      "destination": "/courses/excel-deep-dive-pivottables",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-access/:id*",
+      "destination": "/courses/microsoft-access-level-one",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-access-level-3/:id*",
+      "destination": "/courses/microsoft-access-level-three",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-access-level-2/:id*",
+      "destination": "/courses/microsoft-access-level-two",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-business-essentials/:id*",
+      "destination": "/courses/microsoft-business-essentials",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-excel-level/:id*",
+      "destination": "/courses/microsoft-excel-2021-level-one",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-excel-level-3/:id*",
+      "destination": "/courses/microsoft-excel-2021-level-three",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-excel-level-2/:id*",
+      "destination": "/courses/microsoft-excel-2021-level-two",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-excel-level-4/:id*",
+      "destination": "/courses/microsoft-excel-level-4",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-excel-level-5/:id*",
+      "destination": "/courses/microsoft-excel-level-5",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-excel-level-3-with-drills/:id*",
+      "destination": "/courses/microsoft-excel-level-three-with-drills",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-onenote-level-1/:id*",
+      "destination": "/courses/microsoft-onenote-level-one",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-onenote-level-2/:id*",
+      "destination": "/courses/microsoft-onenote-level-two",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-outlook-level-1/:id*",
+      "destination": "/courses/microsoft-outlook-level-one",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-outlook-level-3/:id*",
+      "destination": "/courses/microsoft-outlook-level-three",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-outlook-level-2/:id*",
+      "destination": "/courses/microsoft-outlook-level-two",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-powerpoint-level-1/:id*",
+      "destination": "/courses/microsoft-powerpoint-level-one",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-powerpoint-level-2/:id*",
+      "destination": "/courses/microsoft-powerpoint-level-two",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-project-level-1/:id*",
+      "destination": "/courses/microsoft-project-level-one",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-project-level-3/:id*",
+      "destination": "/courses/microsoft-project-level-three",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-project-level-2/:id*",
+      "destination": "/courses/microsoft-project-level-two",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-publisher-level-1-2/:id*",
+      "destination": "/courses/microsoft-publisher-level-one",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-publisher-level-2-2/:id*",
+      "destination": "/courses/microsoft-publisher-level-two",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-teams/:id*",
+      "destination": "/courses/microsoft-teams",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-visio-level-1/:id*",
+      "destination": "/courses/microsoft-visio-level-one",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-visio-level-2/:id*",
+      "destination": "/courses/microsoft-visio-level-two",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-word-level-4/:id*",
+      "destination": "/courses/microsoft-word-level-4",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-word-level-1/:id*",
+      "destination": "/courses/microsoft-word-level-one",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-word-level-3/:id*",
+      "destination": "/courses/microsoft-word-level-three",
+      "permanent": true
+    },
+    {
+      "source": "/course/6476/:id*",
+      "destination": "/courses/microsoft-word-level-three-with-drills",
+      "permanent": true
+    },
+    {
+      "source": "/course/microsoft-word-level-2/:id*",
+      "destination": "/courses/microsoft-word-level-two",
+      "permanent": true
+    },
+    {
+      "source": "/course/ms-word-beginner-to-advanced/:id*",
+      "destination": "/courses/ms-word-beginner-to-advanced",
+      "permanent": true
+    },
+    {
+      "source": "/course/powerbi/:id*",
+      "destination": "/courses/power-bi",
+      "permanent": true
+    },
+    {
+      "source": "/course/sharepoint-end-user/:id*",
+      "destination": "/courses/sharepoint-end-user",
+      "permanent": true
+    },
+    {
+      "source": "/course/accounting-basics/:id*",
+      "destination": "/courses/accounting-basics",
+      "permanent": true
+    },
+    {
+      "source": "/course/introduction-to-accounting/:id*",
+      "destination": "/courses/introduction-to-accounting",
+      "permanent": true
+    },
+    {
+      "source": "/course/introduction-to-accounting-terminology/:id*",
+      "destination": "/courses/introduction-to-accounting-terminology",
+      "permanent": true
+    },
+    {
+      "source": "/course/introduction-to-quickbooks/:id*",
+      "destination": "/courses/introduction-to-quickbooks",
+      "permanent": true
+    },
+    {
+      "source": "/course/introduction-to-sage/:id*",
+      "destination": "/courses/introduction-to-sage",
+      "permanent": true
+    },
+    {
+      "source": "/course/quickbooks/:id*",
+      "destination": "/courses/quickbooks",
+      "permanent": true
+    },
+    {
+      "source": "/course/bootcamp-digital-marketing/:id*",
+      "destination": "/courses/bootcamp-digital-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/course/building-and-maintaining-customer-relationships/:id*",
+      "destination": "/courses/building-and-maintaining-customer-relationships",
+      "permanent": true
+    },
+    {
+      "source": "/course/conflict-management-and-negotiation-strategies-for-sales/:id*",
+      "destination": "/courses/conflict-management-and-negotiation-strategies-for-sales",
+      "permanent": true
+    },
+    {
+      "source": "/course/cs-level-2-sales-management/:id*",
+      "destination": "/courses/cs-level-2-sales-management",
+      "permanent": true
+    },
+    {
+      "source": "/course/intimidate-sales-skills/:id*",
+      "destination": "/courses/intermediate-sales-skills",
+      "permanent": true
+    },
+    {
+      "source": "/course/intro-to-the-marketing-online-strategies/:id*",
+      "destination": "/courses/intro-to-the-marketing-online-strategies",
+      "permanent": true
+    },
+    {
+      "source": "/course/introduction-to-sales/:id*",
+      "destination": "/courses/introduction-to-sales",
+      "permanent": true
+    },
+    {
+      "source": "/course/marketing-101/:id*",
+      "destination": "/courses/marketing-101",
+      "permanent": true
+    },
+    {
+      "source": "/course/marketing-research-and-planning-to-increase-sales-leads/:id*",
+      "destination": "/courses/marketing-research-and-planning-to-increase-sales-leads",
+      "permanent": true
+    },
+    {
+      "source": "/course/building-a-marketing-plan-for-your-business/:id*",
+      "destination": "/courses/building-a-marketing-plan-for-your-business",
+      "permanent": true
+    },
+    {
+      "source": "/course/business-administration/:id*",
+      "destination": "/courses/business-administration",
+      "permanent": true
+    },
+    {
+      "source": "/course/business-law/:id*",
+      "destination": "/courses/business-law",
+      "permanent": true
+    },
+    {
+      "source": "/course/effective-business-writing/:id*",
+      "destination": "/courses/effective-business-writing",
+      "permanent": true
+    },
+    {
+      "source": "/course/effective-interpersonal-communication-2/:id*",
+      "destination": "/courses/effective-interpersonal-communication",
+      "permanent": true
+    },
+    {
+      "source": "/course/effective-time-management/:id*",
+      "destination": "/courses/effective-time-management",
+      "permanent": true
+    },
+    {
+      "source": "/course/innovation-and-entrepreneurship/:id*",
+      "destination": "/courses/innovation-and-entrepreneurship",
+      "permanent": true
+    },
+    {
+      "source": "/course/intro-to-branding-and-marketing/:id*",
+      "destination": "/courses/intro-to-branding-and-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/course/intro-to-business-administration/:id*",
+      "destination": "/courses/intro-to-business-administration",
+      "permanent": true
+    },
+    {
+      "source": "/course/introduction-to-business-marketing-2/:id*",
+      "destination": "/courses/introduction-to-business-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/course/managing-conflict-2/:id*",
+      "destination": "/courses/managing-conflict",
+      "permanent": true
+    },
+    {
+      "source": "/course/cs-level-1-intro-to-customer-service/:id*",
+      "destination": "/courses/cs-level-1-intro-to-customer-service",
+      "permanent": true
+    },
+    {
+      "source": "/course/cs-level-3_advanced-customer-service/:id*",
+      "destination": "/courses/cs-level-3-advanced-customer-service",
+      "permanent": true
+    },
+    {
+      "source": "/course/customer-service-for-administration/:id*",
+      "destination": "/courses/customer-service-for-administration-10-days",
+      "permanent": true
+    },
+    {
+      "source": "/course/customer-service-level-4/:id*",
+      "destination": "/courses/customer-service-level-4-10-days",
+      "permanent": true
+    },
+    {
+      "source": "/course/customer-service-level-1/:id*",
+      "destination": "/courses/customer-service-level-one-10-days",
+      "permanent": true
+    },
+    {
+      "source": "/course/customer-service-level-3/:id*",
+      "destination": "/courses/customer-service-level-three-10-days",
+      "permanent": true
+    },
+    {
+      "source": "/course/customer-service-level-2/:id*",
+      "destination": "/courses/customer-service-level-two-10-days",
+      "permanent": true
+    },
+    {
+      "source": "/course/effective-business-communication/:id*",
+      "destination": "/courses/effective-business-communication",
+      "permanent": true
+    },
+    {
+      "source": "/course/intro-to-leadership-skills/:id*",
+      "destination": "/courses/intro-to-leadership-skills",
+      "permanent": true
+    },
+    {
+      "source": "/course/intro-to-organizational-behavior/:id*",
+      "destination": "/courses/intro-to-organizational-behavior",
+      "permanent": true
+    },
+    {
+      "source": "/course/big-data-hadoop-2-2-2/:id*",
+      "destination": "/courses/big-data-self-paced-course",
+      "permanent": true
+    },
+    {
+      "source": "/course/big-data-hadoop/:id*",
+      "destination": "/courses/big-data-using-apache-hadoop",
+      "permanent": true
+    },
+    {
+      "source": "/course/big-data-hadoop-2/:id*",
+      "destination": "/courses/big-data-using-apache-hadoop-for-beginners",
+      "permanent": true
+    },
+    {
+      "source": "/course/data-analysis-and-wrangling-with-sql/:id*",
+      "destination": "/courses/data-analysis-and-wrangling-with-sql",
+      "permanent": true
+    },
+    {
+      "source": "/course/data-platform-architecture-self-paced/:id*",
+      "destination": "/courses/data-platform-architecture",
+      "permanent": true
+    },
+    {
+      "source": "/course/data-science-program/:id*",
+      "destination": "/courses/data-science-program",
+      "permanent": true
+    },
+    {
+      "source": "/course/data-science-program-2/:id*",
+      "destination": "/courses/data-science-program-for-beginners",
+      "permanent": true
+    },
+    {
+      "source": "/course/excel-deep-dive-data-list-management/:id*",
+      "destination": "/courses/excel-deep-dive-data-list-management",
+      "permanent": true
+    },
+    {
+      "source": "/course/introduction-to-artificial-intelligence-ai-free-course/:id*",
+      "destination": "/courses/introduction-to-artificial-intelligence-ai",
+      "permanent": true
+    },
+    {
+      "source": "/course/big-data-hadoop-2-2/:id*",
+      "destination": "/courses/introduction-to-big-data",
+      "permanent": true
+    },
+    {
+      "source": "/course/introduction-to-business-intelligence-and-analytics/:id*",
+      "destination": "/courses/introduction-to-business-intelligence-and-analytics",
+      "permanent": true
+    },
+    {
+      "source": "/course/skilling-with-data-platforms/:id*",
+      "destination": "/courses/skilling-with-data-platforms",
+      "permanent": true
+    },
+    {
+      "source": "/course/statistics-for-decision-making-self-paced/:id*",
+      "destination": "/courses/statistics-for-decision-making",
+      "permanent": true
+    },
+    {
+      "source": "/course/storytelling-with-advanced-visualization-tableau-2/:id*",
+      "destination": "/courses/storytelling-with-advanced-visualization-tableau",
+      "permanent": true
+    },
+    {
+      "source": "/course/new-course-3/:id*",
+      "destination": "/courses/fundamentals-of-c",
+      "permanent": true
+    },
+    {
+      "source": "/course/fundamental-of-c-programmig-free-course/:id*",
+      "destination": "/courses/fundamentals-of-c-programming",
+      "permanent": true
+    },
+    {
+      "source": "/course/new-course-4/:id*",
+      "destination": "/courses/fundamentals-of-data-structure-with-c",
+      "permanent": true
+    },
+    {
+      "source": "/course/new-course-6/:id*",
+      "destination": "/courses/fundamentals-of-devops",
+      "permanent": true
+    },
+    {
+      "source": "/course/java-full-stack-program-2/:id*",
+      "destination": "/courses/fundamentals-of-java-full-stack-program",
+      "permanent": true
+    },
+    {
+      "source": "/course/fundamentals-of-python-for-analytics/:id*",
+      "destination": "/courses/fundamentals-of-python-for-analytics",
+      "permanent": true
+    },
+    {
+      "source": "/course/java-full-stack-program-3/:id*",
+      "destination": "/courses/insight-to-java-full-stack-program",
+      "permanent": true
+    },
+    {
+      "source": "/course/introduction-to-data-structure-with-python/:id*",
+      "destination": "/courses/introduction-to-data-structure-with-python",
+      "permanent": true
+    },
+    {
+      "source": "/course/new-course-7/:id*",
+      "destination": "/courses/introduction-to-data-structures-with-cplusplus",
+      "permanent": true
+    },
+    {
+      "source": "/course/introduction-to-java-fullstack-with-devops/:id*",
+      "destination": "/courses/introduction-to-java-fullstack-with-devops",
+      "permanent": true
+    },
+    {
+      "source": "/course/new-course-8/:id*",
+      "destination": "/courses/introduction-to-principles-of-programming",
+      "permanent": true
+    },
+    {
+      "source": "/course/java-full-stack-program/:id*",
+      "destination": "/courses/java-full-stack-program",
+      "permanent": true
+    },
+    {
+      "source": "/course/learn-python-as-expert/:id*",
+      "destination": "/courses/learn-python-as-expert",
+      "permanent": true
+    },
+    {
+      "source": "/course/learn-python-programming-as-expert/:id*",
+      "destination": "/courses/learn-python-programming-as-expert",
+      "permanent": true
+    },
+    {
+      "source": "/course/new-course-2/:id*",
+      "destination": "/courses/mastering-in-pythonic-python",
+      "permanent": true
+    },
+    {
+      "source": "/course/minecraft-101/:id*",
+      "destination": "/courses/minecraft-101",
+      "permanent": true
+    },
+    {
+      "source": "/course/predictive-analytics-with-r-programming/:id*",
+      "destination": "/courses/predictive-analytics-with-r-programming",
+      "permanent": true
+    },
+    {
+      "source": "/course/python-full-stack-web-development-3/:id*",
+      "destination": "/courses/python-full-stack-web-development-in-120-hours",
+      "permanent": true
+    },
+    {
+      "source": "/course/new-course-10/:id*",
+      "destination": "/courses/q-academy-campus-training-foundation-course",
+      "permanent": true
+    },
+    {
+      "source": "/course/qr_programming/:id*",
+      "destination": "/courses/qrangers-introduction-to-coding-with-python",
+      "permanent": true
+    },
+    {
+      "source": "/course/ruby-on-rails-for-beginners-2/:id*",
+      "destination": "/courses/ruby-on-rails-for-beginners",
+      "permanent": true
+    },
+    {
+      "source": "/course/skilling-with-pl-sql-self-paced/:id*",
+      "destination": "/courses/skilling-with-pl-sql",
+      "permanent": true
+    },
+    {
+      "source": "/course/software-developer/:id*",
+      "destination": "/courses/software-developer",
+      "permanent": true
+    },
+    {
+      "source": "/course/web-developer/:id*",
+      "destination": "/courses/web-developer",
+      "permanent": true
+    },
+    {
+      "source": "/course/python-full-stack-web-development-2/:id*",
+      "destination": "/courses/web-development-with-python-full-stack",
+      "permanent": true
+    },
+    {
+      "source": "/course/aws-cloud-practioner/:id*",
+      "destination": "/courses/aws-cloud-practitioner",
+      "permanent": true
+    },
+    {
+      "source": "/course/aws-data-engineer/:id*",
+      "destination": "/courses/aws-data-engineer",
+      "permanent": true
+    },
+    {
+      "source": "/course/aws-solutions-architect/:id*",
+      "destination": "/courses/aws-solutions-architect",
+      "permanent": true
+    },
+    {
+      "source": "/course/azure-fundamentals-az-900/:id*",
+      "destination": "/courses/azure-fundamentals-az-900",
+      "permanent": true
+    },
+    {
+      "source": "/course/cloud-administrator/:id*",
+      "destination": "/courses/cloud-administrator",
+      "permanent": true
+    },
+    {
+      "source": "/course/crash-course-on-kubernetes/:id*",
+      "destination": "/courses/crash-course-on-kubernetes",
+      "permanent": true
+    },
+    {
+      "source": "/course/deep-dive-into-cloud-computing-by-q-academy/:id*",
+      "destination": "/courses/deep-dive-into-cloud-computing",
+      "permanent": true
+    },
+    {
+      "source": "/course/fundamental-of-virtualization-with-vmware/:id*",
+      "destination": "/courses/fundamentals-of-virtualization-with-vmware",
+      "permanent": true
+    },
+    {
+      "source": "/course/intro-to-devops/:id*",
+      "destination": "/courses/introduction-to-devops",
+      "permanent": true
+    },
+    {
+      "source": "/course/learn-aws-database-and-migration/:id*",
+      "destination": "/courses/learn-aws-database-and-migration",
+      "permanent": true
+    },
+    {
+      "source": "/course/learn-cloud-computing-storages-and-ingestion/:id*",
+      "destination": "/courses/learn-cloud-computing-storages-and-ingestion",
+      "permanent": true
+    },
+    {
+      "source": "/course/linux-system-and-administration/:id*",
+      "destination": "/courses/linux-system-and-administration",
+      "permanent": true
+    },
+    {
+      "source": "/course/system-installation-and-configuration/:id*",
+      "destination": "/courses/system-installation-and-configuration",
+      "permanent": true
+    },
+    {
+      "source": "/course/understand-aws-networking-and-security/:id*",
+      "destination": "/courses/understand-aws-networking-and-security",
+      "permanent": true
+    },
+    {
+      "source": "/course/understanding-v-server/:id*",
+      "destination": "/courses/understanding-v-server",
+      "permanent": true
+    },
+    {
+      "source": "/course/unlock-the-potential-with-cloud-internship/:id*",
+      "destination": "/courses/unlock-the-potential-with-cloud-internship",
+      "permanent": true
+    },
+    {
+      "source": "/course/webinar-aws-cloud/:id*",
+      "destination": "/courses/workshop-on-getting-started-with-aws",
+      "permanent": true
+    },
+    {
+      "source": "/course/certified-cloud-security-professional/:id*",
+      "destination": "/courses/certified-cloud-security-professional",
+      "permanent": true
+    },
+    {
+      "source": "/course/certified-ethical-hacker/:id*",
+      "destination": "/courses/certified-ethical-hacker",
+      "permanent": true
+    },
+    {
+      "source": "/course/certified-information-systems-security-professional/:id*",
+      "destination": "/courses/certified-information-systems-security-professional",
+      "permanent": true
+    },
+    {
+      "source": "/course/comptia-security-bootcamp/:id*",
+      "destination": "/courses/cyber-security-comptia-securityplus-bootcamp",
+      "permanent": true
+    },
+    {
+      "source": "/course/fundamentals-of-cyber-security/:id*",
+      "destination": "/courses/fundamentals-of-cyber-security",
+      "permanent": true
+    },
+    {
+      "source": "/course/information-systems-security-and-cloud-security-professional-nasscom-fsp/:id*",
+      "destination": "/courses/information-systems-security-and-cloud-security-professional",
+      "permanent": true
+    },
+    {
+      "source": "/course/fundamentals-of-cyber-security-2/:id*",
+      "destination": "/courses/introduction-to-cyber-security",
+      "permanent": true
+    },
+    {
+      "source": "/course/iitg-eict-2/:id*",
+      "destination": "/courses/introduction-to-cyber-security-comptia-splus-and-ceh",
+      "permanent": true
+    },
+    {
+      "source": "/course/security-analyst/:id*",
+      "destination": "/courses/security-analyst",
+      "permanent": true
+    },
+    {
+      "source": "/course/certification-program-in-blockchain/:id*",
+      "destination": "/courses/certification-program-in-blockchain",
+      "permanent": true
+    },
+    {
+      "source": "/course/introduction-to-blockchain-free-course/:id*",
+      "destination": "/courses/introduction-to-blockchain",
+      "permanent": true
+    },
+    {
+      "source": "/course/adv_fin_plan_strat/:id*",
+      "destination": "/courses/advanced-financial-planning-strategies",
+      "permanent": true
+    },
+    {
+      "source": "/course/advanced-legal-estate-tax-advisory-aleta/:id*",
+      "destination": "/courses/advanced-legal-estate-and-tax-advisory-aleta",
+      "permanent": true
+    },
+    {
+      "source": "/course/can_inv_secrts_essen/:id*",
+      "destination": "/courses/canadian-investment-and-securities-essentials",
+      "permanent": true
+    },
+    {
+      "source": "/course/cife/:id*",
+      "destination": "/courses/canadian-investment-fund-essentials",
+      "permanent": true
+    },
+    {
+      "source": "/course/cert_life_ins_license/:id*",
+      "destination": "/courses/certified-life-insurance-licensing-program",
+      "permanent": true
+    },
+    {
+      "source": "/course/comp_mgtm_branch_op/:id*",
+      "destination": "/courses/compliance-management-for-branch-operations",
+      "permanent": true
+    },
+    {
+      "source": "/course/comprehensive-financial-planning-enhancement/:id*",
+      "destination": "/courses/comprehensive-financial-planning-enhancement",
+      "permanent": true
+    },
+    {
+      "source": "/course/consumer-lending-and-mortgage-planning/:id*",
+      "destination": "/courses/consumer-lending-and-mortgage-planning",
+      "permanent": true
+    },
+    {
+      "source": "/course/essential-strategies-in-wealth-planning/:id*",
+      "destination": "/courses/essential-strategies-in-wealth-planning",
+      "permanent": true
+    },
+    {
+      "source": "/course/ethical-standards-in-insurance-practice/:id*",
+      "destination": "/courses/ethical-standards-in-insurance-practice",
+      "permanent": true
+    },
+    {
+      "source": "/course/foundations-of-banking-management/:id*",
+      "destination": "/courses/foundations-of-banking-management",
+      "permanent": true
+    },
+    {
+      "source": "/course/found_fin_plan_strat/:id*",
+      "destination": "/courses/foundations-of-financial-planning-strategies",
+      "permanent": true
+    },
+    {
+      "source": "/course/foundations-of-lending-retirement-insurance/:id*",
+      "destination": "/courses/foundations-of-lending-retirement-and-insurance",
+      "permanent": true
+    },
+    {
+      "source": "/course/introduction-to-ai-in-finance/:id*",
+      "destination": "/courses/introduction-to-ai-in-finance",
+      "permanent": true
+    },
+    {
+      "source": "/course/investment-and-portfolio-planning/:id*",
+      "destination": "/courses/investment-and-portfolio-planning",
+      "permanent": true
+    },
+    {
+      "source": "/course/mutual-fund-strategy-client-advisory-program/:id*",
+      "destination": "/courses/mutual-fund-strategy-and-client-advisory-program",
+      "permanent": true
+    },
+    {
+      "source": "/course/organizational-leadership-and-team-dynamics/:id*",
+      "destination": "/courses/organizational-leadership-and-team-dynamics",
+      "permanent": true
+    },
+    {
+      "source": "/course/per_fin_serv/:id*",
+      "destination": "/courses/personal-financial-services",
+      "permanent": true
+    },
+    {
+      "source": "/course/pmt/:id*",
+      "destination": "/courses/portfolio-management-techniques",
+      "permanent": true
+    },
+    {
+      "source": "/course/prof_fin_plan_cert/:id*",
+      "destination": "/courses/professional-financial-planning-certification",
+      "permanent": true
+    },
+    {
+      "source": "/course/strategic-business-development-in-banking/:id*",
+      "destination": "/courses/strategic-business-development-in-banking",
+      "permanent": true
+    },
+    {
+      "source": "/course/strat_fin_plan/:id*",
+      "destination": "/courses/strategic-financial-planning-course",
+      "permanent": true
+    },
+    {
+      "source": "/course/strategic-retirement-savings/:id*",
+      "destination": "/courses/strategic-retirement-savings",
+      "permanent": true
+    },
+    {
+      "source": "/course/3d-animation/:id*",
+      "destination": "/courses/3d-animation",
+      "permanent": true
+    },
+    {
+      "source": "/course/customer-service-digital-marketing/:id*",
+      "destination": "/courses/customer-service-digital-marketing-10-days",
+      "permanent": true
+    },
+    {
+      "source": "/course/medical-terminology-11-or-customized-schedule/:id*",
+      "destination": "/courses/medical-terminology-1-1-or-customized-schedule",
+      "permanent": true
+    },
+    {
+      "source": "/course/medical-terminology-group-classes/:id*",
+      "destination": "/courses/medical-terminology-group-classes",
+      "permanent": true
+    },
+    {
+      "source": "/course/typing-self-paced-2-months-access/:id*",
+      "destination": "/courses/typing",
+      "permanent": true
+    },
+    {
+      "source": "/course/typing-11-10-hour-class-375-00-level-1/:id*",
+      "destination": "/courses/typing-1-1-level-1-10-hour",
+      "permanent": true
+    },
+    {
+      "source": "/course/typing-11-10-hours-class-375-00-level-2/:id*",
+      "destination": "/courses/typing-1-1-level-2-10-hours",
+      "permanent": true
+    },
+    {
+      "source": "/course/typing-11-10-hours-class-level-3/:id*",
+      "destination": "/courses/typing-1-1-level-3-10-hours",
+      "permanent": true
+    },
+    {
+      "source": "/course/:slug/:id*",
+      "destination": "/courses",
+      "permanent": true
+    },
+    {
+      "source": "/courses/:id(\\d+)/c/:rest*",
+      "destination": "/courses",
+      "permanent": true
+    },
+    {
+      "source": "/courses/:id(\\d+)/t/:rest*",
+      "destination": "/courses",
+      "permanent": true
+    },
+    {
+      "source": "/courses-cat",
+      "destination": "/courses",
+      "permanent": true
+    },
+    {
+      "source": "/courses-main",
+      "destination": "/courses",
+      "permanent": true
+    },
+    {
+      "source": "/we-offer",
+      "destination": "/for-corporate",
+      "permanent": true
+    },
+    {
+      "source": "/industry-partners",
+      "destination": "/become-a-partner",
+      "permanent": true
+    },
+    {
+      "source": "/university-partners",
+      "destination": "/for-universities-colleges",
+      "permanent": true
+    },
+    {
+      "source": "/data-and-analytics",
+      "destination": "/courses/subject/data-ai",
+      "permanent": true
+    },
+    {
+      "source": "/cloud-computing",
+      "destination": "/courses/subject/cloud",
+      "permanent": true
+    },
+    {
+      "source": "/data-science-course",
+      "destination": "/courses/subject/data-ai",
+      "permanent": true
+    },
+    {
+      "source": "/labs",
+      "destination": "/courses",
+      "permanent": true
+    },
+    {
+      "source": "/site-map",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/finance",
+      "destination": "/ciro",
+      "permanent": true
+    }
+  ]
+}

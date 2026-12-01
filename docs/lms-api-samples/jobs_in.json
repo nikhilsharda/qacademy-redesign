@@ -1,0 +1,21 @@
+{
+ "_request": "GET https://learnqacdstg.wpenginepowered.com/wp-json/custom-forminator/v1/view-form/8143",
+ "_full_response_bytes": 13894,
+ "_captured": "2026-11-28",
+ "response": {
+  "success": true,
+  "form_id": 8143,
+  "page": 1,
+  "per_page": 50,
+  "data": [
+   {
+    "entry_id": 468,
+    "id": "8143",
+    "text-1": "Regional Sales Manager - Franchisee (Location: Kolkata)",
+    "textarea-1": "<p><strong>What You’ll Do:&nbsp;</strong></p><ol><li>Identify and target potential franchisees in the education sector across the designated&nbsp;region.&nbsp;<... [3549 chars]",
+    "date-1": "2024-12-29"
+   },
+   "... 3 more items"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+[
+  { "name": "Canadian Investment and Securities Essentials", "level": "Beginner" },
+  { "name": "Personal Financial Services", "level": "Intermediate" },
+  { "name": "Advanced Financial Planning Strategies", "level": "Expert" },
+  { "name": "Professional Financial Planning Certification", "level": "Expert" },
+  { "name": "Consumer Lending and Mortgage Planning", "level": "Intermediate" },
+  { "name": "Strategic Business Development in Banking", "level": "Intermediate" },
+  { "name": "Organizational Leadership and Team Dynamics", "level": "Intermediate" },
+  { "name": "Strategic Financial Planning Course", "level": "Expert" },
+  { "name": "Comprehensive Financial Planning Enhancement", "level": "Expert" },
+  { "name": "Advanced Legal, Estate & Tax Advisory (ALETA)", "level": "Expert" },
+  { "name": "Foundations of Lending, Retirement & Insurance", "level": "Beginner" },
+  { "name": "Mutual Fund Strategy & Client Advisory Program", "level": "Intermediate" },
+  { "name": "Ethical Standards in Insurance Practice", "level": "Intermediate" },
+  { "name": "Strategic Retirement Savings", "level": "Intermediate" },
+  { "name": "Investment and Portfolio Planning", "level": "Beginner" }
+]

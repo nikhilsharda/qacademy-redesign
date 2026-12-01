@@ -1,0 +1,128 @@
+{
+ "_request": "GET https://learn.qacademy.tech/wp-json/lmscourses/v2/tag-category-courses",
+ "_full_response_bytes": 2450809,
+ "_captured": "2026-11-28",
+ "response": [
+  {
+   "id": 60,
+   "count": 4,
+   "description": "Arts and humanities courses of... [343 chars]",
+   "link": "https://learn.qacademy.tech/co... [44 chars]",
+   "name": "Arts and Humanities",
+   "slug": "arts",
+   "taxonomy": "course-tag",
+   "meta": [],
+   "_links": {
+    "self": [
+     {
+      "href": "https://learn.qacademy.tech/wp... [55 chars]",
+      "targetHints": {
+       "allow": [
+        "GET"
+       ]
+      }
+     }
+    ],
+    "collection": [
+     {
+      "href": "https://learn.qacademy.tech/wp... [52 chars]"
+     }
+    ],
+    "about": [
+     {
+      "href": "https://learn.qacademy.tech/wp... [63 chars]"
+     }
+    ],
+    "wp:post_type": [
+     {
+      "href": "https://learn.qacademy.tech/wp... [63 chars]"
+     }
+    ],
+    "curies": [
+     {
+      "name": "wp",
+      "href": "https://api.w.org/{rel}",
+      "templated": true
+     }
+    ]
+   },
+   "courses": [
+    {
+     "ID": 2811,
+     "post_author": "45",
+     "post_date": "2023-07-05 20:59:53",
+     "post_date_gmt": "2023-07-05 15:29:53",
+     "post_content": "Part Course Description: The I... [2687 chars]",
+     "post_title": "3D Animation",
+     "post_excerpt": "",
+     "post_status": "publish",
+     "comment_status": "closed",
+     "ping_status": "closed",
+     "post_password": "",
+     "post_name": "3d-animation",
+     "to_ping": "",
+     "pinged": "",
+     "post_modified": "2026-02-04 13:07:21",
+     "post_modified_gmt": "2026-02-04 07:37:21",
+     "post_content_filtered": "",
+     "post_parent": 0,
+     "guid": "https://learn.qacademy.tech/?p... [58 chars]",
+     "menu_order": 0,
+     "post_type": "courses",
+     "post_mime_type": "",
+     "comment_count": "16",
+     "filter": "raw",
+     "course_level": "beginner",
+     "course_duration": {
+      "hours": 40,
+      "minutes": 0,
+      "seconds": 0
+     },
+     "course_price_type": "paid",
+     "course_requirements": [
+      "Laptop with good internet spee... [31 chars]"
+     ],
+     "course_target_audience": "Kids who want to start learnin... [44 chars]",
+     "course_settings": {
+      "maximum_students": 0,
+      "content_drip_type": "unlock_by_date"
+     },
+     "course_material_includes": [
+      "Handwritten Notes",
+      "... 2 more items"
+     ],
+     "course_tutor_enable_qa": "yes",
+     "course_is_public_course": "no",
+     "course_benefits": [
+      "Understand what 3D animation i... [115 chars]",
+      "... 14 more items"
+     ],
+     "course_started": "1688590945",
+     "course_certificate_template": "",
+     "video": {
+      "source": "-1",
+      "source_video_id": "",
+      "poster": "",
+      "source_external_url": "",
+      "source_shortcode": "",
+      "source_youtube": "",
+      "source_vimeo": "",
+      "source_embedded": ""
+     },
+     "images": [
+      {
+       "ID": 3039,
+       "post_author": "45",
+       "post_date": "2023-07-10 20:06:53",
+       "post_date_gmt": "2023-07-10 14:36:53",
+       "post_content": "",
+       "post_title": "young-woman-working-animation-... [36 chars]",
+       "post_excerpt": "",
+       "post_status": "inherit",
+       "comment_status": "open",
+       "ping_status": "closed",
+       "post_password": "",
+       "post_name": "young-woman-working-animation-... [36 chars]",
+       "to_ping": "",
+      
+... [truncated at ~3.4 KB, not valid JSON past this point]

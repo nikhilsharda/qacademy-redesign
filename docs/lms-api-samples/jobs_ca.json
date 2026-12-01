@@ -1,0 +1,12 @@
+{
+ "_request": "GET https://learn.qacademy.tech/wp-json/custom-forminator/v1/view-form/8143",
+ "_full_response_bytes": 101,
+ "_captured": "2026-11-28",
+ "response": {
+  "code": "form_not_allowed",
+  "message": "Form ID is not enabled in API settings.",
+  "data": {
+   "status": 404
+  }
+ }
+}

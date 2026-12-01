@@ -1,0 +1,91 @@
+// Builds the bundled fallback data from the LMS (or from rip/*.json with --offline), plus
+// docs/price-review.csv and public/sitemap.xml. The live site reads /api/catalog and /api/blog;
+// this snapshot is only used when those are unreachable (and during local development).
+//
+//   node scripts/snapshot.mjs            fetch live from the LMS
+//   node scripts/snapshot.mjs --offline  use rip/courses.json, rip/posts.json, rip/blog.json
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { curateCatalog, priceReview } from '../shared/curate.mjs'
+import { curateBlog } from '../shared/blog.mjs'
+import { CONTEXT, LMS_COURSES_URL, LMS_BLOG_HOST } from '../shared/context.mjs'
+import { LMS_REVIEWS_URL, parseReviews } from '../shared/reviews.mjs'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const OUT = join(ROOT, 'src/data/generated')
+mkdirSync(OUT, { recursive: true })
+mkdirSync(join(ROOT, 'docs'), { recursive: true })
+const offline = process.argv.includes('--offline')
+const rip = (f) => JSON.parse(readFileSync(join(ROOT, 'rip', f), 'utf8'))
+const get = async (url) => {
+  const r = await fetch(url, { headers: { 'User-Agent': 'q-academy-site-build' } })
+  if (!r.ok) throw new Error(`${r.status} ${url}`)
+  return r.json()
+}
+
+const feed = offline ? rip('courses.json') : await get(LMS_COURSES_URL)
+const catalog = curateCatalog(feed, CONTEXT)
+const posts = offline ? rip('posts.json') : await get(`${LMS_BLOG_HOST}/wp-json/wp/v2/posts?per_page=100&_fields=id,slug,date,title,content,excerpt`)
+const blogIndex = offline ? rip('blog.json').blogs : (await get(`${LMS_BLOG_HOST}/wp-json/lmscourses/v2/view-blog`)).blogs
+const blog = curateBlog(posts, blogIndex, catalog.courses).map((p) => ({
+  ...p,
+  image: existsSync(join(ROOT, 'public/media/blog', `${p.slug}.jpg`)) ? `/media/blog/${p.slug}.jpg` : p.image,
+}))
+
+const reviews = offline
+  ? (existsSync(join(OUT, 'reviews.json')) ? JSON.parse(readFileSync(join(OUT, 'reviews.json'), 'utf8')) : { rating: null, reviews: [] })
+  : parseReviews(await (await fetch(LMS_REVIEWS_URL)).text())
+writeFileSync(join(OUT, 'reviews.json'), JSON.stringify(reviews))
+
+const { details, ...index } = catalog
+writeFileSync(join(OUT, 'catalog.json'), JSON.stringify({ ...index, source: 'snapshot' }))
+writeFileSync(join(OUT, 'course-details.json'), JSON.stringify(details))
+writeFileSync(join(OUT, 'blog-index.json'), JSON.stringify(blog.map(({ html, ...p }) => p)))
+writeFileSync(join(OUT, 'blog-bodies.json'), JSON.stringify(Object.fromEntries(blog.map((p) => [p.slug, p.html]))))
+
+const csv = [['Course', 'Hours', 'Price (CAD)', 'Price per hour', 'Check'], ...priceReview(catalog.courses)]
+  .map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(','))
+  .join('\n')
+writeFileSync(join(ROOT, 'docs/price-review.csv'), csv + '\n')
+
+const SITE = 'https://qacademy.ca'
+const statics = ['', 'courses', 'ciro', 'for-corporate', 'for-individuals', 'for-universities-colleges', 'about-us', 'instructors', 'life-at-qacademy', 'careers', 'blog', 'contact-us', 'how-to-enrol', 'faq', 'become-an-instructor', 'become-a-partner', 'become-an-affiliate', 'terms-and-conditions', 'privacy-policy', 'cancellations-refund']
+const roles = [...readFileSync(join(ROOT, 'src/data/people.ts'), 'utf8').matchAll(/\{ slug: '([a-z0-9-]+)', title:/g)].map((m) => m[1])
+const urls = [
+  ...statics.map((p) => `${SITE}/${p}`),
+  ...catalog.subjects.map((s) => `${SITE}/courses/subject/${s.slug}`),
+  // Courses without a description are noindexed on the page, so they stay out of the sitemap too.
+  ...catalog.courses.filter((c) => c.ciro || c.summary?.trim()).map((c) => `${SITE}/courses/${c.slug}`),
+  ...blog.map((p) => `${SITE}/blog/${p.slug}`),
+]
+writeFileSync(join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`)
+
+// 301 map from qacademy.ca URL patterns to the new pages (vercel.json "redirects").
+const vercelPath = join(ROOT, 'vercel.json')
+const vercel = JSON.parse(readFileSync(vercelPath, 'utf8'))
+const courseRedirects = catalog.courses
+  .filter((c) => c.lmsSlug)
+  .map((c) => ({ source: `/course/${c.lmsSlug}/:id*`, destination: `/courses/${c.slug}`, permanent: true }))
+vercel.redirects = [
+  ...courseRedirects,
+  { source: '/course/:slug/:id*', destination: '/courses', permanent: true },
+  { source: '/courses/:id(\\d+)/c/:rest*', destination: '/courses', permanent: true },
+  { source: '/courses/:id(\\d+)/t/:rest*', destination: '/courses', permanent: true },
+  { source: '/courses-cat', destination: '/courses', permanent: true },
+  { source: '/courses-main', destination: '/courses', permanent: true },
+  { source: '/we-offer', destination: '/for-corporate', permanent: true },
+  { source: '/industry-partners', destination: '/become-a-partner', permanent: true },
+  { source: '/university-partners', destination: '/for-universities-colleges', permanent: true },
+  { source: '/data-and-analytics', destination: '/courses/subject/data-ai', permanent: true },
+  { source: '/cloud-computing', destination: '/courses/subject/cloud', permanent: true },
+  { source: '/data-science-course', destination: '/courses/subject/data-ai', permanent: true },
+  { source: '/labs', destination: '/courses', permanent: true },
+  { source: '/site-map', destination: '/sitemap.xml', permanent: true },
+  { source: '/finance', destination: '/ciro', permanent: true },
+  { source: '/courses/view/all', destination: '/courses', permanent: true },
+]
+writeFileSync(vercelPath, JSON.stringify(vercel, null, 2) + '\n')
+
+console.log(`courses ${catalog.courses.length} (from ${feed.length} LMS records), subjects ${catalog.subjects.length}, CIRO ${catalog.courses.filter((c) => c.ciro).length}`)
+console.log(`blog ${blog.length}, price checks ${csv.split('\n').length - 1}, sitemap ${urls.length}`)

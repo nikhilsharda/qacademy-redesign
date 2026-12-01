@@ -1,0 +1,28 @@
+<!-- Role drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle" aria-hidden="true" inert>
+  <div class="dr-head">
+    <span class="dr-team" id="drTeam"></span>
+    <button class="icon-btn" type="button" id="drClose" aria-label="Close role details"><i class="ph ph-x"></i></button>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+  <div class="dr-foot">
+    <div class="icons">
+      <button class="icon-btn" data-rshare="linkedin" aria-label="Share this role on LinkedIn"><i class="ph ph-linkedin-logo"></i></button>
+      <button class="icon-btn" data-rshare="whatsapp" aria-label="Share this role on WhatsApp"><i class="ph ph-whatsapp-logo"></i></button>
+      <button class="icon-btn" data-rshare="native" aria-label="More ways to share this role"><i class="ph ph-share-network"></i></button>
+    </div>
+    <button class="btn btn-primary" type="button" id="drApply">Apply for this role <i class="ph ph-arrow-right"></i></button>
+  </div>
+</aside>
+
+<!-- Apply experience -->
+<div class="apply" id="apply" role="dialog" aria-modal="true" aria-label="Application form">
+  <div class="a-top">
+    <img src="/media/site/images-logo.webp" alt="Q Academy" width="120" height="32">
+    <span class="a-role" id="aRole"></span>
+    <button class="icon-btn" type="button" id="aClose" aria-label="Close application. Your progress is saved."><i class="ph ph-x"></i></button>
+  </div>
+  <div class="a-progress" aria-hidden="true"><span id="aBar"></span></div>
+  <div class="a-main"><form class="a-step" id="aStep" novalidate></form></div>
+</div>

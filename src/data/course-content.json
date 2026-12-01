@@ -1,0 +1,3310 @@
+{
+  "computer-basics-level-1": {
+    "objective": "Help people with little or no computer experience operate a computer confidently, covering hardware, operating systems, files, the internet, email, safety and simple troubleshooting.",
+    "skills": [
+      "Keyboard and mouse",
+      "Operating system basics",
+      "File management",
+      "Internet browsing",
+      "Email",
+      "Computer safety",
+      "Basic troubleshooting"
+    ],
+    "roles": [
+      "Office Assistant",
+      "Retail Associate",
+      "Data Entry Clerk",
+      "Front Desk Associate"
+    ]
+  },
+  "computer-basics-level-2": {
+    "objective": "Build on Level 1 with more advanced use of common applications, better file organization, safer browsing and practical fixes for everyday computer problems.",
+    "skills": [
+      "Software applications",
+      "File organization",
+      "Digital file security",
+      "Online safety",
+      "Computer troubleshooting",
+      "Practical computing"
+    ],
+    "roles": [
+      "Office Assistant",
+      "Administrative Support Clerk",
+      "Customer Service Representative",
+      "Data Entry Operator"
+    ]
+  },
+  "computer-basics-level-3": {
+    "objective": "Extend basic computer skills into hardware and operating systems, security, productivity software, networking, backup and collaboration tools for work and home.",
+    "skills": [
+      "Hardware knowledge",
+      "Operating systems",
+      "Computer security",
+      "Productivity software",
+      "Networking basics",
+      "Data backup",
+      "Collaboration tools"
+    ],
+    "roles": [
+      "Office Administrator",
+      "IT Help Desk Trainee",
+      "Administrative Assistant",
+      "Back Office Associate"
+    ]
+  },
+  "computer-fundamentals-level-1-10-days": {
+    "objective": "Give complete beginners a solid base in how computers work, from the CPU, memory and storage to operating systems, everyday applications and basic maintenance.",
+    "skills": [
+      "Computer components",
+      "CPU and memory",
+      "Storage devices",
+      "Operating systems",
+      "Office applications",
+      "Basic maintenance"
+    ],
+    "roles": [
+      "Office Assistant",
+      "Data Entry Clerk",
+      "Computer Operator",
+      "Receptionist"
+    ]
+  },
+  "computer-fundamentals-level-2-10-days": {
+    "objective": "Deepen computer knowledge with advanced hardware, operating system installation and configuration, networking fundamentals and an introduction to cybersecurity.",
+    "skills": [
+      "Advanced hardware",
+      "OS installation",
+      "OS configuration",
+      "Networking protocols",
+      "Cybersecurity basics",
+      "Troubleshooting"
+    ],
+    "roles": [
+      "IT Support Trainee",
+      "Help Desk Assistant",
+      "Computer Technician Trainee",
+      "Office Technology Assistant"
+    ]
+  },
+  "computer-fundamentals-level-3-10-days": {
+    "objective": "Strengthen understanding of computer systems and architecture, networking and the internet, data storage, security, and the first concepts of programming.",
+    "skills": [
+      "Computer architecture",
+      "Firmware",
+      "Networking basics",
+      "Data storage",
+      "Computer security",
+      "Programming concepts"
+    ],
+    "roles": [
+      "IT Support Assistant",
+      "Help Desk Technician",
+      "Computer Lab Assistant",
+      "Technical Support Trainee"
+    ]
+  },
+  "computer-fundamentals-level-4-10-days": {
+    "objective": "Develop an in-depth understanding of advanced hardware, system architecture, operating systems, networking, cybersecurity threats and emerging technologies through case studies.",
+    "skills": [
+      "Systems architecture",
+      "Advanced hardware",
+      "Operating systems",
+      "Network technologies",
+      "Cybersecurity threats",
+      "Emerging technologies",
+      "Problem solving"
+    ],
+    "roles": [
+      "IT Support Technician",
+      "Help Desk Analyst",
+      "Desktop Support Technician",
+      "Junior Network Technician"
+    ]
+  },
+  "computer-fundamentals-level-5-10-days": {
+    "objective": "Advance learners into CPU architectures and memory, operating system administration, TCP/IP and subnetting, and security principles including cryptography.",
+    "skills": [
+      "CPU architectures",
+      "Memory and storage technologies",
+      "OS administration",
+      "TCP/IP",
+      "Subnetting",
+      "Cryptography",
+      "Security best practices"
+    ],
+    "roles": [
+      "Systems Support Technician",
+      "Junior Systems Administrator",
+      "Network Support Technician",
+      "IT Support Analyst"
+    ]
+  },
+  "data-analysis-with-ms-excel": {
+    "objective": "Introduce beginners to data analysis in Excel, from cleaning and organizing raw data to building PivotTables, charts and basic analytical reports that support decisions.",
+    "skills": [
+      "Data cleaning",
+      "Excel formulas",
+      "Functions",
+      "PivotTables",
+      "Data visualization",
+      "Basic reporting"
+    ],
+    "roles": [
+      "Junior Data Analyst",
+      "Reporting Clerk",
+      "Administrative Assistant",
+      "Operations Coordinator"
+    ]
+  },
+  "data-engineering-on-microsoft-azure-dp-203": {
+    "objective": "Equip learners to design, build and manage scalable data solutions on Microsoft Azure, covering ingestion, storage, transformation and batch and stream processing.",
+    "skills": [
+      "Data ingestion",
+      "Azure data storage",
+      "Data pipelines",
+      "Batch processing",
+      "Stream processing",
+      "Data transformation",
+      "Pipeline optimization"
+    ],
+    "roles": [
+      "Data Engineer",
+      "Azure Data Engineer",
+      "ETL Developer",
+      "Cloud Data Specialist"
+    ]
+  },
+  "excel-deep-dive-spreadsheet-analysis": {
+    "objective": "Help experienced Excel users project and test outcomes with Goal Seek, data tables, scenarios and Solver, and audit workbooks so their analysis holds up.",
+    "skills": [
+      "Absolute and mixed references",
+      "Financial functions",
+      "Goal Seek",
+      "Data tables",
+      "Scenario Manager",
+      "Solver",
+      "Workbook auditing"
+    ],
+    "roles": [
+      "Financial Analyst",
+      "Business Analyst",
+      "Budget Analyst",
+      "Planning Coordinator"
+    ]
+  },
+  "excel-deep-dive-vba-macros": {
+    "objective": "Teach experienced Excel users to record, write and maintain VBA macros and build user forms, so repetitive spreadsheet work runs with fewer errors.",
+    "skills": [
+      "Macro recording",
+      "VBA editing",
+      "User forms",
+      "Form controls",
+      "Workflow automation",
+      "Custom functions"
+    ],
+    "roles": [
+      "Excel Developer",
+      "Reporting Analyst",
+      "Operations Analyst",
+      "Office Automation Specialist"
+    ]
+  },
+  "excel-deep-dive-pivottables": {
+    "objective": "Train Excel users to summarize large datasets with PivotTables, from building and formatting layouts to filtering with slicers and producing clear business reports.",
+    "skills": [
+      "PivotTables",
+      "PivotTable formatting",
+      "Subtotals and totals",
+      "Slicers",
+      "Report filters",
+      "Data summarization"
+    ],
+    "roles": [
+      "Data Analyst",
+      "Sales Operations Analyst",
+      "Reporting Analyst",
+      "Business Analyst"
+    ]
+  },
+  "microsoft-access-level-one": {
+    "objective": "Give beginners a working foundation in Microsoft Access: creating databases, tables and fields, then building queries, forms and reports around them.",
+    "skills": [
+      "Database creation",
+      "Tables and fields",
+      "Primary keys",
+      "Select queries",
+      "Forms",
+      "Reports",
+      "Data import"
+    ],
+    "roles": [
+      "Database Clerk",
+      "Data Entry Specialist",
+      "Administrative Assistant",
+      "Office Coordinator"
+    ]
+  },
+  "microsoft-access-level-three": {
+    "objective": "Develop advanced Access skills in database design, SQL query optimization, VBA automation and integration with other applications for people building database solutions.",
+    "skills": [
+      "Advanced database design",
+      "SQL queries",
+      "Query optimization",
+      "VBA",
+      "Application integration",
+      "Performance tuning",
+      "Advanced reports"
+    ],
+    "roles": [
+      "Database Developer",
+      "Database Administrator",
+      "Business Systems Analyst",
+      "Data Analyst"
+    ]
+  },
+  "microsoft-access-level-two": {
+    "objective": "Build on Access Level 1 with normalization, advanced query design, macros and VBA, so participants can create, automate and maintain more sophisticated databases.",
+    "skills": [
+      "Normalization",
+      "Advanced queries",
+      "Access macros",
+      "VBA basics",
+      "Form design",
+      "Report grouping",
+      "Database maintenance"
+    ],
+    "roles": [
+      "Database Administrator",
+      "Data Analyst",
+      "Business Systems Analyst",
+      "Database Coordinator"
+    ]
+  },
+  "microsoft-business-essentials": {
+    "objective": "Prepare people entering administrative or clerical work to use the core Microsoft productivity applications, from Word, Excel and Outlook to Teams and SharePoint, in daily business tasks.",
+    "skills": [
+      "Microsoft Word",
+      "Microsoft Excel",
+      "Outlook",
+      "PowerPoint",
+      "Microsoft Teams",
+      "SharePoint",
+      "OneNote",
+      "Visio"
+    ],
+    "roles": [
+      "Administrative Assistant",
+      "Office Administrator",
+      "Clerical Assistant",
+      "Receptionist"
+    ]
+  },
+  "microsoft-excel-2021-level-one": {
+    "objective": "Get new Excel 2021 users creating, formatting and printing worksheets, performing basic calculations and managing workbooks with confidence.",
+    "skills": [
+      "Excel interface",
+      "Data entry",
+      "Basic formulas",
+      "Worksheet formatting",
+      "Printing workbooks",
+      "Workbook management"
+    ],
+    "roles": [
+      "Administrative Assistant",
+      "Data Entry Clerk",
+      "Office Assistant",
+      "Accounting Clerk"
+    ]
+  },
+  "microsoft-excel-2021-level-three": {
+    "objective": "Advance experienced Excel 2021 users into multi-workbook analysis, lookup functions and dynamic arrays, forecasting, workbook sharing and protection, and automation.",
+    "skills": [
+      "Lookup functions",
+      "Dynamic arrays",
+      "Formula auditing",
+      "Forecasting",
+      "Sparklines",
+      "Workbook protection",
+      "Macros"
+    ],
+    "roles": [
+      "Business Analyst",
+      "Financial Analyst",
+      "Reporting Analyst",
+      "Operations Coordinator"
+    ]
+  },
+  "microsoft-excel-2021-level-two": {
+    "objective": "Move Excel 2021 users beyond the basics with functions, lists, charts, PivotTables and PivotCharts, so they can analyse data and present it to decision makers.",
+    "skills": [
+      "Excel functions",
+      "List management",
+      "Data analysis",
+      "Charts",
+      "PivotTables",
+      "PivotCharts"
+    ],
+    "roles": [
+      "Office Administrator",
+      "Junior Analyst",
+      "Accounting Clerk",
+      "Sales Coordinator"
+    ]
+  },
+  "microsoft-excel-level-4": {
+    "objective": "Extend intermediate Excel users into advanced functions, Power Pivot data modeling, What-If analysis, VBA automation and advanced charting for analysis and reporting.",
+    "skills": [
+      "Advanced formulas",
+      "Power Pivot",
+      "What-If analysis",
+      "Macros and VBA",
+      "Conditional formatting",
+      "Advanced charts"
+    ],
+    "roles": [
+      "Business Analyst",
+      "Financial Analyst",
+      "Reporting Analyst",
+      "Operations Manager"
+    ]
+  },
+  "microsoft-excel-level-5": {
+    "objective": "Bring strong Excel users to an expert level in Power Query, Power Pivot, VBA automation and shared workbooks so they can model data and report on it efficiently.",
+    "skills": [
+      "Power Query",
+      "Power Pivot",
+      "Data modeling",
+      "VBA automation",
+      "Data visualization",
+      "Workbook collaboration"
+    ],
+    "roles": [
+      "Senior Business Analyst",
+      "Financial Analyst",
+      "Data Analyst",
+      "Accountant"
+    ]
+  },
+  "microsoft-excel-level-three-with-drills": {
+    "objective": "Strengthen advanced Excel skills through repeated drills in formulas, PivotTables, Power Query, Power Pivot with DAX, macros and dashboards, applied to case studies.",
+    "skills": [
+      "Advanced formulas",
+      "PivotTables",
+      "Power Query",
+      "DAX",
+      "Macros",
+      "Interactive dashboards",
+      "Problem solving"
+    ],
+    "roles": [
+      "Business Analyst",
+      "Financial Analyst",
+      "Auditor",
+      "Reporting Specialist"
+    ]
+  },
+  "microsoft-onenote-level-one": {
+    "objective": "Introduce new users to OneNote for digital note-taking: creating and organizing notebooks, formatting content, tagging notes and sharing notebooks with others.",
+    "skills": [
+      "Notebook setup",
+      "Sections and pages",
+      "Content formatting",
+      "Tagging",
+      "Note organization",
+      "Notebook sharing"
+    ],
+    "roles": [
+      "Administrative Assistant",
+      "Project Coordinator",
+      "Office Assistant",
+      "Executive Assistant"
+    ]
+  },
+  "microsoft-onenote-level-two": {
+    "objective": "Help OneNote users organize notebooks more effectively, search and retrieve information quickly, collaborate on shared notebooks and apply advanced features and tips.",
+    "skills": [
+      "Notebook organization",
+      "Tags and labels",
+      "Search",
+      "Collaboration",
+      "Shared notebooks",
+      "Advanced OneNote features"
+    ],
+    "roles": [
+      "Executive Assistant",
+      "Project Coordinator",
+      "Team Lead",
+      "Educator"
+    ]
+  },
+  "microsoft-outlook-level-one": {
+    "objective": "Give new Outlook users a solid footing in email, calendar, contacts and tasks so they can communicate and organize their working day efficiently.",
+    "skills": [
+      "Email management",
+      "Inbox organization",
+      "Calendar scheduling",
+      "Contact management",
+      "Task management",
+      "Email search"
+    ],
+    "roles": [
+      "Administrative Assistant",
+      "Receptionist",
+      "Office Assistant",
+      "Customer Service Representative"
+    ]
+  },
+  "microsoft-outlook-level-three": {
+    "objective": "Turn regular Outlook users into power users with advanced email, shared calendar and time zone management, task workflows, customization and integration with other applications.",
+    "skills": [
+      "Advanced email management",
+      "Shared calendars",
+      "Time zone scheduling",
+      "Task assignment",
+      "Outlook customization",
+      "Application integration"
+    ],
+    "roles": [
+      "Executive Assistant",
+      "Project Manager",
+      "Office Manager",
+      "Administrative Supervisor"
+    ]
+  },
+  "microsoft-outlook-level-two": {
+    "objective": "Build on Outlook fundamentals with rules, Quick Steps, templates, calendar customization and collaboration tools that help professionals manage heavy email and task loads.",
+    "skills": [
+      "Rules and filters",
+      "Quick Steps",
+      "Email templates",
+      "Calendar customization",
+      "Task tracking",
+      "Email security"
+    ],
+    "roles": [
+      "Executive Assistant",
+      "Office Manager",
+      "Project Coordinator",
+      "Administrative Coordinator"
+    ]
+  },
+  "microsoft-powerpoint-level-one": {
+    "objective": "Teach beginners to build professional PowerPoint presentations, from slides, text, images and SmartArt to multimedia, transitions, animations and delivery.",
+    "skills": [
+      "Slide creation",
+      "Text formatting",
+      "Images and shapes",
+      "SmartArt",
+      "Transitions and animations",
+      "Presentation delivery"
+    ],
+    "roles": [
+      "Administrative Assistant",
+      "Marketing Coordinator",
+      "Sales Representative",
+      "Office Assistant"
+    ]
+  },
+  "microsoft-powerpoint-level-two": {
+    "objective": "Help frequent presenters design stronger slides, integrate multimedia and advanced animation, collaborate on decks and deliver interactive presentations with impact.",
+    "skills": [
+      "Advanced slide design",
+      "Multimedia integration",
+      "Advanced animation",
+      "Interactive presentations",
+      "Deck collaboration",
+      "Presentation delivery"
+    ],
+    "roles": [
+      "Marketing Specialist",
+      "Sales Manager",
+      "Trainer",
+      "Communications Coordinator"
+    ]
+  },
+  "microsoft-project-level-one": {
+    "objective": "Introduce Microsoft Project to people new to project management, covering project file setup, tasks and milestones, resources, schedules and progress reporting.",
+    "skills": [
+      "Project setup",
+      "Task scheduling",
+      "Milestones",
+      "Resource assignment",
+      "Duration estimates",
+      "Progress tracking",
+      "Project reports"
+    ],
+    "roles": [
+      "Project Coordinator",
+      "Project Administrator",
+      "Project Team Member",
+      "Operations Coordinator"
+    ]
+  },
+  "microsoft-project-level-three": {
+    "objective": "Equip project managers to run complex projects and portfolios in Microsoft Project using critical path analysis, cost management, risk analysis and advanced reporting.",
+    "skills": [
+      "Critical path analysis",
+      "Resource optimization",
+      "Cost management",
+      "What-if analysis",
+      "Risk management",
+      "Portfolio management",
+      "Advanced reporting"
+    ],
+    "roles": [
+      "Project Manager",
+      "Program Manager",
+      "Senior Project Coordinator",
+      "PMO Lead"
+    ]
+  },
+  "microsoft-project-level-two": {
+    "objective": "Deepen Microsoft Project skills in advanced planning, resource levelling, progress tracking and stakeholder reporting for people coordinating projects.",
+    "skills": [
+      "Advanced scheduling",
+      "Resource levelling",
+      "Resource conflicts",
+      "Progress monitoring",
+      "Project reporting",
+      "Customization"
+    ],
+    "roles": [
+      "Project Manager",
+      "Project Coordinator",
+      "PMO Analyst",
+      "Team Lead"
+    ]
+  },
+  "microsoft-publisher-level-one": {
+    "objective": "Teach new users to lay out, build and finalize publications in Publisher 2019, from page setup and text boxes to pictures, the Design Checker and packaging for print.",
+    "skills": [
+      "Page layout",
+      "Rulers and guides",
+      "Text boxes",
+      "Working with pictures",
+      "Object layering",
+      "Design Checker",
+      "Print preparation"
+    ],
+    "roles": [
+      "Office Administrator",
+      "Marketing Assistant",
+      "Communications Assistant",
+      "Small Business Owner"
+    ]
+  },
+  "microsoft-publisher-level-two": {
+    "objective": "Extend Publisher 2019 skills into advanced layout and design, mail merge, interactive publications with multimedia, and collaborative publishing.",
+    "skills": [
+      "Advanced layout",
+      "Mail merge",
+      "Interactive publications",
+      "Multimedia integration",
+      "Collaborative publishing",
+      "Print and digital output"
+    ],
+    "roles": [
+      "Marketing Coordinator",
+      "Communications Specialist",
+      "Desktop Publisher",
+      "Office Administrator"
+    ],
+    "outcomes": [
+      "Apply advanced layout and design techniques to multi-page publications",
+      "Use mail merge to personalize publications for a list of recipients",
+      "Build interactive publications that include multimedia elements",
+      "Prepare publications for both print and digital distribution",
+      "Use Publisher collaboration features to review and share publications",
+      "Produce complex, professional documents for business and community use"
+    ]
+  },
+  "microsoft-teams": {
+    "objective": "Show professionals and team members how to set up and run Microsoft Teams for chat, channels, meetings and file sharing in remote and hybrid workplaces.",
+    "skills": [
+      "Teams and channels",
+      "Chat and @mentions",
+      "Online meetings",
+      "File sharing",
+      "Tabs and apps",
+      "Teams troubleshooting"
+    ],
+    "roles": [
+      "Team Coordinator",
+      "Administrative Assistant",
+      "Project Coordinator",
+      "Remote Team Lead"
+    ]
+  },
+  "microsoft-visio-level-one": {
+    "objective": "Teach beginners to create professional Visio diagrams, including flowcharts, organizational charts and floor plans, using shapes, connectors, stencils and themes.",
+    "skills": [
+      "Shapes and connectors",
+      "Stencils",
+      "Flowcharts",
+      "Organizational charts",
+      "Floor plans",
+      "Diagram formatting"
+    ],
+    "roles": [
+      "Business Analyst",
+      "Process Coordinator",
+      "Administrative Assistant",
+      "Facilities Coordinator"
+    ]
+  },
+  "microsoft-visio-level-two": {
+    "objective": "Advance Visio users into data-linked diagrams, custom shapes and templates, annotation, version control and export to other Office applications.",
+    "skills": [
+      "Data-linked diagrams",
+      "Custom shapes",
+      "Custom templates",
+      "Diagram annotation",
+      "Data visualization",
+      "Office integration"
+    ],
+    "roles": [
+      "Business Process Analyst",
+      "Systems Analyst",
+      "Network Technician",
+      "Technical Writer"
+    ]
+  },
+  "microsoft-word-level-4": {
+    "objective": "Prepare experienced Word users for expert-level work: custom styles and typography, real-time co-authoring, document comparison, SharePoint integration and long-document management.",
+    "skills": [
+      "Custom styles",
+      "Advanced typography",
+      "Co-authoring",
+      "Document comparison",
+      "SharePoint integration",
+      "Long-document management"
+    ],
+    "roles": [
+      "Document Specialist",
+      "Senior Executive Assistant",
+      "Technical Writer",
+      "Communications Specialist"
+    ]
+  },
+  "microsoft-word-level-one": {
+    "objective": "Teach new Word users to create, edit, format and proofread documents, including tables, images and page layout, to a professional standard.",
+    "skills": [
+      "Document creation",
+      "Text formatting",
+      "Paragraph formatting",
+      "Proofreading tools",
+      "Tables and images",
+      "Page layout"
+    ],
+    "roles": [
+      "Administrative Assistant",
+      "Receptionist",
+      "Office Clerk",
+      "Customer Service Representative"
+    ]
+  },
+  "microsoft-word-level-three": {
+    "objective": "Develop advanced Word skills in master documents, templates and themes, tables of contents, indexes, bibliographies, forms and integration with other applications.",
+    "skills": [
+      "Master documents",
+      "Custom templates",
+      "Tables of contents",
+      "Indexes and bibliographies",
+      "Interactive forms",
+      "Advanced reviewing"
+    ],
+    "roles": [
+      "Executive Assistant",
+      "Legal Assistant",
+      "Technical Writer",
+      "Document Coordinator"
+    ]
+  },
+  "microsoft-word-level-three-with-drills": {
+    "objective": "Reinforce advanced Word techniques through guided drills on version control, document merging, custom templates, tables of contents, indexes and forms.",
+    "skills": [
+      "Version control",
+      "Document merging",
+      "Custom templates",
+      "Tables of contents",
+      "Indexes",
+      "Form creation",
+      "Hands-on drills"
+    ],
+    "roles": [
+      "Executive Assistant",
+      "Legal Administrative Assistant",
+      "Document Specialist",
+      "Technical Writer"
+    ]
+  },
+  "microsoft-word-level-two": {
+    "objective": "Build on Word Level 1 with styles, long-document navigation, track changes, mail merge, macros and templates to make document work faster and more consistent.",
+    "skills": [
+      "Styles",
+      "Long documents",
+      "Track changes",
+      "Mail merge",
+      "Templates",
+      "Macros",
+      "Secure sharing"
+    ],
+    "roles": [
+      "Administrative Coordinator",
+      "Executive Assistant",
+      "Legal Assistant",
+      "Office Administrator"
+    ]
+  },
+  "ms-word-beginner-to-advanced": {
+    "objective": "Take learners through Microsoft Word from basic document formatting to advanced features, with lessons, assignments and assessments along the way.",
+    "skills": [
+      "Document formatting",
+      "Text editing",
+      "Page layout",
+      "Styles",
+      "Tables",
+      "Advanced Word features"
+    ],
+    "roles": [
+      "Administrative Assistant",
+      "Office Clerk",
+      "Document Coordinator"
+    ],
+    "outcomes": [
+      "Create and save Word documents with consistent formatting",
+      "Apply text, paragraph and page formatting to business documents",
+      "Use styles and tables to organize document content",
+      "Edit and proofread documents using Word's review tools",
+      "Apply advanced Word features to longer, more complex documents"
+    ]
+  },
+  "power-bi": {
+    "objective": "Teach learners to collect, clean and model data in Power BI Desktop, then publish dashboards and apps through the Power BI Service to support analysis.",
+    "skills": [
+      "Power BI Desktop",
+      "Power BI Service",
+      "Data transformation",
+      "Data modeling",
+      "Calculated measures",
+      "Dashboards",
+      "Data visualization"
+    ],
+    "roles": [
+      "Business Intelligence Analyst",
+      "Data Analyst",
+      "Reporting Analyst",
+      "Power BI Developer"
+    ]
+  },
+  "sharepoint-end-user": {
+    "objective": "Help end users navigate SharePoint and use its sites, libraries, lists, pages and permissions for document management and team collaboration.",
+    "skills": [
+      "SharePoint navigation",
+      "Document libraries",
+      "Lists",
+      "Pages and web parts",
+      "Site permissions",
+      "Document collaboration"
+    ],
+    "roles": [
+      "Administrative Assistant",
+      "Project Coordinator",
+      "Records Clerk",
+      "Team Lead"
+    ]
+  },
+  "accounting-basics": {
+    "objective": "Introduce beginners to the language of accounting, from bookkeeping, debits and credits to financial statements, accounting standards, budgeting and basic analysis.",
+    "skills": [
+      "Bookkeeping",
+      "Debits and credits",
+      "Financial statements",
+      "Accounting standards",
+      "Budgeting",
+      "Basic financial analysis"
+    ],
+    "roles": [
+      "Bookkeeper",
+      "Accounting Clerk",
+      "Accounts Payable Clerk",
+      "Office Administrator"
+    ]
+  },
+  "introduction-to-accounting": {
+    "objective": "Build a foundation in Canadian financial and managerial accounting, from preparing statements under Canadian GAAP to budgeting, accounting software, tax basics and ethics.",
+    "skills": [
+      "Canadian GAAP",
+      "Financial statement preparation",
+      "Revenue recognition",
+      "Managerial accounting",
+      "Budgeting and cost control",
+      "Accounting software",
+      "Canadian tax basics"
+    ],
+    "roles": [
+      "Accounting Clerk",
+      "Junior Accountant",
+      "Bookkeeper",
+      "Accounts Receivable Clerk"
+    ]
+  },
+  "introduction-to-accounting-terminology": {
+    "objective": "Teach the accounting vocabulary used in Canadian financial reporting, taxation, auditing, costing and budgeting so learners can read and use it accurately.",
+    "skills": [
+      "Accounting terminology",
+      "Financial reporting terms",
+      "Cost terminology",
+      "Budgeting and forecasting",
+      "Canadian tax terminology",
+      "Auditing terminology",
+      "IFRS concepts"
+    ],
+    "roles": [
+      "Accounting Clerk",
+      "Accounting Assistant",
+      "Audit Assistant",
+      "Finance Administrator"
+    ]
+  },
+  "introduction-to-quickbooks": {
+    "objective": "Teach small business owners and new bookkeepers to set up QuickBooks and use it for customers, vendors, invoicing, banking, income and expenses and financial reports.",
+    "skills": [
+      "QuickBooks setup",
+      "Customer and vendor records",
+      "Invoicing",
+      "Bank reconciliation",
+      "Expense tracking",
+      "Financial reports",
+      "Payroll basics"
+    ],
+    "roles": [
+      "Bookkeeper",
+      "Accounting Clerk",
+      "Office Manager",
+      "Small Business Owner"
+    ]
+  },
+  "introduction-to-sage": {
+    "objective": "Introduce the Sage mathematics software system and its use for numerical and symbolic computation, linear algebra, data visualization and project-based problem solving.",
+    "skills": [
+      "Sage interface",
+      "Mathematical computation",
+      "Symbolic computation",
+      "Linear algebra",
+      "Data visualization",
+      "Problem solving"
+    ],
+    "roles": [
+      "Research Assistant",
+      "Mathematics Tutor",
+      "Junior Data Analyst"
+    ]
+  },
+  "quickbooks": {
+    "objective": "Help business owners and accounting staff run their books in QuickBooks, covering the chart of accounts, sales and receivables, payables, reconciliation, inventory, sales tax and reports.",
+    "skills": [
+      "Chart of accounts",
+      "Accounts receivable",
+      "Accounts payable",
+      "Bank reconciliation",
+      "Inventory tracking",
+      "Sales tax",
+      "Financial reporting"
+    ],
+    "roles": [
+      "Bookkeeper",
+      "Full-Charge Bookkeeper",
+      "Accounting Clerk",
+      "Accounts Payable Administrator"
+    ]
+  },
+  "bootcamp-digital-marketing": {
+    "objective": "Give participants five intensive days of hands-on digital marketing practice, from content and pay-per-click advertising to conversion, analytics and a strategy plan project.",
+    "skills": [
+      "Digital marketing strategy",
+      "Content marketing",
+      "PPC advertising",
+      "Conversion optimization",
+      "Web analytics",
+      "Performance tracking"
+    ],
+    "roles": [
+      "Digital Marketing Coordinator",
+      "Marketing Assistant",
+      "PPC Specialist",
+      "Social Media Coordinator"
+    ]
+  },
+  "building-and-maintaining-customer-relationships": {
+    "objective": "Teach customer-facing staff to attract, engage and retain customers through rapport-building communication, service excellence, relationship selling and retention measures.",
+    "skills": [
+      "Customer segmentation",
+      "Rapport building",
+      "Customer service",
+      "Relationship selling",
+      "Customer retention",
+      "Relationship metrics"
+    ],
+    "roles": [
+      "Account Manager",
+      "Customer Success Representative",
+      "Client Relations Coordinator",
+      "Sales Representative"
+    ]
+  },
+  "conflict-management-and-negotiation-strategies-for-sales": {
+    "objective": "Equip sales professionals and business owners to defuse conflict with clients and choose the right negotiation approach to close deals ethically.",
+    "skills": [
+      "Conflict resolution",
+      "Negotiation styles",
+      "Negotiation preparation",
+      "Client communication",
+      "Relationship management",
+      "Ethical negotiation"
+    ],
+    "roles": [
+      "Sales Representative",
+      "Account Executive",
+      "Key Account Manager",
+      "Business Development Representative"
+    ]
+  },
+  "cs-level-2-sales-management": {
+    "objective": "Develop an understanding of how sales are planned and managed, from sales strategy and customer relationships to negotiation, team performance and ethical practice.",
+    "skills": [
+      "Sales planning",
+      "Sales strategy",
+      "Customer relationship management",
+      "Negotiation and closing",
+      "Sales performance analysis",
+      "Sales ethics"
+    ],
+    "roles": [
+      "Sales Supervisor",
+      "Inside Sales Representative",
+      "Sales Coordinator",
+      "Assistant Sales Manager"
+    ]
+  },
+  "intermediate-sales-skills": {
+    "objective": "Strengthen sales skills in persuasion, rapport, prospecting, negotiation and customer relationship management, applied through real-world scenarios and case studies.",
+    "skills": [
+      "Persuasion techniques",
+      "Rapport building",
+      "Prospecting",
+      "Lead generation",
+      "Negotiation",
+      "CRM practices",
+      "Sales self-assessment"
+    ],
+    "roles": [
+      "Sales Representative",
+      "Account Executive",
+      "Business Development Representative",
+      "Retail Sales Lead"
+    ]
+  },
+  "intro-to-the-marketing-online-strategies": {
+    "objective": "Introduce business owners, marketers and students to the main online marketing channels and how to combine SEO, SEM, content, social, email and analytics into one strategy.",
+    "skills": [
+      "Digital marketing strategy",
+      "SEO",
+      "SEM and PPC",
+      "Content marketing",
+      "Social media marketing",
+      "Email automation",
+      "Web analytics",
+      "Retargeting"
+    ],
+    "roles": [
+      "Digital Marketing Specialist",
+      "Marketing Coordinator",
+      "SEO Specialist",
+      "Social Media Coordinator"
+    ]
+  },
+  "introduction-to-sales": {
+    "objective": "Lay the groundwork for a sales career by covering the full sales process, from prospecting and presentations to handling objections, sales tools, metrics, closing and ethics.",
+    "skills": [
+      "Sales process",
+      "Prospecting",
+      "Product presentation",
+      "Objection handling",
+      "Sales tools",
+      "Closing techniques",
+      "Sales metrics"
+    ],
+    "roles": [
+      "Sales Representative",
+      "Inside Sales Associate",
+      "Retail Sales Associate",
+      "Business Development Representative"
+    ]
+  },
+  "marketing-101": {
+    "objective": "Build a foundation in marketing principles, including the marketing mix, segmentation and positioning, branding, digital and social channels and marketing metrics.",
+    "skills": [
+      "Marketing mix",
+      "Segmentation and targeting",
+      "Positioning",
+      "Branding",
+      "Digital marketing basics",
+      "Marketing metrics"
+    ],
+    "roles": [
+      "Marketing Assistant",
+      "Marketing Coordinator",
+      "Brand Assistant",
+      "Junior Marketing Associate"
+    ]
+  },
+  "marketing-research-and-planning-to-increase-sales-leads": {
+    "objective": "Teach marketers and business owners to design and run marketing research, analyse the findings and turn them into strategic plans that generate sales leads.",
+    "skills": [
+      "Research design",
+      "Quantitative research",
+      "Qualitative research",
+      "Competitive analysis",
+      "Market positioning",
+      "Marketing planning",
+      "Lead generation"
+    ],
+    "roles": [
+      "Marketing Research Analyst",
+      "Marketing Coordinator",
+      "Lead Generation Specialist",
+      "Market Analyst"
+    ]
+  },
+  "building-a-marketing-plan-for-your-business": {
+    "objective": "Guide business owners and marketers through writing a marketing plan for their own business, from market analysis and positioning to tactics, branding and implementation.",
+    "skills": [
+      "Market research",
+      "Unique selling proposition",
+      "Brand positioning",
+      "Marketing strategy",
+      "Digital tactics",
+      "Plan implementation"
+    ],
+    "roles": [
+      "Small Business Owner",
+      "Marketing Manager",
+      "Marketing Coordinator",
+      "Entrepreneur"
+    ]
+  },
+  "business-administration": {
+    "objective": "Introduce the core principles of business administration: organizational structure, management functions, operations, strategy, decision making and financial, marketing and HR basics.",
+    "skills": [
+      "Organizational structure",
+      "Management principles",
+      "Business operations",
+      "Strategic decision making",
+      "Financial fundamentals",
+      "Business communication"
+    ],
+    "roles": [
+      "Business Administrator",
+      "Office Manager",
+      "Operations Coordinator",
+      "Administrative Officer"
+    ]
+  },
+  "business-law": {
+    "objective": "Help entrepreneurs, managers and professionals understand the legal framework of business, including contracts, business entities, compliance, dispute resolution and intellectual property.",
+    "skills": [
+      "Contract law",
+      "Tort law",
+      "Business entities",
+      "Compliance",
+      "Dispute resolution",
+      "Intellectual property"
+    ],
+    "roles": [
+      "Contracts Administrator",
+      "Business Owner",
+      "Compliance Coordinator",
+      "Office Manager"
+    ]
+  },
+  "effective-business-writing": {
+    "objective": "Improve the clarity and structure of workplace writing, so emails, memos, reports and proposals suit their audience and are carefully edited.",
+    "skills": [
+      "Audience analysis",
+      "Clear and concise writing",
+      "Business emails",
+      "Reports and proposals",
+      "Professional tone",
+      "Editing and proofreading"
+    ],
+    "roles": [
+      "Administrative Assistant",
+      "Communications Coordinator",
+      "Project Coordinator",
+      "Office Manager"
+    ]
+  },
+  "effective-interpersonal-communication": {
+    "objective": "Develop interpersonal communication skills for work, including verbal and non-verbal techniques, active listening, feedback and ways to overcome communication barriers in teams.",
+    "skills": [
+      "Verbal communication",
+      "Non-verbal communication",
+      "Active listening",
+      "Giving feedback",
+      "Emotional intelligence",
+      "Team collaboration"
+    ],
+    "roles": [
+      "Team Lead",
+      "Customer Service Representative",
+      "Human Resources Assistant",
+      "Project Coordinator"
+    ]
+  },
+  "effective-time-management": {
+    "objective": "Help professionals set priorities, plan and schedule their work, and manage procrastination and distractions using practical time management tools.",
+    "skills": [
+      "Goal setting",
+      "Prioritization",
+      "Planning and scheduling",
+      "Managing procrastination",
+      "Productivity tools",
+      "Focus management"
+    ],
+    "roles": [
+      "Administrative Assistant",
+      "Project Coordinator",
+      "Team Lead",
+      "Office Manager"
+    ]
+  },
+  "innovation-and-entrepreneurship": {
+    "objective": "Explore how to identify and evaluate opportunities, build an innovation culture and take an idea to a funded, scalable and sustainable business.",
+    "skills": [
+      "Opportunity evaluation",
+      "Feasibility assessment",
+      "Innovation culture",
+      "Business model development",
+      "Startup funding",
+      "Scaling a business"
+    ],
+    "roles": [
+      "Entrepreneur",
+      "Small Business Owner",
+      "Innovation Coordinator",
+      "Business Development Associate"
+    ]
+  },
+  "intro-to-branding-and-marketing": {
+    "objective": "Show how branding and marketing work together, from brand vision, personality and identity to the marketing mix, digital channels and metrics.",
+    "skills": [
+      "Brand strategy",
+      "Brand identity",
+      "Brand positioning",
+      "Marketing mix",
+      "Social media and email",
+      "Marketing analytics"
+    ],
+    "roles": [
+      "Brand Coordinator",
+      "Marketing Coordinator",
+      "Marketing Assistant",
+      "Communications Assistant"
+    ]
+  },
+  "intro-to-business-administration": {
+    "objective": "Give newcomers to business a broad introduction to management, marketing, financial management, accounting basics and operations management.",
+    "skills": [
+      "Management principles",
+      "Organizational structure",
+      "Marketing fundamentals",
+      "Financial management",
+      "Accounting basics",
+      "Operations management"
+    ],
+    "roles": [
+      "Administrative Assistant",
+      "Business Office Assistant",
+      "Operations Assistant",
+      "Junior Business Analyst"
+    ]
+  },
+  "introduction-to-business-marketing": {
+    "objective": "Introduce beginners to how businesses create value through marketing, covering consumer behaviour, segmentation and positioning, the marketing mix, branding and digital planning.",
+    "skills": [
+      "Consumer behaviour",
+      "Market segmentation",
+      "Targeting and positioning",
+      "Marketing mix",
+      "Competitive branding",
+      "Marketing planning"
+    ],
+    "roles": [
+      "Marketing Assistant",
+      "Marketing Coordinator",
+      "Sales and Marketing Associate",
+      "Junior Brand Associate"
+    ]
+  },
+  "managing-conflict": {
+    "objective": "Equip learners to understand the causes, types and stages of workplace conflict and to resolve it through communication, negotiation and problem solving.",
+    "skills": [
+      "Conflict analysis",
+      "Stages of conflict",
+      "Resolution communication",
+      "Negotiation",
+      "Problem solving",
+      "Workplace relationships"
+    ],
+    "roles": [
+      "Team Lead",
+      "Human Resources Coordinator",
+      "Supervisor",
+      "Customer Service Supervisor"
+    ]
+  },
+  "cs-level-1-intro-to-customer-service": {
+    "objective": "Introduce the foundations of customer service: understanding customer needs, communicating clearly, meeting service standards and handling issues and complaints.",
+    "skills": [
+      "Customer needs analysis",
+      "Service standards",
+      "Customer communication",
+      "Complaint handling",
+      "Professionalism",
+      "Customer satisfaction"
+    ],
+    "roles": [
+      "Customer Service Representative",
+      "Front Desk Associate",
+      "Call Centre Agent",
+      "Retail Associate"
+    ]
+  },
+  "cs-level-3-advanced-customer-service": {
+    "objective": "Build advanced customer service competencies in customer experience strategy, complex interactions, service recovery, emotional intelligence, service leadership and technology.",
+    "skills": [
+      "Customer experience management",
+      "Complex interactions",
+      "Service recovery",
+      "Emotional intelligence",
+      "Customer retention",
+      "Service leadership"
+    ],
+    "roles": [
+      "Customer Service Team Lead",
+      "Customer Experience Specialist",
+      "Client Services Supervisor",
+      "Customer Success Manager"
+    ]
+  },
+  "customer-service-for-administration-10-days": {
+    "objective": "Help administrative professionals serve internal and external customers well, with phone and email etiquette, problem solving and conflict resolution.",
+    "skills": [
+      "Phone etiquette",
+      "Email communication",
+      "Problem solving",
+      "Conflict resolution",
+      "Relationship building",
+      "Professionalism"
+    ],
+    "roles": [
+      "Administrative Assistant",
+      "Receptionist",
+      "Office Coordinator",
+      "Client Service Administrator"
+    ]
+  },
+  "customer-service-level-4-10-days": {
+    "objective": "Prepare experienced staff for Level 4 customer service roles with advanced complaint handling, service recovery, communication across channels and service leadership.",
+    "skills": [
+      "Advanced complaint handling",
+      "Service recovery",
+      "Omnichannel communication",
+      "Advanced problem solving",
+      "Customer loyalty",
+      "Service leadership"
+    ],
+    "roles": [
+      "Customer Service Supervisor",
+      "Customer Experience Manager",
+      "Client Services Team Lead",
+      "Contact Centre Supervisor"
+    ]
+  },
+  "customer-service-level-one-10-days": {
+    "objective": "Build the fundamentals of customer service through role-plays and case studies: communication, active listening, empathy, standards and handling inquiries and complaints.",
+    "skills": [
+      "Active listening",
+      "Empathy",
+      "Service standards",
+      "Complaint handling",
+      "Multi-channel service",
+      "Time management"
+    ],
+    "roles": [
+      "Customer Service Representative",
+      "Call Centre Agent",
+      "Retail Associate",
+      "Front Desk Agent"
+    ]
+  },
+  "customer-service-level-three-10-days": {
+    "objective": "Develop Level 3 customer service proficiency in exceeding expectations, resolving conflict, using technology and building a customer-centric culture through simulations.",
+    "skills": [
+      "Conflict resolution",
+      "Exceeding expectations",
+      "Service technology",
+      "Customer-centric culture",
+      "Role-play simulation",
+      "Continuous improvement"
+    ],
+    "roles": [
+      "Customer Service Team Lead",
+      "Customer Experience Coordinator",
+      "Senior Client Services Representative",
+      "Service Desk Lead"
+    ]
+  },
+  "customer-service-level-two-10-days": {
+    "objective": "Advance customer service skills for complex interactions, with personalization, empowered decision making, cross-cultural service and emotional intelligence.",
+    "skills": [
+      "Advanced communication",
+      "Difficult conversations",
+      "Personalized service",
+      "Decision making",
+      "Cross-cultural service",
+      "Emotional intelligence"
+    ],
+    "roles": [
+      "Senior Customer Service Representative",
+      "Client Care Specialist",
+      "Customer Support Specialist",
+      "Guest Services Agent"
+    ]
+  },
+  "effective-business-communication": {
+    "objective": "Strengthen written, verbal and non-verbal business communication so professionals can adapt their style to colleagues, clients and stakeholders and present ideas clearly.",
+    "skills": [
+      "Written communication",
+      "Verbal communication",
+      "Presentations",
+      "Non-verbal communication",
+      "Audience adaptation",
+      "Message structure"
+    ],
+    "roles": [
+      "Administrative Coordinator",
+      "Account Coordinator",
+      "Team Lead",
+      "Communications Assistant"
+    ]
+  },
+  "intro-to-leadership-skills": {
+    "objective": "Give new and aspiring leaders a grounding in leadership styles, communication, decision making, team building, change management, conflict resolution and ethical leadership.",
+    "skills": [
+      "Leadership styles",
+      "Leadership communication",
+      "Decision making",
+      "Team building",
+      "Change management",
+      "Ethical leadership"
+    ],
+    "roles": [
+      "Team Lead",
+      "Supervisor",
+      "Assistant Manager",
+      "Project Coordinator"
+    ]
+  },
+  "intro-to-organizational-behavior": {
+    "objective": "Explain how individuals, groups and structures interact in organizations, covering motivation, perception, group dynamics, culture and leadership in the workplace.",
+    "skills": [
+      "Motivation",
+      "Perception and attitudes",
+      "Group dynamics",
+      "Interpersonal influence",
+      "Organizational culture",
+      "Organizational structure"
+    ],
+    "roles": [
+      "Human Resources Assistant",
+      "Team Lead",
+      "Supervisor",
+      "Operations Coordinator"
+    ]
+  },
+  "big-data-self-paced-course": {
+    "objective": "Introduce learners at their own pace to big data ecosystems and how HDFS, YARN and distributed processing are used to store and process large volumes of data.",
+    "skills": [
+      "Big data concepts",
+      "HDFS",
+      "YARN",
+      "Distributed processing",
+      "Hadoop ecosystem",
+      "Data architecture"
+    ],
+    "roles": [
+      "Junior Data Engineer",
+      "Hadoop Developer Trainee",
+      "Data Analyst",
+      "Big Data Support Analyst"
+    ]
+  },
+  "big-data-using-apache-hadoop": {
+    "objective": "Develop job-ready big data skills across Hadoop development, administration and testing and Spark analytics, applied in real-life projects and a capstone.",
+    "skills": [
+      "HDFS",
+      "MapReduce and YARN",
+      "Hive and Pig",
+      "Sqoop and Flume",
+      "Apache Spark",
+      "Spark SQL and Streaming",
+      "Avro data formats"
+    ],
+    "roles": [
+      "Big Data Engineer",
+      "Hadoop Developer",
+      "Spark Developer",
+      "Hadoop Administrator"
+    ]
+  },
+  "big-data-using-apache-hadoop-for-beginners": {
+    "objective": "Give beginners a practical start in big data, covering Hadoop storage, MapReduce and YARN and the basics of developing and administering Hadoop applications.",
+    "skills": [
+      "Big data fundamentals",
+      "Hadoop architecture",
+      "HDFS storage",
+      "MapReduce",
+      "YARN",
+      "Cluster monitoring"
+    ],
+    "roles": [
+      "Junior Data Engineer",
+      "Hadoop Developer Trainee",
+      "Data Operations Analyst"
+    ]
+  },
+  "data-analysis-and-wrangling-with-sql": {
+    "objective": "Teach beginners to query, clean and transform relational data with SQL, from filters and aggregates to joins, subqueries, Oracle database objects and an introduction to PL/SQL.",
+    "skills": [
+      "SQL queries",
+      "Filtering and aggregation",
+      "Joins and subqueries",
+      "Data cleaning",
+      "Oracle Database",
+      "Database objects",
+      "PL/SQL basics"
+    ],
+    "roles": [
+      "Data Analyst",
+      "SQL Analyst",
+      "Reporting Analyst",
+      "Database Support Analyst"
+    ]
+  },
+  "data-platform-architecture": {
+    "objective": "Give aspiring data architects and engineers a short grounding in designing data platforms: pipelines, storage choices, batch and real-time processing, security and governance.",
+    "skills": [
+      "Data platform design",
+      "Data pipelines",
+      "Storage selection",
+      "Batch and real-time processing",
+      "Data governance",
+      "Performance optimization"
+    ],
+    "roles": [
+      "Data Architect",
+      "Data Engineer",
+      "Data Platform Engineer",
+      "Solutions Architect"
+    ]
+  },
+  "data-science-program": {
+    "objective": "Develop working data science skills from data acquisition and wrangling to analysis, machine learning and Tableau visualization, brought together in a capstone project.",
+    "skills": [
+      "Data acquisition",
+      "Data wrangling",
+      "Data analysis",
+      "Machine learning",
+      "Predictive modelling",
+      "Tableau",
+      "Data visualization"
+    ],
+    "roles": [
+      "Data Scientist",
+      "Data Analyst",
+      "Machine Learning Analyst",
+      "Business Intelligence Analyst"
+    ]
+  },
+  "data-science-program-for-beginners": {
+    "objective": "Introduce beginners to the foundations of data science: types of data, collection and cleaning, visualization, and the basics of machine learning and predictive models.",
+    "skills": [
+      "Data types",
+      "Data collection",
+      "Data cleaning",
+      "Data visualization",
+      "Machine learning basics",
+      "Model evaluation"
+    ],
+    "roles": [
+      "Junior Data Analyst",
+      "Data Science Trainee",
+      "Research Assistant",
+      "Reporting Analyst"
+    ],
+    "outcomes": [
+      "Explain the main types of data and how they are collected",
+      "Clean and prepare data for analysis",
+      "Create visualizations that communicate patterns in data",
+      "Describe how data science is applied in finance, healthcare and retail",
+      "Build a simple predictive model using a machine learning algorithm",
+      "Evaluate a model's performance using appropriate measures"
+    ]
+  },
+  "excel-deep-dive-data-list-management": {
+    "objective": "Help Excel users organize and maintain large data lists, using tables, forms, sorting, filtering, subtotals and database functions to keep data accurate and ready for analysis.",
+    "skills": [
+      "Excel tables",
+      "Data forms",
+      "Sorting",
+      "Advanced filtering",
+      "Subtotals",
+      "Database functions",
+      "Data validation"
+    ],
+    "roles": [
+      "Data Entry Specialist",
+      "Administrative Coordinator",
+      "Inventory Analyst",
+      "Reporting Clerk"
+    ]
+  },
+  "introduction-to-artificial-intelligence-ai": {
+    "objective": "Give anyone curious about AI a short, self-paced overview of what it is and how it is applied in healthcare, finance, business and entertainment, along with its ethical and social implications.",
+    "skills": [
+      "AI fundamentals",
+      "AI in healthcare",
+      "AI in finance",
+      "AI in business",
+      "AI ethics",
+      "Societal impact of AI"
+    ],
+    "roles": [
+      "Business Analyst",
+      "Digital Transformation Coordinator",
+      "Product Coordinator"
+    ]
+  },
+  "introduction-to-big-data": {
+    "objective": "Offer a free, self-paced introduction to big data and the Hadoop ecosystem, explaining how HDFS, MapReduce and YARN store and process large datasets.",
+    "skills": [
+      "Big data fundamentals",
+      "Hadoop ecosystem",
+      "HDFS",
+      "MapReduce",
+      "YARN",
+      "Distributed processing"
+    ],
+    "roles": [
+      "Junior Data Engineer",
+      "Data Analyst",
+      "IT Support Analyst"
+    ]
+  },
+  "introduction-to-business-intelligence-and-analytics": {
+    "objective": "Introduce business analytics for decision making alongside the business finance concepts that analysts need to interpret results.",
+    "skills": [
+      "Business analytics",
+      "Decision making",
+      "Business finance",
+      "Data interpretation",
+      "Reporting basics",
+      "Analytical techniques"
+    ],
+    "roles": [
+      "Business Intelligence Analyst",
+      "Junior Business Analyst",
+      "Reporting Analyst"
+    ],
+    "outcomes": [
+      "Explain how business analytics supports decision making",
+      "Apply basic analytical techniques to business data",
+      "Interpret core business finance concepts",
+      "Connect analytical findings to financial outcomes",
+      "Present results in a form decision makers can use"
+    ]
+  },
+  "skilling-with-data-platforms": {
+    "objective": "Introduce modern data platform architectures and show how ingestion, storage, processing, delivery, governance and security layers meet an organization's end-to-end data needs.",
+    "skills": [
+      "Data platform architecture",
+      "Data ingestion",
+      "Data storage",
+      "Data processing",
+      "Data governance",
+      "Data security"
+    ],
+    "roles": [
+      "Data Engineer",
+      "Data Platform Analyst",
+      "Junior Data Architect",
+      "BI Developer"
+    ]
+  },
+  "statistics-for-decision-making": {
+    "objective": "Teach the statistics needed to analyse and interpret data for decisions, from sampling and hypothesis testing to ANOVA, regression and principal component analysis.",
+    "skills": [
+      "Descriptive statistics",
+      "Sampling",
+      "Hypothesis testing",
+      "ANOVA",
+      "Linear regression",
+      "Principal component analysis"
+    ],
+    "roles": [
+      "Data Analyst",
+      "Business Analyst",
+      "Research Analyst",
+      "Quality Analyst"
+    ]
+  },
+  "storytelling-with-advanced-visualization-tableau": {
+    "objective": "Teach learners to turn data into clear stories in Tableau, building interactive dashboards with filtering and drill-down for different audiences.",
+    "skills": [
+      "Tableau",
+      "Data storytelling",
+      "Dashboard design",
+      "Interactive filters",
+      "Drill-down analysis",
+      "Visualization best practices"
+    ],
+    "roles": [
+      "Data Visualization Analyst",
+      "Business Intelligence Analyst",
+      "Tableau Developer",
+      "Reporting Analyst"
+    ],
+    "outcomes": [
+      "Apply data visualization principles to support a clear narrative",
+      "Identify key insights in a dataset to build a story around",
+      "Build dashboards in Tableau that are easy to read and use",
+      "Add interactivity, filtering and drill-down to Tableau visualizations",
+      "Incorporate images and other media into visualizations",
+      "Present data stories in reports and presentations for different audiences"
+    ]
+  },
+  "fundamentals-of-c": {
+    "objective": "Give new and returning programmers a short, structured start in C, covering data types, operators, control structures and functions so they can write well-organized code.",
+    "skills": [
+      "C syntax",
+      "Data types and variables",
+      "Operators and expressions",
+      "Control structures",
+      "Functions",
+      "Structured programming"
+    ],
+    "roles": [
+      "Junior Software Developer",
+      "Embedded Systems Trainee",
+      "Programming Student",
+      "QA Tester"
+    ],
+    "outcomes": [
+      "Explain where C fits among modern programming languages",
+      "Declare variables using the appropriate C data types",
+      "Build expressions with arithmetic, relational and logical operators",
+      "Apply if, switch and loop structures to control program flow",
+      "Write and call functions to organize C code into reusable parts"
+    ]
+  },
+  "fundamentals-of-c-programming": {
+    "objective": "Introduce aspiring programmers to the essential concepts of C through a self-paced course that builds a base for learning other languages.",
+    "skills": [
+      "C programming basics",
+      "Program structure",
+      "Variables",
+      "Control flow",
+      "Functions",
+      "Problem solving"
+    ],
+    "roles": [
+      "Programming Student",
+      "Junior Developer",
+      "IT Support Trainee"
+    ],
+    "outcomes": [
+      "Explain the basic structure of a C program",
+      "Write simple C programs that compile and run",
+      "Use variables and data types to store values",
+      "Apply conditions and loops to solve simple problems",
+      "Describe how C fundamentals carry over to other languages"
+    ]
+  },
+  "fundamentals-of-data-structure-with-c": {
+    "objective": "Teach students to design and implement core data structures and algorithms in C, from stacks, queues and linked lists to trees, graphs, searching and sorting.",
+    "skills": [
+      "Stacks and queues",
+      "Linked lists",
+      "Trees",
+      "Graphs",
+      "Searching algorithms",
+      "Sorting algorithms",
+      "C programming"
+    ],
+    "roles": [
+      "Junior Software Developer",
+      "Software Engineering Student",
+      "Embedded Developer Trainee",
+      "QA Engineer"
+    ],
+    "outcomes": [
+      "Explain why data structures matter for efficient programs",
+      "Implement stacks and queues in C",
+      "Build and traverse singly and doubly linked lists",
+      "Construct and traverse tree structures",
+      "Represent graphs and apply search and sort algorithms",
+      "Choose a suitable data structure for a given problem"
+    ]
+  },
+  "fundamentals-of-devops": {
+    "objective": "Introduce developers, system administrators and IT staff to DevOps practice, including continuous integration and deployment, release management, infrastructure as code and KPIs.",
+    "skills": [
+      "DevOps principles",
+      "Continuous integration",
+      "Continuous deployment",
+      "Release management",
+      "Infrastructure as code",
+      "DevOps KPIs"
+    ],
+    "roles": [
+      "Junior DevOps Engineer",
+      "Build and Release Engineer",
+      "System Administrator",
+      "Software Developer"
+    ]
+  },
+  "fundamentals-of-java-full-stack-program": {
+    "objective": "Train learners to build front-end and back-end web applications with Java, moving from HTML, CSS, JavaScript and Angular to Core Java, Spring, JPA with Hibernate, SQL and a capstone.",
+    "skills": [
+      "Core Java",
+      "Spring",
+      "JPA and Hibernate",
+      "SQL",
+      "Angular",
+      "TypeScript",
+      "HTML and CSS",
+      "DevOps basics"
+    ],
+    "roles": [
+      "Java Full Stack Developer",
+      "Junior Java Developer",
+      "Web Application Developer",
+      "Software Developer"
+    ]
+  },
+  "fundamentals-of-python-for-analytics": {
+    "objective": "Teach the Python fundamentals analysts need, from syntax, functions and object-oriented concepts to libraries and handling data in Python.",
+    "skills": [
+      "Python syntax",
+      "Data types",
+      "Functions and modules",
+      "Object-oriented Python",
+      "Python libraries",
+      "Data handling"
+    ],
+    "roles": [
+      "Junior Data Analyst",
+      "Analytics Trainee",
+      "Reporting Analyst",
+      "Python Developer Trainee"
+    ],
+    "outcomes": [
+      "Write Python code using variables, operators and control flow",
+      "Define functions and organize code into modules",
+      "Use classes and objects to structure Python programs",
+      "Work with lists, tuples and dictionaries to hold data",
+      "Apply Python libraries to load and handle datasets",
+      "Prepare data in Python for further analysis"
+    ]
+  },
+  "insight-to-java-full-stack-program": {
+    "objective": "Give beginners a first look at full stack development with Java, covering HTML, CSS, Bootstrap, JavaScript and Core Java as preparation for further study.",
+    "skills": [
+      "HTML",
+      "CSS3",
+      "Bootstrap",
+      "JavaScript",
+      "Core Java",
+      "Web page structure"
+    ],
+    "roles": [
+      "Junior Web Developer",
+      "Front-End Developer Trainee",
+      "Java Developer Trainee"
+    ],
+    "outcomes": [
+      "Build structured web pages with HTML",
+      "Style pages with CSS3 and Bootstrap",
+      "Add interactive behaviour with JavaScript",
+      "Write basic Core Java programs",
+      "Explain how front-end and back-end layers fit together in a Java application"
+    ]
+  },
+  "introduction-to-data-structure-with-python": {
+    "objective": "Build a thorough understanding of data structures and algorithms in Python, from stacks, queues and linked lists to recursion, dynamic programming, hash tables, trees and graphs.",
+    "skills": [
+      "Abstract data types",
+      "Running time analysis",
+      "Linked lists",
+      "Recursion",
+      "Dynamic programming",
+      "Hash tables",
+      "Trees and graphs",
+      "Sorting and searching"
+    ],
+    "roles": [
+      "Python Developer",
+      "Junior Software Engineer",
+      "Data Engineering Trainee",
+      "Technical Interview Candidate"
+    ]
+  },
+  "introduction-to-data-structures-with-cplusplus": {
+    "objective": "Introduce data structures through C++, teaching learners to design, implement and analyse arrays, linked lists, stacks, queues, trees and graphs and the algorithms that use them.",
+    "skills": [
+      "C++ programming",
+      "Arrays",
+      "Linked lists",
+      "Stacks and queues",
+      "Trees",
+      "Graphs",
+      "Algorithm analysis"
+    ],
+    "roles": [
+      "Junior C++ Developer",
+      "Software Engineering Student",
+      "Game Programming Trainee",
+      "QA Engineer"
+    ]
+  },
+  "introduction-to-java-fullstack-with-devops": {
+    "objective": "Prepare learners to develop full stack Java applications, combining front-end interfaces, Java back-end frameworks and relational databases with DevOps practices.",
+    "skills": [
+      "Core Java",
+      "Java frameworks",
+      "Front-end development",
+      "Relational databases",
+      "DevOps practices",
+      "Application architecture"
+    ],
+    "roles": [
+      "Java Full Stack Developer",
+      "Junior DevOps Engineer",
+      "Back-End Developer",
+      "Software Developer"
+    ]
+  },
+  "introduction-to-principles-of-programming": {
+    "objective": "Lay a language-independent foundation in programming principles, including data types, variables, subprograms, abstract data types, and functional and scripting languages.",
+    "skills": [
+      "Programming concepts",
+      "Data types",
+      "Variables and scope",
+      "Subprograms",
+      "Abstract data types",
+      "Functional programming",
+      "Scripting languages"
+    ],
+    "roles": [
+      "Programming Student",
+      "Junior Developer",
+      "IT Trainee"
+    ],
+    "outcomes": [
+      "Explain the core concepts that underpin programming languages",
+      "Compare how data types and variables work across languages",
+      "Use subprograms and blocks to structure code",
+      "Describe abstract data types and why they are used",
+      "Distinguish functional programming languages from scripting languages"
+    ]
+  },
+  "java-full-stack-program": {
+    "objective": "Take beginners through the full Java web stack, from HTML, JavaScript and Angular to Core Java, design patterns, JDBC, JPA with Hibernate, Spring and DevOps, ending in a capstone.",
+    "skills": [
+      "Core Java",
+      "Spring",
+      "JDBC",
+      "JPA and Hibernate",
+      "Design patterns",
+      "Angular",
+      "SQL",
+      "DevOps basics"
+    ],
+    "roles": [
+      "Java Full Stack Developer",
+      "Junior Java Developer",
+      "Web Developer",
+      "Software Developer"
+    ]
+  },
+  "learn-python-as-expert": {
+    "objective": "Advance Python programmers into expert techniques: decorators, generators, metaclasses and context managers, plus data structures, algorithms, OOP design and the standard library.",
+    "skills": [
+      "Decorators",
+      "Generators",
+      "Metaclasses",
+      "Context managers",
+      "Data structures",
+      "Object-oriented design",
+      "Standard library"
+    ],
+    "roles": [
+      "Python Developer",
+      "Senior Software Developer",
+      "Back-End Developer",
+      "Automation Engineer"
+    ],
+    "outcomes": [
+      "Apply decorators, generators and context managers in Python code",
+      "Explain how metaclasses control class creation",
+      "Implement linked lists, stacks, queues, trees and graphs in Python",
+      "Design modular code using inheritance, polymorphism and design patterns",
+      "Use the Python Standard Library to solve common programming tasks",
+      "Write efficient Python solutions to computational problems"
+    ]
+  },
+  "learn-python-programming-as-expert": {
+    "objective": "Strengthen intermediate Python skills through self-paced study of advanced language features, data structures and algorithms, object-oriented design and the standard library.",
+    "skills": [
+      "Advanced Python",
+      "Decorators and generators",
+      "Algorithms",
+      "Object-oriented programming",
+      "Design patterns",
+      "Standard library modules"
+    ],
+    "roles": [
+      "Python Developer",
+      "Software Developer",
+      "Automation Engineer",
+      "Data Engineer"
+    ],
+    "outcomes": [
+      "Use advanced Python features such as decorators and generators",
+      "Implement common data structures and algorithms in Python",
+      "Apply inheritance and polymorphism to build maintainable code",
+      "Use standard library modules in place of custom code",
+      "Write cleaner, more efficient Python programs"
+    ]
+  },
+  "mastering-in-pythonic-python": {
+    "objective": "Teach working professionals and freshers to write Pythonic code that is readable and efficient, applied to system scripting and data processing.",
+    "skills": [
+      "Pythonic idioms",
+      "Code readability",
+      "System scripting",
+      "Data processing",
+      "Python best practices",
+      "Maintainable code"
+    ],
+    "roles": [
+      "Python Developer",
+      "Automation Engineer",
+      "Data Engineer",
+      "DevOps Engineer"
+    ],
+    "outcomes": [
+      "Apply Pythonic principles to make code simpler and more readable",
+      "Refactor working code into idiomatic Python",
+      "Write Python scripts for system tasks",
+      "Process and transform data using Python",
+      "Follow Python best practices when working on team or open-source code"
+    ]
+  },
+  "minecraft-101": {
+    "objective": "Teach beginners Minecraft's core mechanics and building through hands-on exercises, group projects and challenges that mix creativity with planning.",
+    "skills": [
+      "Resource gathering",
+      "Crafting",
+      "Survival strategy",
+      "Architectural design",
+      "Map navigation",
+      "Teamwork",
+      "Pixel art"
+    ],
+    "roles": [
+      "Youth Coding Club Member",
+      "Game Design Student",
+      "Junior Level Designer"
+    ]
+  },
+  "predictive-analytics-with-r-programming": {
+    "objective": "Introduce R programming and use it to build and explore predictive analytics algorithms.",
+    "skills": [
+      "R programming",
+      "Predictive analytics",
+      "Data preparation",
+      "Predictive algorithms",
+      "Model evaluation",
+      "Data analysis"
+    ],
+    "roles": [
+      "Data Analyst",
+      "Junior Data Scientist",
+      "Business Intelligence Analyst"
+    ],
+    "outcomes": [
+      "Write basic R scripts to load and explore data",
+      "Explain the purpose and workflow of predictive analytics",
+      "Prepare datasets in R for predictive modelling",
+      "Apply common predictive analytics algorithms in R",
+      "Interpret model results to support decisions"
+    ]
+  },
+  "python-full-stack-web-development-in-120-hours": {
+    "objective": "Teach aspiring web developers to build web applications with Python and Django, from HTML, CSS, JavaScript and jQuery on the front end to OOP, SQL, forms and validation.",
+    "skills": [
+      "HTML and CSS",
+      "JavaScript and DOM",
+      "jQuery",
+      "Python OOP",
+      "SQL databases",
+      "Django",
+      "Form validation"
+    ],
+    "roles": [
+      "Python Full Stack Developer",
+      "Django Developer",
+      "Junior Web Developer",
+      "Back-End Developer"
+    ]
+  },
+  "q-academy-campus-training-foundation-course": {
+    "objective": "Give first and second year students a programming foundation in C, advanced C, data structures with C, object-oriented programming with C++ and introductory databases.",
+    "skills": [
+      "C programming",
+      "Memory management",
+      "Data structures",
+      "C++ OOP",
+      "Database basics",
+      "Problem solving"
+    ],
+    "roles": [
+      "Software Engineering Intern",
+      "Junior Developer",
+      "Graduate Trainee Programmer",
+      "QA Tester"
+    ]
+  },
+  "qrangers-introduction-to-coding-with-python": {
+    "objective": "Introduce children to coding with Python, from logic and algorithms to writing and testing their own programs and starting a custom video game project.",
+    "skills": [
+      "Python basics",
+      "Logic and algorithms",
+      "Variables and data types",
+      "Conditional statements",
+      "Loops",
+      "Functions"
+    ],
+    "roles": [
+      "Youth Coding Club Member",
+      "Student Programmer",
+      "Future Game Developer"
+    ]
+  },
+  "ruby-on-rails-for-beginners": {
+    "objective": "Teach beginners to build database-backed web applications with Ruby on Rails, starting from HTML, CSS and JavaScript and moving into Ruby, OOP and the MVC framework.",
+    "skills": [
+      "Ruby",
+      "Rails MVC",
+      "Migrations",
+      "CRUD operations",
+      "HTML and CSS",
+      "JavaScript",
+      "Bootstrap"
+    ],
+    "roles": [
+      "Junior Ruby on Rails Developer",
+      "Web Developer",
+      "Back-End Developer",
+      "Full Stack Developer"
+    ]
+  },
+  "skilling-with-pl-sql": {
+    "objective": "Teach SQL users to write procedural code in PL/SQL, covering language elements, blocks and subprograms, cursors, records and exception handling.",
+    "skills": [
+      "PL/SQL syntax",
+      "Procedures and functions",
+      "Cursors",
+      "Records",
+      "Exception handling",
+      "SQL integration"
+    ],
+    "roles": [
+      "PL/SQL Developer",
+      "Database Developer",
+      "Oracle Developer",
+      "Data Analyst"
+    ],
+    "outcomes": [
+      "Explain PL/SQL architecture and how it works with SQL",
+      "Write PL/SQL code using variables, conditions and loops",
+      "Create and call procedures, functions and anonymous blocks",
+      "Use cursors and records to process query results",
+      "Handle errors with PL/SQL exception handling"
+    ]
+  },
+  "software-developer": {
+    "objective": "Prepare aspiring developers for software roles with an intensive program in Core and Advanced Java, development principles, tools and best practices, finishing with a capstone project.",
+    "skills": [
+      "Core Java",
+      "Advanced Java",
+      "Object-oriented programming",
+      "Data structures and algorithms",
+      "Version control",
+      "Software design",
+      "Workplace health and safety"
+    ],
+    "roles": [
+      "Software Developer",
+      "Java Developer",
+      "Junior Software Engineer",
+      "Application Developer"
+    ]
+  },
+  "web-developer": {
+    "objective": "Train learners for web development work using Python for front-end and back-end development, Ruby on Rails with AJAX, and testing practices.",
+    "skills": [
+      "Python",
+      "Object-oriented programming",
+      "Front-end development",
+      "Back-end development",
+      "Ruby on Rails",
+      "AJAX",
+      "Software testing"
+    ],
+    "roles": [
+      "Web Developer",
+      "Junior Full Stack Developer",
+      "Python Developer",
+      "Ruby on Rails Developer"
+    ],
+    "outcomes": [
+      "Write Python programs using object-oriented and advanced concepts",
+      "Build front-end and back-end components of a web application with Python",
+      "Develop features in Ruby on Rails using AJAX",
+      "Test web applications to find and fix defects",
+      "Apply web development practices in assessed projects"
+    ]
+  },
+  "web-development-with-python-full-stack": {
+    "objective": "Give beginners an extended path into full stack web development with Python, covering web technologies, Python and OOP, SQL databases and the Django framework.",
+    "skills": [
+      "HTML and CSS",
+      "Bootstrap",
+      "JavaScript and jQuery",
+      "Python",
+      "Exception handling",
+      "SQL",
+      "Django"
+    ],
+    "roles": [
+      "Python Full Stack Developer",
+      "Django Developer",
+      "Web Developer",
+      "Junior Software Developer"
+    ]
+  },
+  "aws-cloud-practitioner": {
+    "objective": "Give beginners, IT staff and business users a foundational understanding of cloud computing and core AWS services, infrastructure, security, pricing and support.",
+    "skills": [
+      "Cloud concepts",
+      "AWS global infrastructure",
+      "Compute and networking",
+      "Storage and databases",
+      "Shared responsibility model",
+      "AWS pricing and support"
+    ],
+    "roles": [
+      "Cloud Support Associate",
+      "IT Support Specialist",
+      "Cloud Sales Associate",
+      "Junior Cloud Administrator"
+    ]
+  },
+  "aws-data-engineer": {
+    "objective": "Prepare learners to design, build and manage data pipelines on AWS, combining data platform architecture, shell scripting, PL/SQL, Python and big data with AWS storage, ingestion and streams.",
+    "skills": [
+      "Data platform architecture",
+      "Shell scripting",
+      "PL/SQL",
+      "Python",
+      "Big data",
+      "AWS data storage",
+      "Data ingestion",
+      "AWS streaming"
+    ],
+    "roles": [
+      "AWS Data Engineer",
+      "Data Engineer",
+      "Cloud Data Engineer",
+      "ETL Developer"
+    ]
+  },
+  "aws-solutions-architect": {
+    "objective": "Develop the skills to design secure, scalable and highly available architectures on AWS, applying networking concepts such as IP addressing, routing, load balancing and DNS.",
+    "skills": [
+      "Solution architecture",
+      "AWS networking",
+      "Load balancing",
+      "DNS",
+      "High availability design",
+      "Cloud security",
+      "Cost optimization"
+    ],
+    "roles": [
+      "AWS Solutions Architect",
+      "Cloud Architect",
+      "Cloud Engineer",
+      "Systems Engineer"
+    ]
+  },
+  "azure-fundamentals-az-900": {
+    "objective": "Give beginners and business users a foundation in cloud computing and core Microsoft Azure services, including security, governance with Azure Policy, Resource Manager and cost control.",
+    "skills": [
+      "Cloud concepts",
+      "Azure core services",
+      "Azure Resource Manager",
+      "Azure Policy",
+      "Security and compliance",
+      "Cost optimization"
+    ],
+    "roles": [
+      "Cloud Support Associate",
+      "Junior Azure Administrator",
+      "IT Support Specialist",
+      "Technical Sales Associate"
+    ]
+  },
+  "cloud-administrator": {
+    "objective": "Train learners to administer cloud environments, from service models and providers to EC2, S3, storage, networking and Virtual Private Cloud, ending with a certification assessment.",
+    "skills": [
+      "Cloud service models",
+      "EC2",
+      "S3",
+      "Cloud storage",
+      "Cloud networking",
+      "Virtual Private Cloud",
+      "Cloud administration"
+    ],
+    "roles": [
+      "Cloud Administrator",
+      "Cloud Operations Engineer",
+      "Systems Administrator",
+      "Cloud Support Engineer"
+    ]
+  },
+  "crash-course-on-kubernetes": {
+    "objective": "Give developers and system administrators new to Kubernetes a short, practical introduction to managing containerized applications with kubectl, networking, storage and security.",
+    "skills": [
+      "Kubernetes fundamentals",
+      "kubectl",
+      "Kubernetes networking",
+      "Persistent storage",
+      "Kubernetes security",
+      "Container orchestration"
+    ],
+    "roles": [
+      "Junior DevOps Engineer",
+      "Cloud Engineer",
+      "Software Developer",
+      "Systems Administrator"
+    ]
+  },
+  "deep-dive-into-cloud-computing": {
+    "objective": "Build a broad understanding of cloud concepts, architectures and services across AWS, Azure and Google Cloud, including security, deployment, serverless, containers and microservices.",
+    "skills": [
+      "Cloud architecture",
+      "Multi-cloud platforms",
+      "Cloud security",
+      "Application deployment",
+      "Serverless computing",
+      "Containers",
+      "Microservices"
+    ],
+    "roles": [
+      "Cloud Engineer",
+      "Cloud Solutions Associate",
+      "Systems Administrator",
+      "DevOps Engineer"
+    ],
+    "outcomes": [
+      "Explain core cloud computing concepts, architectures and services",
+      "Compare the services offered by AWS, Azure and Google Cloud",
+      "Apply cloud security practices to protect data and support compliance",
+      "Deploy, manage and optimize cloud-based applications",
+      "Describe how serverless computing, containers and microservices are used"
+    ]
+  },
+  "fundamentals-of-virtualization-with-vmware": {
+    "objective": "Introduce virtualization with VMware vSphere and NSX, teaching learners to create and manage virtual machines and apply basic resource, storage, networking and security practices.",
+    "skills": [
+      "Virtualization concepts",
+      "vSphere components",
+      "Virtual machines",
+      "vSphere storage",
+      "VMware NSX",
+      "Resource management"
+    ],
+    "roles": [
+      "Virtualization Administrator",
+      "Systems Administrator",
+      "Data Centre Technician",
+      "IT Infrastructure Analyst"
+    ]
+  },
+  "introduction-to-devops": {
+    "objective": "Offer a short, free introduction to DevOps principles such as continuous integration and automation, and to tools like Git and Ansible.",
+    "skills": [
+      "DevOps principles",
+      "Continuous integration",
+      "Automation",
+      "Git",
+      "Ansible",
+      "Development and operations collaboration"
+    ],
+    "roles": [
+      "Junior DevOps Engineer",
+      "Software Developer",
+      "Systems Administrator"
+    ],
+    "outcomes": [
+      "Explain how DevOps connects development and operations teams",
+      "Describe continuous integration and why teams use it",
+      "Use Git for basic version control tasks",
+      "Explain how Ansible automates configuration and deployment",
+      "Identify where automation can improve a software delivery process"
+    ]
+  },
+  "learn-aws-database-and-migration": {
+    "objective": "Teach learners to choose and use AWS database services such as RDS, DynamoDB, Redshift and Neptune, and to migrate on-premises or legacy databases to AWS.",
+    "skills": [
+      "Amazon RDS",
+      "DynamoDB",
+      "Amazon Redshift",
+      "Database migration",
+      "Data access",
+      "AWS streams"
+    ],
+    "roles": [
+      "Cloud Database Administrator",
+      "AWS Data Engineer",
+      "Database Migration Specialist",
+      "Cloud Engineer"
+    ]
+  },
+  "learn-cloud-computing-storages-and-ingestion": {
+    "objective": "Give beginners a working understanding of cloud service and deployment models, major cloud providers, cloud storage options and the methods used to ingest data.",
+    "skills": [
+      "Cloud service models",
+      "Deployment models",
+      "Cloud providers",
+      "Cloud storage",
+      "Data ingestion",
+      "Cloud computing resources"
+    ],
+    "roles": [
+      "Junior Cloud Engineer",
+      "Data Engineering Trainee",
+      "Cloud Support Associate",
+      "IT Analyst"
+    ]
+  },
+  "linux-system-and-administration": {
+    "objective": "Teach learners to install, configure and maintain Linux systems, covering users and groups, packages, storage and file systems, services, OpenSSH and security.",
+    "skills": [
+      "Linux installation",
+      "User and group management",
+      "Package management",
+      "File systems",
+      "Service management",
+      "OpenSSH",
+      "Linux security"
+    ],
+    "roles": [
+      "Linux System Administrator",
+      "Systems Administrator",
+      "IT Support Specialist",
+      "Junior DevOps Engineer"
+    ]
+  },
+  "system-installation-and-configuration": {
+    "objective": "Teach aspiring technicians and IT staff to plan, install and configure computer systems, from hardware assembly and operating systems to drivers, firmware and system settings.",
+    "skills": [
+      "Hardware installation",
+      "Operating system installation",
+      "Disk partitioning",
+      "Device drivers",
+      "Firmware updates",
+      "Network configuration",
+      "Hardware troubleshooting"
+    ],
+    "roles": [
+      "IT Support Technician",
+      "Desktop Support Analyst",
+      "Computer Technician",
+      "Junior Systems Administrator"
+    ],
+    "outcomes": [
+      "Plan an installation based on hardware requirements and software compatibility",
+      "Assemble computer hardware and connect peripherals correctly",
+      "Install operating systems using clean installs, upgrades or dual-boot setups",
+      "Install, update and troubleshoot device drivers and firmware",
+      "Configure network, user and system settings after installation",
+      "Troubleshoot common hardware and configuration issues"
+    ]
+  },
+  "understand-aws-networking-and-security": {
+    "objective": "Teach learners to design and run isolated network environments on AWS with VPCs, subnets, routing, gateways and load balancers, secured with IAM, security groups and NACLs.",
+    "skills": [
+      "Amazon VPC",
+      "Subnets and routing",
+      "Internet gateways",
+      "Load balancers",
+      "IAM",
+      "Security groups and NACLs",
+      "Network troubleshooting"
+    ],
+    "roles": [
+      "Cloud Network Engineer",
+      "Cloud Security Analyst",
+      "AWS Cloud Engineer",
+      "Network Administrator"
+    ]
+  },
+  "understanding-v-server": {
+    "objective": "Introduce virtual servers and the virtualization technologies behind them, teaching learners to set up, configure, secure and monitor a virtual server.",
+    "skills": [
+      "Virtualization concepts",
+      "V-Server architecture",
+      "Virtual server setup",
+      "Server configuration",
+      "Resource management",
+      "Server monitoring"
+    ],
+    "roles": [
+      "Systems Administrator",
+      "IT Infrastructure Technician",
+      "Virtualization Support Analyst",
+      "Hosting Support Specialist"
+    ]
+  },
+  "unlock-the-potential-with-cloud-internship": {
+    "objective": "Give people starting a cloud career four weeks of hands-on AWS experience with global infrastructure, IAM, compute and storage services, finishing with real-world project work.",
+    "skills": [
+      "AWS fundamentals",
+      "AWS global infrastructure",
+      "IAM",
+      "Compute services",
+      "Storage services",
+      "Project work"
+    ],
+    "roles": [
+      "Cloud Intern",
+      "Junior Cloud Engineer",
+      "Cloud Support Associate",
+      "IT Operations Trainee"
+    ]
+  },
+  "workshop-on-getting-started-with-aws": {
+    "objective": "Offer a short, hands-on first look at AWS infrastructure and its core compute and storage services: EC2 instances, S3 and EBS.",
+    "skills": [
+      "AWS infrastructure",
+      "EC2 instances",
+      "S3 storage",
+      "EBS volumes",
+      "Auto scaling concepts",
+      "Cloud computing basics"
+    ],
+    "roles": [
+      "Cloud Support Associate",
+      "IT Support Specialist",
+      "Junior Developer"
+    ]
+  },
+  "certified-cloud-security-professional": {
+    "objective": "Teach IT and security professionals the concepts, practices and techniques used to secure cloud environments across service and deployment models.",
+    "skills": [
+      "Cloud service models",
+      "Cloud deployment models",
+      "Cloud security risks",
+      "Data protection",
+      "Cloud security architecture",
+      "Compliance"
+    ],
+    "roles": [
+      "Cloud Security Analyst",
+      "Cloud Security Engineer",
+      "Information Security Analyst",
+      "Cloud Architect"
+    ]
+  },
+  "certified-ethical-hacker": {
+    "objective": "Develop experienced learners' ethical hacking skills to find vulnerabilities in systems and networks, run basic penetration tests and recommend risk mitigation within legal and ethical limits.",
+    "skills": [
+      "Ethical hacking",
+      "Vulnerability assessment",
+      "Penetration testing",
+      "Hacking tools",
+      "Risk mitigation",
+      "Security ethics and law"
+    ],
+    "roles": [
+      "Penetration Tester",
+      "Ethical Hacker",
+      "Security Analyst",
+      "Vulnerability Assessment Analyst"
+    ],
+    "outcomes": [
+      "Explain core ethical hacking concepts and the tools used to find vulnerabilities",
+      "Assess the security of computer systems and networks",
+      "Perform basic penetration tests in a controlled setting",
+      "Recommend strategies to mitigate identified risks",
+      "Apply legal and ethical considerations to security testing work"
+    ]
+  },
+  "certified-information-systems-security-professional": {
+    "objective": "Prepare experienced IT and security professionals for senior security leadership by working through the CISSP domains, from governance and risk to network security and operations.",
+    "skills": [
+      "Security governance",
+      "Risk management",
+      "Asset security",
+      "Network security",
+      "Security operations",
+      "Security architecture",
+      "Security models"
+    ],
+    "roles": [
+      "Information Security Manager",
+      "Security Architect",
+      "IT Security Consultant",
+      "Senior Security Analyst"
+    ]
+  },
+  "cyber-security-comptia-securityplus-bootcamp": {
+    "objective": "Give beginners a two-day introduction to CompTIA Security+ topics, including threats, attacks and vulnerabilities, social engineering, network topologies and basic security configuration.",
+    "skills": [
+      "Threat analysis",
+      "Attacks and vulnerabilities",
+      "Social engineering",
+      "Network topologies",
+      "Security configuration",
+      "Hybrid environment security"
+    ],
+    "roles": [
+      "Security Technician",
+      "IT Support Specialist",
+      "Junior Security Analyst",
+      "Network Support Technician"
+    ]
+  },
+  "fundamentals-of-cyber-security": {
+    "objective": "Build a solid understanding of cybersecurity principles, common threats, security policies and the impact of incidents on individuals and organizations.",
+    "skills": [
+      "Security principles",
+      "Confidentiality, integrity, availability",
+      "Threat awareness",
+      "Security policies",
+      "Incident impact",
+      "Security controls"
+    ],
+    "roles": [
+      "Junior Security Analyst",
+      "IT Support Specialist",
+      "Security Operations Trainee",
+      "Compliance Assistant"
+    ]
+  },
+  "information-systems-security-and-cloud-security-professional": {
+    "objective": "Equip learners to design and maintain a secure business environment and secure cloud architecture, covering risk analysis, mitigation and compliance, with a capstone project.",
+    "skills": [
+      "Security architecture",
+      "Risk analysis",
+      "Risk mitigation",
+      "Cloud security design",
+      "Compliance",
+      "Data protection",
+      "Security operations"
+    ],
+    "roles": [
+      "Information Security Analyst",
+      "Cloud Security Specialist",
+      "Security Architect",
+      "IT Risk Analyst"
+    ]
+  },
+  "introduction-to-cyber-security": {
+    "objective": "Offer beginners a short overview of the cybersecurity landscape, common threats and the principles used to implement basic security.",
+    "skills": [
+      "Information security basics",
+      "Security principles",
+      "Common threats",
+      "Security policies",
+      "Implementing security",
+      "Cybersecurity landscape"
+    ],
+    "roles": [
+      "IT Support Assistant",
+      "Security Awareness Coordinator",
+      "Junior IT Technician"
+    ],
+    "outcomes": [
+      "Explain why cybersecurity matters to individuals and organizations",
+      "Identify common cyber threats and their impact",
+      "Describe the fundamental principles of information security",
+      "Apply basic security measures to protect systems and data",
+      "Explain the role of security policies in an organization"
+    ]
+  },
+  "introduction-to-cyber-security-comptia-splus-and-ceh": {
+    "objective": "Prepare learners for cybersecurity work with security basics, cyber threats, crime and law, and the installation, configuration, incident management and threat analysis of security solutions.",
+    "skills": [
+      "Cyber threat analysis",
+      "Cyber law",
+      "Security solution configuration",
+      "Incident management",
+      "Security tools",
+      "Ethical hacking basics"
+    ],
+    "roles": [
+      "Cybersecurity Analyst",
+      "SOC Analyst",
+      "Security Technician",
+      "Incident Response Analyst"
+    ]
+  },
+  "security-analyst": {
+    "objective": "Train learners to apply statistical methods and machine learning to security data and use analytics to manage and speed up incident response.",
+    "skills": [
+      "Security analytics",
+      "Statistical methods",
+      "Machine learning for security",
+      "Incident response",
+      "Threat detection",
+      "Security data analysis"
+    ],
+    "roles": [
+      "Security Analyst",
+      "SOC Analyst",
+      "Incident Response Analyst",
+      "Threat Intelligence Analyst"
+    ],
+    "outcomes": [
+      "Explain the role of analytics in security operations",
+      "Apply statistical methods to analyse security data",
+      "Use machine learning techniques to detect security threats",
+      "Manage the stages of an incident response process",
+      "Use analytics to speed up incident detection and response"
+    ]
+  },
+  "certification-program-in-blockchain": {
+    "objective": "Help technology and business professionals understand how blockchain works, from cryptography, distributed ledgers and Bitcoin to blockchain platforms, smart contracts and enterprise use.",
+    "skills": [
+      "Blockchain fundamentals",
+      "Cryptography",
+      "Distributed ledger technology",
+      "Bitcoin",
+      "Smart contracts",
+      "Blockchain platforms",
+      "Enterprise blockchain"
+    ],
+    "roles": [
+      "Blockchain Developer Trainee",
+      "Blockchain Business Analyst",
+      "Technology Consultant",
+      "Solutions Analyst"
+    ],
+    "outcomes": [
+      "Explain how blockchain records and secures transactions",
+      "Describe the role of cryptography in blockchain systems",
+      "Explain distributed ledger technology and how Bitcoin uses it",
+      "Compare the main blockchain platforms and their uses",
+      "Explain how smart contracts work",
+      "Assess where blockchain can be applied in an enterprise"
+    ]
+  },
+  "introduction-to-blockchain": {
+    "objective": "Give a brief introduction to blockchain technology, its evolution and key ideas such as the public ledger, blocks, Bitcoin and smart contracts.",
+    "skills": [
+      "Blockchain concepts",
+      "Public ledger",
+      "Blocks and chains",
+      "Bitcoin basics",
+      "Smart contracts",
+      "Blockchain evolution"
+    ],
+    "roles": [
+      "Business Analyst",
+      "Technology Enthusiast",
+      "Fintech Associate"
+    ],
+    "outcomes": [
+      "Explain what a blockchain is and how it has evolved",
+      "Describe how a public ledger records transactions",
+      "Identify the parts of a block in a blockchain",
+      "Explain the basics of Bitcoin",
+      "Describe what a smart contract does"
+    ]
+  },
+  "advanced-financial-planning-strategies": {
+    "objective": "Prepare experienced advisors to build integrated plans for clients with complex needs, adjusting investment, tax, retirement, insurance and estate advice as life events change their situation.",
+    "skills": [
+      "Six-step planning process",
+      "Cash flow analysis",
+      "Asset allocation",
+      "Retirement income planning",
+      "Estate planning",
+      "Family law issues",
+      "Small business planning"
+    ],
+    "roles": [
+      "Financial Planner",
+      "Senior Financial Advisor",
+      "Wealth Advisor",
+      "Estate Planning Specialist"
+    ]
+  },
+  "advanced-legal-estate-and-tax-advisory-aleta": {
+    "objective": "Give planners a working command of the legal, tax and estate rules behind sound advice, including corporate tax and U.S. tax for Canadian residents.",
+    "skills": [
+      "Estate structuring",
+      "Wills and trusts",
+      "Personal income tax",
+      "Corporate taxation",
+      "Cross-border tax",
+      "Business law",
+      "Wealth transfer"
+    ],
+    "roles": [
+      "Financial Planner",
+      "Estate Planning Advisor",
+      "Tax Planning Specialist",
+      "Wealth Advisor"
+    ]
+  },
+  "canadian-investment-and-securities-essentials": {
+    "objective": "Prepare people starting in Canadian investments to explain markets, regulation and products, analyse companies, and build portfolios around a client's goals.",
+    "skills": [
+      "Capital markets",
+      "Securities regulation",
+      "Financial statement analysis",
+      "Fixed income and equities",
+      "Derivatives",
+      "Mutual funds and ETFs",
+      "Asset allocation",
+      "Client Focused Reforms"
+    ],
+    "roles": [
+      "Investment Representative",
+      "Investment Advisor Associate",
+      "Bank Investment Officer",
+      "Mutual Fund Representative"
+    ]
+  },
+  "canadian-investment-fund-essentials": {
+    "objective": "Equip new and current mutual fund representatives to recommend funds that suit a client's goals, time horizon and risk profile while meeting Know Your Client and Client Focused Reforms rules.",
+    "skills": [
+      "Mutual fund products",
+      "Know Your Client",
+      "Client Focused Reforms",
+      "Client discovery",
+      "Risk and return",
+      "Behavioural finance",
+      "Portfolio basics"
+    ],
+    "roles": [
+      "Mutual Fund Representative",
+      "Financial Services Representative",
+      "Bank Advisor",
+      "Client Service Associate"
+    ]
+  },
+  "certified-life-insurance-licensing-program": {
+    "objective": "Prepare future insurance professionals for the provincial life insurance licence exam and for advising clients on life, accident and sickness insurance, segregated funds and annuities.",
+    "skills": [
+      "Insurance ethics",
+      "Quebec Civil Code",
+      "Life insurance",
+      "Accident and sickness insurance",
+      "Segregated funds",
+      "Annuities",
+      "Insurance taxation"
+    ],
+    "roles": [
+      "Life Insurance Advisor",
+      "Insurance Agent",
+      "Benefits Advisor",
+      "Financial Security Advisor"
+    ]
+  },
+  "compliance-management-for-branch-operations": {
+    "objective": "Prepare financial services professionals for branch supervision and compliance in mutual fund dealers, from registration and suitability rules to account opening, complaints and control systems.",
+    "skills": [
+      "Registration requirements",
+      "Disclosure requirements",
+      "Suitability review",
+      "Sales supervision",
+      "Complaint handling",
+      "Account opening review",
+      "Supervisory controls"
+    ],
+    "roles": [
+      "Branch Compliance Officer",
+      "Branch Manager",
+      "Compliance Analyst",
+      "Supervising Mutual Fund Representative"
+    ]
+  },
+  "comprehensive-financial-planning-enhancement": {
+    "objective": "Deepen planning knowledge toward a professional designation, covering planning frameworks, behavioural finance, contract and family law, mortgages and insurance strategy.",
+    "skills": [
+      "Planning frameworks",
+      "Behavioural finance",
+      "Contract law",
+      "Family law",
+      "Mortgage planning",
+      "Life and disability insurance",
+      "Cross-border planning"
+    ],
+    "roles": [
+      "Financial Planner",
+      "Financial Advisor",
+      "Insurance and Investment Advisor",
+      "Wealth Planning Associate"
+    ]
+  },
+  "consumer-lending-and-mortgage-planning": {
+    "objective": "Prepare lending staff to assess borrower credit and match conventional, advanced and specialized mortgage products to client needs, from application through to funding.",
+    "skills": [
+      "Credit interviews",
+      "Credit evaluation",
+      "Residential mortgages",
+      "Mortgage documentation",
+      "Construction financing",
+      "Lending risk"
+    ],
+    "roles": [
+      "Lending Officer",
+      "Mortgage Specialist",
+      "Personal Banking Advisor",
+      "Credit Analyst"
+    ]
+  },
+  "essential-strategies-in-wealth-planning": {
+    "objective": "Build the planning base advisors need for more complex client work, covering ethics, client discovery, budgeting, credit, tax efficiency, risk, retirement and family law considerations.",
+    "skills": [
+      "Client profiling",
+      "Time value of money",
+      "Budgeting and savings",
+      "Credit and mortgage planning",
+      "Tax efficiency",
+      "Risk assessment",
+      "Retirement planning"
+    ],
+    "roles": [
+      "Wealth Advisor",
+      "Financial Planner",
+      "Financial Advisor",
+      "Private Banking Associate"
+    ]
+  },
+  "ethical-standards-in-insurance-practice": {
+    "objective": "Bridge licensed life and accident and sickness insurance professionals between Quebec and other provinces by comparing Common Law and Civil Code duties and the rules in each jurisdiction.",
+    "skills": [
+      "Professional ethics",
+      "Common Law duties",
+      "Civil Code duties",
+      "Conflict of interest",
+      "Disclosure",
+      "Fair treatment of clients"
+    ],
+    "roles": [
+      "Life Insurance Advisor",
+      "Insurance Agent",
+      "Financial Security Advisor"
+    ]
+  },
+  "foundations-of-banking-management": {
+    "objective": "Help bank managers and team leaders strengthen their grasp of the banking environment, financial exposure, customer offerings, leadership and governance in retail banking.",
+    "skills": [
+      "Banking environment",
+      "Financial risk exposure",
+      "Banking products",
+      "Team leadership",
+      "Performance planning",
+      "Regulatory compliance"
+    ],
+    "roles": [
+      "Branch Manager",
+      "Assistant Branch Manager",
+      "Team Leader, Retail Banking",
+      "Financial Services Manager"
+    ],
+    "outcomes": [
+      "Explain how organizational choices shape daily banking activities",
+      "Assess the main sources of financial exposure a bank manages",
+      "Describe the banking solutions and products offered to customers",
+      "Apply practical methods to lead teams and plan toward performance goals",
+      "Explain the role of ethics, governance and regulatory compliance in retail banking"
+    ]
+  },
+  "foundations-of-financial-planning-strategies": {
+    "objective": "Build the core competencies to create client-focused financial plans, from budgeting, lending and tax to mortgages, investments, retirement, wills and life insurance.",
+    "skills": [
+      "Financial planning process",
+      "Budgeting",
+      "Consumer lending",
+      "Taxation",
+      "Mortgages",
+      "Retirement planning",
+      "Wills and estate documents",
+      "Life insurance"
+    ],
+    "roles": [
+      "Financial Planner",
+      "Financial Advisor",
+      "Personal Banker",
+      "Insurance Advisor"
+    ]
+  },
+  "foundations-of-lending-retirement-and-insurance": {
+    "objective": "Give financial services staff a single grounding in credit and mortgages, insurance, legal basics, government benefits and the common retirement savings vehicles.",
+    "skills": [
+      "Credit principles",
+      "Residential mortgages",
+      "Credit administration",
+      "Life and disability insurance",
+      "Government benefits",
+      "RRSPs and TFSAs",
+      "Pension plans"
+    ],
+    "roles": [
+      "Personal Banking Associate",
+      "Financial Services Representative",
+      "Lending Associate",
+      "Retirement Services Associate"
+    ]
+  },
+  "introduction-to-ai-in-finance": {
+    "objective": "Introduce students and finance professionals to how AI is used in banking, investment and risk management, including its ethical and regulatory issues and how AI projects are run.",
+    "skills": [
+      "AI fundamentals",
+      "Machine learning concepts",
+      "Data-driven decisions",
+      "AI in risk management",
+      "AI ethics and regulation",
+      "AI project implementation"
+    ],
+    "roles": [
+      "Financial Analyst",
+      "Fintech Analyst",
+      "Risk Analyst",
+      "Business Analyst, Financial Services"
+    ]
+  },
+  "investment-and-portfolio-planning": {
+    "objective": "Introduce advisors to the economics, products and regulation behind investment planning and show how risk, return and diversification shape client portfolios.",
+    "skills": [
+      "Economic indicators",
+      "Securities regulation",
+      "Risk and return",
+      "Asset classes",
+      "Asset allocation",
+      "Investment accounts",
+      "Trading methods"
+    ],
+    "roles": [
+      "Financial Advisor",
+      "Investment Representative",
+      "Mutual Fund Representative",
+      "Client Service Associate"
+    ]
+  },
+  "mutual-fund-strategy-and-client-advisory-program": {
+    "objective": "Strengthen mutual fund representatives' planning and client skills in discovery, tax, retirement and estate strategy, investment management and running a compliant practice.",
+    "skills": [
+      "Client discovery",
+      "Tax planning",
+      "Retirement planning",
+      "Estate planning",
+      "Investment management",
+      "Practice management"
+    ],
+    "roles": [
+      "Mutual Fund Representative",
+      "Financial Advisor",
+      "Investment Specialist",
+      "Branch Advisor"
+    ]
+  },
+  "organizational-leadership-and-team-dynamics": {
+    "objective": "Equip managers in financial services to lift team performance through coaching, motivation, hiring, accountability and leading change.",
+    "skills": [
+      "Coaching",
+      "Workforce planning",
+      "Talent selection",
+      "Employee engagement",
+      "Performance management",
+      "Change leadership"
+    ],
+    "roles": [
+      "Branch Manager",
+      "Team Manager, Financial Services",
+      "Regional Sales Manager",
+      "People Leader"
+    ]
+  },
+  "personal-financial-services": {
+    "objective": "Prepare front-line advisors to build client relationships, profile clients and give needs-based advice within ethical and Know Your Client rules.",
+    "skills": [
+      "Client communication",
+      "Client profiling",
+      "Personal financial statements",
+      "Needs-based selling",
+      "Referral building",
+      "Know Your Client",
+      "Ethics"
+    ],
+    "roles": [
+      "Personal Banking Advisor",
+      "Financial Services Representative",
+      "Customer Service Representative, Banking",
+      "Client Advisor"
+    ]
+  },
+  "portfolio-management-techniques": {
+    "objective": "Develop advanced portfolio management skills for high-net-worth and institutional mandates, including ETFs, fixed income strategies, credit derivatives and portfolio operations.",
+    "skills": [
+      "Portfolio construction",
+      "ETF strategies",
+      "Advanced fixed income",
+      "Credit derivatives",
+      "Asset-backed securities",
+      "Product development",
+      "Portfolio operations"
+    ],
+    "roles": [
+      "Portfolio Manager",
+      "Associate Portfolio Manager",
+      "Investment Analyst",
+      "Wealth Manager"
+    ]
+  },
+  "professional-financial-planning-certification": {
+    "objective": "Prepare planners for a financial planning certification exam by applying knowledge and judgment across every tested competency area to complex client scenarios.",
+    "skills": [
+      "Professional conduct",
+      "Practice management",
+      "Asset and liability management",
+      "Insurance planning",
+      "Investment planning",
+      "Tax planning",
+      "Retirement and estate planning"
+    ],
+    "roles": [
+      "Financial Planner",
+      "Planning Designation Candidate",
+      "Wealth Advisor",
+      "Senior Financial Advisor"
+    ]
+  },
+  "strategic-business-development-in-banking": {
+    "objective": "Help banking managers find growth in their branch or department and build a working business plan with marketing, sales and performance tracking.",
+    "skills": [
+      "Business planning",
+      "Market assessment",
+      "Competitive analysis",
+      "Marketing strategy",
+      "Customer segmentation",
+      "Performance tracking"
+    ],
+    "roles": [
+      "Branch Manager",
+      "Business Development Manager, Banking",
+      "Sales Manager",
+      "Commercial Banking Associate"
+    ]
+  },
+  "strategic-financial-planning-course": {
+    "objective": "Develop the competencies expected of professional planners and apply them through case analysis to integrated recommendations for individuals and business owners.",
+    "skills": [
+      "Competency-based planning",
+      "Income source analysis",
+      "Wealth management",
+      "Retirement and estate planning",
+      "Business financial planning",
+      "Case analysis"
+    ],
+    "roles": [
+      "Financial Planner",
+      "Wealth Advisor",
+      "Business Owner Advisor",
+      "Senior Financial Advisor"
+    ]
+  },
+  "strategic-retirement-savings": {
+    "objective": "Equip advisors to plan retirement savings and income for Canadian clients using RRSPs, RRIFs, TFSAs, pensions, CPP and OAS, and to design withdrawals that last.",
+    "skills": [
+      "RRSPs",
+      "RRIFs",
+      "TFSAs",
+      "Pension plans",
+      "CPP and OAS",
+      "Withdrawal strategies",
+      "Retirement income design"
+    ],
+    "roles": [
+      "Retirement Planning Advisor",
+      "Financial Advisor",
+      "Pension Plan Administrator",
+      "Wealth Advisor"
+    ]
+  },
+  "3d-animation": {
+    "objective": "Introduce young learners to 3D animation, taking them from sketching original characters to modelling, rigging, texturing and animating them with kid-friendly tools.",
+    "skills": [
+      "Character sketching",
+      "3D modelling",
+      "Rigging",
+      "Texturing and colour",
+      "Animation basics",
+      "Creative storytelling"
+    ],
+    "roles": [
+      "Junior 3D Artist",
+      "Animation Student",
+      "Game Design Student"
+    ]
+  },
+  "customer-service-digital-marketing-10-days": {
+    "objective": "Teach participants to use digital channels such as social media, email, chatbots and reputation management to deliver timely, personalized customer service.",
+    "skills": [
+      "Social media customer service",
+      "Email support",
+      "Chatbots",
+      "Online reputation management",
+      "Sentiment analysis",
+      "Customer segmentation",
+      "Omnichannel service"
+    ],
+    "roles": [
+      "Social Media Customer Care Specialist",
+      "Digital Customer Experience Coordinator",
+      "Community Manager",
+      "Customer Support Specialist"
+    ]
+  },
+  "medical-terminology-1-1-or-customized-schedule": {
+    "objective": "Teach the language of medicine on a one-to-one or custom schedule, so learners can break down, interpret and use medical terms, abbreviations and acronyms correctly.",
+    "skills": [
+      "Medical word structure",
+      "Prefixes and suffixes",
+      "Root words",
+      "Medical abbreviations",
+      "Body systems terminology",
+      "Medical documentation"
+    ],
+    "roles": [
+      "Medical Office Assistant",
+      "Medical Receptionist",
+      "Health Unit Clerk",
+      "Medical Transcriptionist"
+    ]
+  },
+  "medical-terminology-group-classes": {
+    "objective": "Build medical vocabulary in a group setting, covering body systems, word parts, abbreviations, spelling and pronunciation, and terms used in medical records.",
+    "skills": [
+      "Body systems terminology",
+      "Prefixes and suffixes",
+      "Combining forms",
+      "Medical abbreviations",
+      "Spelling and pronunciation",
+      "Medical records"
+    ],
+    "roles": [
+      "Medical Office Assistant",
+      "Unit Clerk",
+      "Medical Administrative Assistant",
+      "Health Records Clerk"
+    ]
+  },
+  "typing": {
+    "objective": "Help learners improve typing speed, accuracy and efficiency at their own pace through touch typing lessons, posture guidance and structured practice.",
+    "skills": [
+      "Touch typing",
+      "Finger placement",
+      "Keyboard ergonomics",
+      "Special characters",
+      "Typing speed",
+      "Typing accuracy"
+    ],
+    "roles": [
+      "Data Entry Clerk",
+      "Administrative Assistant",
+      "Receptionist",
+      "Transcriptionist"
+    ]
+  },
+  "typing-1-1-level-1-10-hour": {
+    "objective": "Teach touch typing from the start with one-to-one instruction, covering finger placement, posture and early exercises that build speed and accuracy.",
+    "skills": [
+      "Touch typing",
+      "Finger placement",
+      "Posture",
+      "Home row practice",
+      "Punctuation",
+      "Accuracy building"
+    ],
+    "roles": [
+      "Data Entry Clerk",
+      "Office Assistant",
+      "Receptionist"
+    ]
+  },
+  "typing-1-1-level-2-10-hours": {
+    "objective": "Refine existing touch typing skills with one-to-one coaching, working across every keyboard row, symbols and punctuation and real-world typing practice.",
+    "skills": [
+      "Touch typing",
+      "Full keyboard rows",
+      "Numbers and symbols",
+      "Speed drills",
+      "Typing fluency",
+      "Real-world practice"
+    ],
+    "roles": [
+      "Data Entry Operator",
+      "Administrative Assistant",
+      "Customer Service Representative",
+      "Transcriptionist"
+    ]
+  },
+  "typing-1-1-level-3-10-hours": {
+    "objective": "Bring confident typists to an expert level with one-to-one coaching on speed, accuracy and consistency, including technical and specialized text.",
+    "skills": [
+      "Advanced touch typing",
+      "Speed building",
+      "Accuracy and consistency",
+      "Number row",
+      "Technical text",
+      "Advanced techniques"
+    ],
+    "roles": [
+      "Transcriptionist",
+      "Legal Secretary",
+      "Data Entry Specialist",
+      "Executive Assistant"
+    ]
+  }
+}
