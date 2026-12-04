@@ -3,7 +3,7 @@
 
 export const CONTACT = {
   office: ['2654 Norris Road', 'Kelowna, British Columbia', 'Canada V1X 7L9'],
-  // Student enquiries. CONFIRM that info@ and sales@ receive mail before launch.
+  // Student enquiries (info@) and partnerships (sales@). Both inboxes confirmed active, 4 Dec 2026.
   // phone: general line from Tejal, as { label: '+1 250 555 0100', href: 'tel:+12505550100' }. It appears on
   // Contact us, How to enrol, the FAQ and Ask Q as soon as it is set.
   general: { email: 'info@qacademy.ca', phone: null as { label: string; href: string } | null },

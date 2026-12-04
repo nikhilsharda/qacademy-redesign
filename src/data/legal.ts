@@ -8,7 +8,7 @@ export type LegalSection = { heading: string; body: string[] }
 export type LegalDoc = { slug: string; title: string; summary: string; updated: string; sections: LegalSection[] }
 
 const ENTITY = 'Q Academy Ltd., 2654 Norris Road, Kelowna, British Columbia, Canada V1X 7L9'
-// CONFIRM this inbox receives mail, and have the policy reviewed by counsel, before launch.
+// info@ is active (confirmed 4 Dec 2026). Have the policy reviewed by counsel before launch.
 const PRIVACY_EMAIL = 'info@qacademy.ca'
 
 export const TERMS: LegalDoc = {
