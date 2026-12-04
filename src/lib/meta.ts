@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 const SITE = 'Q Academy'
 const ORIGIN = 'https://qacademy.ca'
-const DEFAULT_DESC = 'Live online and self-paced courses in Canada: IT, data, cloud, cyber security, Microsoft and business, plus a CIRO finance track.'
+const DEFAULT_DESC = 'Live online and self-paced courses in Canada: IT, data, cloud, cyber security, Microsoft and business, plus a separate finance track.'
 
 function setMeta(attr: 'name' | 'property', key: string, value: string) {
   let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)

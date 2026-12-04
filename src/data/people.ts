@@ -60,8 +60,8 @@ export const INSTRUCTORS: Instructor[] = [
   { slug: 'basishta-chatterjee', name: 'Basishta Chatterjee', credential: 'PhD', focus: 'Managerial economics', years: '18+' },
 ]
 
-// Featured mix matches what the site leads with: data, cloud, development and cyber security, plus Microsoft and business.
-const FEATURED = ['gaurav-hajela', 'chirantan-lonkar', 'km-prasunamba', 'mukesh-kumar', 'ben-j-cote']
+// Featured mix matches what the site leads with: data, AI and software development. Ben J. Cote is on the full instructor page only.
+const FEATURED = ['gaurav-hajela', 'chirantan-lonkar', 'km-prasunamba', 'mukesh-kumar', 'ritesh-mukherjee']
 export const FEATURED_INSTRUCTORS = FEATURED.flatMap((s) => INSTRUCTORS.find((i) => i.slug === s) ?? [])
 
 // ---------- careers (qacademy.ca/careers) ----------

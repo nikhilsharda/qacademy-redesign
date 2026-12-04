@@ -6,16 +6,12 @@ import { applyCoupon, CartError, checkout, completeStripe, finishOrder, removeCo
 import { STUDENT_LOGIN } from '../lib/lms'
 import { useMeta } from '../lib/meta'
 import { track } from '../lib/analytics'
+import PhoneField from '../components/PhoneField'
+import { COUNTRIES } from '../data/countries'
+import { emailError, fullPhone, phoneError, useFieldErrors } from '../lib/validate'
 
 const field = 'mt-2 block w-full rounded-[10px] border border-line bg-bg px-3.5 py-3 text-[15px] text-ink placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25'
 const label = 'text-sm font-medium text-ink'
-const COUNTRIES = [
-  ['CA', 'Canada'],
-  ['US', 'United States'],
-  ['IN', 'India'],
-  ['GB', 'United Kingdom'],
-  ['AE', 'United Arab Emirates'],
-] as const
 
 /** Cart, coupon and payment pages are for the visitor only: keep them out of search. */
 function useNoIndex() {
@@ -151,12 +147,25 @@ function CheckoutForm({ total }: { total: number }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [agree, setAgree] = useState(false)
+  const { errors, setErrors, onType, onLeave } = useFieldErrors<'name' | 'email' | 'phone'>()
+  const [country, setCountry] = useState('CA')
+  const [dialIso, setDialIso] = useState('CA')
+  const [phone, setPhone] = useState('')
+  const fieldErr = (k: 'name' | 'email') => errors[k] && <p id={`co-${k}-error`} role="alert" className="mt-1.5 text-sm text-[#b42318] dark:text-[#ff8f86]">{errors[k]}</p>
+  const aria = (k: 'name' | 'email') => ({ 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `co-${k}-error` : undefined })
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const d = new FormData(e.currentTarget)
-    const b = { name: String(d.get('name') ?? '').trim(), email: String(d.get('email') ?? '').trim(), phone: String(d.get('phone') ?? '').trim(), country: String(d.get('country') ?? 'CA') }
-    if (!b.name || !/\S+@\S+\.\S+/.test(b.email) || b.phone.replace(/\D/g, '').length < 7) return setError('Enter your full name, a valid email and a phone number.')
+    const form = e.currentTarget
+    const d = new FormData(form)
+    const b = { name: String(d.get('name') ?? '').trim(), email: String(d.get('email') ?? '').trim(), phone: fullPhone(phone, dialIso), country }
+    const next = { name: b.name ? undefined : 'Enter your full name.', email: emailError(b.email) || undefined, phone: phoneError(phone, dialIso) || undefined }
+    setErrors(next)
+    const bad = (['name', 'email', 'phone'] as const).find((k) => next[k])
+    if (bad) {
+      form.querySelector<HTMLElement>(`#co-${bad}`)?.focus()
+      return setError('')
+    }
     if (!agree) return setError('Please accept the terms and the refund policy to continue.')
     setBusy(true)
     setError('')
@@ -185,21 +194,35 @@ function CheckoutForm({ total }: { total: number }) {
       <div className="mt-5 space-y-4">
         <div>
           <label htmlFor="co-name" className={label}>Full name</label>
-          <input id="co-name" name="name" autoComplete="name" className={field} />
+          <input id="co-name" name="name" autoComplete="name" className={field} {...aria('name')} onChange={(e) => onType('name', e.target.value, () => '')} />
+          {fieldErr('name')}
         </div>
         <div>
           <label htmlFor="co-email" className={label}>Email</label>
-          <input id="co-email" name="email" type="email" autoComplete="email" className={field} />
+          <input id="co-email" name="email" type="email" autoComplete="email" className={field} {...aria('email')} onChange={(e) => onType('email', e.target.value, () => emailError(e.target.value))} onBlur={(e) => onLeave('email', e.target.value, () => emailError(e.target.value))} />
+          {fieldErr('email')}
         </div>
-        <div>
-          <label htmlFor="co-phone" className={label}>Phone</label>
-          <input id="co-phone" name="phone" type="tel" autoComplete="tel" className={field} />
-        </div>
+        <PhoneField
+          id="co-phone"
+          label="Mobile number"
+          iso={dialIso}
+          onIso={(iso) => {
+            setDialIso(iso)
+            if (phone) onLeave('phone', phone, () => phoneError(phone, iso))
+          }}
+          value={phone}
+          onValue={(p) => {
+            setPhone(p)
+            onType('phone', p, () => phoneError(p, dialIso))
+          }}
+          onBlur={() => onLeave('phone', phone, () => phoneError(phone, dialIso))}
+          error={errors.phone}
+        />
         <div>
           <label htmlFor="co-country" className={label}>Country</label>
-          <select id="co-country" name="country" defaultValue="CA" className={field}>
-            {COUNTRIES.map(([v, l]) => (
-              <option key={v} value={v}>{l}</option>
+          <select id="co-country" name="country" autoComplete="country" value={country} onChange={(e) => { setCountry(e.target.value); if (!phone) setDialIso(e.target.value) }} className={field}>
+            {COUNTRIES.map((c) => (
+              <option key={c.iso} value={c.iso}>{c.name}</option>
             ))}
           </select>
         </div>

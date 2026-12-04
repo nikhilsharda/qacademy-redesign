@@ -3,11 +3,16 @@
 
 export type CiroProgram = 'Retail Banking' | 'Financial Planning and Insurance'
 
-// Badge and label wording. CHECK against Q Academy's CIRO accreditation letter before launch
-// and change it here only: every page reads these constants.
-export const CIRO_LABEL = 'CIRO-accredited'
-export const CIRO_SHORT = 'CIRO CE'
-export const CIRO_LONG = 'Accredited for CIRO continuing education (CE) credit'
+// The CIRO approval letter. Until it is on file this stays null, and the site makes no accreditation or
+// CE credit claim. When it arrives, copy its exact wording and list exactly the course names it covers:
+//   { wording: '...exact sentence from the letter...', badge: '...', courses: ['Personal Financial Services', ...] }
+export const CIRO_LETTER: { wording: string; badge: string; courses: string[] } | null = null as { wording: string; badge: string; courses: string[] } | null
+/** The letter's wording, only for courses the letter names. */
+export const ciroLabelFor = (name: string) => (CIRO_LETTER?.courses.includes(name) ? CIRO_LETTER : null)
+
+// Neutral names for the finance track, used in navigation and headings.
+export const CIRO_LABEL = 'Finance and CIRO'
+export const CIRO_SHORT = 'Finance and CIRO'
 
 export type CiroModule = { title: string; topics?: string[] }
 
@@ -134,13 +139,13 @@ export const CIRO_COURSES: CiroCourse[] = [
     ],
   },
   {
-    slug: 'professional-financial-planning-certification',
-    name: 'Professional Financial Planning Certification',
+    slug: 'professional-financial-planning-program',
+    name: 'Professional Financial Planning Program',
     program: 'Retail Banking',
     hours: 50,
     summary: 'Exam preparation that tests how you apply planning knowledge and judgment to real client situations.',
     about: [
-      'Prepares you for a financial planning certification exam, taken alongside the required industry experience.',
+      'Builds the planning knowledge expected of experienced financial planners.',
       'The course covers each competency area tested and finishes with a final exam built around complex client scenarios.',
     ],
     learn: [

@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { track } from '../lib/analytics'
 import { useSearchParams } from 'react-router-dom'
-import { MagnifyingGlass, X, SealCheck, SlidersHorizontal } from '@phosphor-icons/react'
+import { MagnifyingGlass, X, SlidersHorizontal } from '@phosphor-icons/react'
 import { Container, PageHeader } from '../components/ui'
 import { CourseCard } from '../components/cards'
-import { BODIES, COLLECTIONS, LEVELS, useCatalog } from '../lib/catalog'
+import { BODIES, COLLECTIONS, LEVELS, recommended, useCatalog } from '../lib/catalog'
 import { CIRO_LABEL } from '../data/ciro'
 import { useMeta } from '../lib/meta'
 
@@ -14,7 +14,7 @@ const LENGTHS = [
   { id: 'long', label: 'Over 60 hours', test: (h: number) => h > 60 },
 ]
 const SORTS = [
-  { id: 'subject', label: 'Subject' },
+  { id: 'subject', label: 'Recommended' },
   { id: 'price', label: 'Price, low to high' },
   { id: 'hours', label: 'Shortest first' },
   { id: 'name', label: 'Name, A to Z' },
@@ -92,12 +92,11 @@ export default function Courses() {
         (!lenTest || (c.hours != null && lenTest(c.hours))) &&
         (!ciro || c.ciroCE),
     )
-    const order = CATALOG.map((c) => c.slug)
     return [...list].sort((a, b) => {
       if (sort === 'price') return (a.price ?? Infinity) - (b.price ?? Infinity)
       if (sort === 'hours') return (a.hours ?? Infinity) - (b.hours ?? Infinity)
       if (sort === 'name') return a.name.localeCompare(b.name)
-      return order.indexOf(a.subject) - order.indexOf(b.subject) || a.name.localeCompare(b.name)
+      return recommended(a, b)
     })
   }, [COURSES, CATALOG, SUBJECT_NAME, q, subject, level, collection, length, ciro, sort, delivery, body])
 
@@ -108,7 +107,7 @@ export default function Courses() {
       <PageHeader
         eyebrow="Course catalogue"
         title="Find the course that fits your goal"
-        intro={`Courses from computer basics to ${CIRO_LABEL} finance. Prices are in Canadian dollars, before tax.`}
+        intro={'Data, cloud, AI and IT first, with business, Microsoft and finance courses too. Prices are in Canadian dollars, before tax.'}
       />
 
       <div className="sticky top-[8.5rem] z-30 border-b border-line bg-bg/90 backdrop-blur-md">
@@ -137,7 +136,7 @@ export default function Courses() {
                 <option value="">All subjects</option>
                 {CATALOG.map((c) => (
                   <option key={c.slug} value={c.slug}>
-                    {c.category} ({c.courses.length})
+                    {c.category}
                   </option>
                 ))}
               </select>
@@ -159,7 +158,7 @@ export default function Courses() {
               </select>
             </label>
             <Chip on={ciro} onClick={() => set('ciro', ciro ? '' : '1')}>
-              <SealCheck size={15} weight={ciro ? 'fill' : 'regular'} /> {CIRO_LABEL}
+              {CIRO_LABEL}
             </Chip>
           </div>
         </Container>
@@ -199,7 +198,7 @@ export default function Courses() {
       <Container className="py-10 sm:py-14">
         <div className="mb-8 flex items-center justify-between gap-4 text-sm text-muted" aria-live="polite">
           <p>
-            Showing {Math.min(limit, results.length)} of {results.length} {results.length === 1 ? 'course' : 'courses'}
+            {filtering ? 'Courses that match your filters' : 'Career-track courses first. Use the filters to narrow the list.'}
           </p>
           {filtering && (
             <button onClick={() => setParams(new URLSearchParams(), { replace: true })} className="inline-flex min-h-11 items-center gap-1 font-medium text-accent-text">
@@ -231,7 +230,7 @@ export default function Courses() {
                   onClick={() => setLimit((l) => l + PAGE)}
                   className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-6 font-semibold text-ink hover:border-ink-2/40"
                 >
-                  Show {Math.min(PAGE, results.length - limit)} more
+                  Show more courses
                 </button>
               </div>
             )}

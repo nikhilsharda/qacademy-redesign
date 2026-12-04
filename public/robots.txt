@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://qacademy.ca/sitemap.xml
+Disallow: /cart
+Sitemap: https://qacademy.ca/sitemap_index.xml

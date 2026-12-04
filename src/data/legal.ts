@@ -8,8 +8,8 @@ export type LegalSection = { heading: string; body: string[] }
 export type LegalDoc = { slug: string; title: string; summary: string; updated: string; sections: LegalSection[] }
 
 const ENTITY = 'Q Academy Ltd., 2654 Norris Road, Kelowna, British Columbia, Canada V1X 7L9'
-// CONFIRM a dedicated privacy inbox (for example privacy@qacademy.ca) before launch; the general inbox is used until then.
-const PRIVACY_EMAIL = 'sales@qacademy.ca'
+// CONFIRM this inbox receives mail, and have the policy reviewed by counsel, before launch.
+const PRIVACY_EMAIL = 'info@qacademy.ca'
 
 export const TERMS: LegalDoc = {
   slug: 'terms-and-conditions',
@@ -57,13 +57,13 @@ export const PRIVACY: LegalDoc = {
   slug: 'privacy-policy',
   title: 'Privacy policy',
   summary: 'What we collect when you use qacademy.ca, how we use it and the choices you have.',
-  updated: '2026-11-25',
+  updated: '2026-12-04',
   sections: [
-    { heading: 'About this policy', body: ['Q Academy is committed to protecting your privacy. This policy applies to qacademy.ca and describes how we collect, process and use information. By using the website you consent to these practices. If you do not agree, please do not use the website.'] },
+    { heading: 'About this policy', body: ['Q Academy is committed to protecting your privacy. This policy applies to qacademy.ca and describes how we collect, use and share information. We handle personal information in line with the British Columbia Personal Information Protection Act (PIPA) and, where it applies, the federal Personal Information Protection and Electronic Documents Act (PIPEDA).', 'We ask for your consent where the law requires it. Analytics and advertising cookies are used only if you choose Accept on our cookie notice. Browsing the website is not treated as consent to them.'] },
     {
       heading: 'Important information',
       body: [
-        'We may update this policy by posting a new version on this page. If we make material changes, we will post the revised policy here. Your continued use of the website, or continued provision of personal information, is subject to the policy in force at the time.',
+        'We may update this policy by posting a new version on this page. If we make material changes, we will post the revised policy here. Where a change needs your consent, we will ask for it.',
         `Questions about this policy or how we handle your information can be sent by email to ${PRIVACY_EMAIL} (subject line: Privacy), or by mail to ${ENTITY}, Attention: Privacy.`,
       ],
     },
@@ -102,6 +102,7 @@ export const PRIVACY: LegalDoc = {
       heading: 'Your choices',
       body: [
         `You can ask to review, correct or remove the personal information we hold about you by emailing ${PRIVACY_EMAIL} or writing to the address above.`,
+        'You can withdraw your consent at any time, subject to legal or contractual limits. If you are not satisfied with our reply, you can contact the Office of the Information and Privacy Commissioner for British Columbia or the Office of the Privacy Commissioner of Canada.',
         'You can unsubscribe from our communications at any time using the link in any email we send, or by contacting us.',
       ],
     },

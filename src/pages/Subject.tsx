@@ -2,7 +2,7 @@ import { Navigate, useParams } from 'react-router-dom'
 import { ArrowRight } from '@phosphor-icons/react'
 import { Breadcrumbs, Container, LinkButton, Reveal } from '../components/ui'
 import { CourseCard, SubjectCard, SUBJECT_ICONS, SUBJECT_TONES } from '../components/cards'
-import { cad, fromPrice, useCatalog } from '../lib/catalog'
+import { cad, fromPrice, recommended, useCatalog } from '../lib/catalog'
 import { useMeta } from '../lib/meta'
 
 export default function Subject() {
@@ -29,7 +29,6 @@ export default function Subject() {
             <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink-2">{s.description}</p>
             <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
               {[
-                ['Courses', String(s.courses.length)],
                 ['Starting from', from ? cad(from) : 'On request'],
                 ['Hours of content', totalHours ? `${Math.round(totalHours)}` : 'Varies'],
               ].map(([k, v]) => (
@@ -67,7 +66,7 @@ export default function Subject() {
 
       <Container className="py-14 sm:py-20">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {s.courses.map((c) => (
+          {[...s.courses].sort(recommended).map((c) => (
             <li key={c.slug}>
               <CourseCard c={c} />
             </li>

@@ -32,18 +32,19 @@ export default function Contact() {
                   <EnvelopeSimple size={20} /> {CONTACT.general.email}
                 </a>
               </li>
+              {CONTACT.general.phone && (
+                <li>
+                  <a href={CONTACT.general.phone.href} className="flex min-h-11 items-center gap-3 text-accent-text hover:underline">
+                    <Phone size={20} /> {CONTACT.general.phone.label}
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
           <div className="border-t border-line pt-8">
             <h2 className="text-sm font-semibold text-muted">Partnerships and group training</h2>
-            <p className="mt-3 text-lg font-semibold">{CONTACT.partnerships.name}</p>
-            <p className="text-ink-2">{CONTACT.partnerships.role}</p>
+            <p className="mt-3 text-ink-2">Employer, government, college and partnership enquiries.</p>
             <ul className="mt-4 space-y-2">
-              <li>
-                <a href={CONTACT.partnerships.phoneHref} className="flex min-h-11 items-center gap-3 text-accent-text hover:underline">
-                  <Phone size={20} /> {CONTACT.partnerships.phone}
-                </a>
-              </li>
               <li>
                 <a href={`mailto:${CONTACT.partnerships.email}`} className="flex min-h-11 items-center gap-3 text-accent-text hover:underline">
                   <EnvelopeSimple size={20} /> {CONTACT.partnerships.email}

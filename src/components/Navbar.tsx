@@ -10,6 +10,7 @@ import { CaretDown, List, X, ArrowRight, MagnifyingGlass, SignIn, ShoppingCart }
 import { useCart } from '../lib/cart'
 import { STUDENT_LOGIN } from '../lib/lms'
 import { useCatalog, type Category } from '../lib/catalog'
+import { TRACKS } from '../data/tracks'
 import { CIRO_LABEL } from '../data/ciro'
 
 type MegaLink = { label: string; to: string; note?: string }
@@ -33,7 +34,7 @@ return {
       {
         heading: 'Tools and teams',
         links: [
-          { label: 'CE course finder', to: '/ciro#finder' },
+          { label: 'Course finder', to: '/ciro#finder' },
           { label: 'For firms and branches', to: '/ciro#firms' },
           { label: 'More banking and finance courses', to: '/courses/subject/finance' },
         ],
@@ -41,14 +42,30 @@ return {
     ],
     image: { src: IMG.finance, alt: 'An advisor reviewing a financial plan with a colleague', caption: `${CIRO_LABEL} courses`, to: '/ciro' },
   },
+  'Career tracks': {
+    columns: [
+      {
+        heading: 'Tracks',
+        links: [...TRACKS.map((t) => ({ label: t.name, to: `/career-tracks/${t.slug}`, note: t.tagline })), { label: 'Compare all tracks', to: '/career-tracks' }],
+      },
+      {
+        heading: 'Getting started',
+        links: [
+          { label: 'New to tech? Start here', to: '/start-here' },
+          { label: 'How to enrol', to: '/how-to-enrol' },
+          { label: 'FAQ', to: '/faq' },
+        ],
+      },
+    ],
+    image: { src: IMG.learner, alt: 'A learner studying online', caption: 'New to tech? Start here', to: '/start-here' },
+  },
   Courses: {
     columns: [
       { heading: 'Subject areas', links: subjectLinks.slice(0, half) },
       { heading: ' ', links: subjectLinks.slice(half) },
       {
-        heading: 'By accreditation body',
+        heading: 'Prepares for exams from',
         links: [
-          { label: 'CIRO (finance CE)', to: '/ciro' },
           ...(['Microsoft', 'AWS', 'CompTIA', 'EC-Council', '(ISC)²'] as const).map((b) => ({ label: b, to: `/courses?body=${encodeURIComponent(b)}` })),
         ],
       },
@@ -70,7 +87,7 @@ return {
         heading: 'Ways to learn',
         links: [
           { label: 'Self-paced courses', to: '/courses?collection=Self%20Paced' },
-          { label: 'Trending programs', to: '/courses?collection=Trending' },
+          { label: 'Career tracks', to: '/career-tracks' },
           { label: `${CIRO_LABEL} courses`, to: '/ciro' },
           { label: 'Self-paced or live online', to: '/for-corporate#formats' },
         ],
@@ -105,8 +122,9 @@ return {
 }
 
 const NAV = [
-  { label: 'Finance & CIRO', menu: true },
+  { label: 'Career tracks', menu: true },
   { label: 'Courses', menu: true },
+  { label: 'Finance & CIRO', menu: true },
   { label: 'Who we train', menu: true },
   { label: 'About', menu: true },
   { label: 'Contact', to: '/contact-us' },
@@ -118,6 +136,15 @@ export default function Navbar() {
   const ref = useRef<HTMLDivElement>(null)
   const location = useLocation()
   const reduce = useReducedMotion()
+  // Mouse: menus open on hover, with short delays so crossing the bar does not flicker. Touch and keyboard: tap,
+  // Enter or Space toggles.
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const pointer = useRef('')
+  const hover = (label: string | null, delay: number) => {
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setOpen(label), delay)
+  }
+  useEffect(() => () => clearTimeout(timer.current), [])
   const ease = [0.22, 1, 0.36, 1] as const
 
   useEffect(() => {
@@ -148,21 +175,29 @@ export default function Navbar() {
           layout={!reduce}
           transition={{ duration: 0.35, ease }}
           className="soft-shadow overflow-hidden rounded-2xl border border-line bg-surface/95 backdrop-blur-md"
+          onPointerEnter={(e) => e.pointerType === 'mouse' && clearTimeout(timer.current)}
+          onPointerLeave={(e) => e.pointerType === 'mouse' && !mobile && hover(null, 250)}
         >
-          <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="flex h-16 items-center justify-between gap-2 px-4 sm:px-5">
             <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Q Academy home">
               <img src={IMG.logo} alt="" width={44} height={33} className="h-8 w-auto" />
-              <span className="text-[17px] font-semibold tracking-tight">Q Academy</span>
+              <span className="text-[17px] font-semibold tracking-tight max-[359px]:sr-only">Q Academy</span>
             </Link>
 
-            <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+            <nav className="hidden shrink-0 items-center xl:flex" aria-label="Main">
               {NAV.map((item) =>
                 'menu' in item ? (
                   <button
                     key={item.label}
-                    onClick={() => setOpen((c) => (c === item.label ? null : item.label))}
+                    onPointerEnter={(e) => e.pointerType === 'mouse' && hover(item.label, open ? 60 : 120)}
+                    onPointerDown={(e) => (pointer.current = e.pointerType)}
+                    onKeyDown={() => (pointer.current = 'key')}
+                    onClick={() => {
+                      clearTimeout(timer.current)
+                      setOpen((c) => (c === item.label && pointer.current !== 'mouse' ? null : item.label))
+                    }}
                     aria-expanded={open === item.label}
-                    className={`flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full px-3 text-[15px] font-medium transition-colors xl:px-3.5 ${
+                    className={`flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[15px] font-medium transition-colors ${
                       open === item.label ? 'bg-surface-2 text-ink' : 'text-ink-2 hover:bg-surface-2 hover:text-ink'
                     }`}
                   >
@@ -173,8 +208,9 @@ export default function Navbar() {
                   <NavLink
                     key={item.label}
                     to={item.to}
+                    onPointerEnter={(e) => e.pointerType === 'mouse' && hover(null, 120)}
                     className={({ isActive }) =>
-                      `flex min-h-11 items-center whitespace-nowrap rounded-full px-3 text-[15px] font-medium transition-colors xl:px-3.5 ${
+                      `flex min-h-11 items-center whitespace-nowrap rounded-full px-2.5 text-[15px] font-medium transition-colors ${
                         isActive ? 'text-ink' : 'text-ink-2 hover:bg-surface-2 hover:text-ink'
                       }`
                     }
@@ -185,23 +221,20 @@ export default function Navbar() {
               )}
             </nav>
 
-            <div className="hidden shrink-0 items-center gap-1 lg:flex">
-              <Link to="/courses?search=1" aria-label="Search courses" className="hidden size-11 items-center justify-center rounded-full text-ink-2 hover:bg-surface-2 hover:text-ink xl:flex">
+            <div className="hidden shrink-0 items-center gap-1 xl:flex">
+              <Link to="/courses?search=1" aria-label="Search courses" className="flex size-11 items-center justify-center rounded-full text-ink-2 hover:bg-surface-2 hover:text-ink">
                 <MagnifyingGlass size={20} />
               </Link>
               <CartLink />
-              <a href={STUDENT_LOGIN} aria-label="Student log in" title="Student log in" className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-[15px] font-medium text-ink-2 hover:bg-surface-2 hover:text-ink 2xl:px-3.5">
-                <SignIn size={20} /> <span className="hidden 2xl:inline">Log in</span>
+              <a href={STUDENT_LOGIN} aria-label="Student log in" title="Student log in" className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-[15px] font-medium text-ink-2 hover:bg-surface-2 hover:text-ink">
+                <SignIn size={20} />
               </a>
-              <Link to="/contact-us" className="hidden min-h-11 items-center whitespace-nowrap rounded-full px-4 text-[15px] font-semibold text-accent-text hover:bg-accent-soft xl:flex">
-                Talk to an advisor
-              </Link>
-              <Link to="/courses" className="flex min-h-11 items-center rounded-full bg-accent px-5 text-[15px] font-semibold text-on-accent transition-colors hover:bg-accent-hover active:scale-[0.98]">
+              <Link to="/courses" className="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-accent px-5 text-[15px] font-semibold text-on-accent transition-colors hover:bg-accent-hover active:scale-[0.98]">
                 Browse courses
               </Link>
             </div>
 
-            <div className="flex items-center lg:hidden">
+            <div className="flex items-center xl:hidden">
             <CartLink />
             <Link to="/courses?search=1" aria-label="Search courses" className="flex size-11 items-center justify-center rounded-full text-ink">
               <MagnifyingGlass size={22} />
@@ -225,7 +258,7 @@ export default function Navbar() {
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
                 transition={{ duration: 0.35, ease }}
-                className="hidden overflow-hidden lg:block"
+                className="hidden overflow-hidden xl:block"
               >
                 <div className={`grid gap-10 border-t border-line px-6 py-7 ${active.columns.length === 3 ? 'grid-cols-[1fr_1fr_0.8fr_16rem]' : 'grid-cols-[1fr_1fr_18rem]'}`}>
                   {active.columns.map((col, i) => (
@@ -263,7 +296,7 @@ export default function Navbar() {
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
                 transition={{ duration: 0.3, ease }}
-                className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-line lg:hidden"
+                className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-line xl:hidden"
               >
                 <div className="flex flex-col gap-1 p-4">
                   {NAV.map((item) =>

@@ -9,7 +9,7 @@ export default function Instructors() {
   useMeta('Our Instructors', 'Meet the Q Academy instructors: practitioners in technology, data, business, design and adult education.')
   const [q, setQ] = useState('')
   const match = (p: (typeof INSTRUCTORS)[number]) => !q || `${p.name} ${p.focus} ${p.credential}`.toLowerCase().includes(q.toLowerCase())
-  const others = INSTRUCTORS.slice(FEATURED_INSTRUCTORS.length)
+  const others = INSTRUCTORS.filter((p) => !FEATURED_INSTRUCTORS.includes(p))
   // Everyone with a photo gets a full card; the rest (no photo on file) are listed without placeholders.
   const withPhoto = others.filter((p) => p.photo && match(p))
   const rest = others.filter((p) => !p.photo && match(p))
@@ -25,7 +25,7 @@ export default function Instructors() {
       <section className="py-16 sm:py-20">
         <Container>
           <Reveal>
-            <h2 className="text-2xl font-semibold tracking-tight">Lead instructors in Canada</h2>
+            <h2 className="text-2xl font-semibold tracking-tight">Featured instructors</h2>
           </Reveal>
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {FEATURED_INSTRUCTORS.map((p, i) => (

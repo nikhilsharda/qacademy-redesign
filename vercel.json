@@ -5,7 +5,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/(courses|blog|careers)/:slug",
+      "source": "/(courses|blog)/:slug",
       "destination": "/index.html"
     },
     {
@@ -14,6 +14,10 @@
     },
     {
       "source": "/finance/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/career-tracks/:slug",
       "destination": "/index.html"
     },
     {
@@ -34,8 +38,18 @@
   ],
   "redirects": [
     {
-      "source": "/courses/view/all",
-      "destination": "/courses",
+      "source": "/courses/data-engineering-on-microsoft-azure-dp-203",
+      "destination": "/courses/data-engineering-on-microsoft-azure",
+      "permanent": true
+    },
+    {
+      "source": "/courses/professional-financial-planning-certification",
+      "destination": "/courses/professional-financial-planning-program",
+      "permanent": true
+    },
+    {
+      "source": "/finance/professional-financial-planning-certification",
+      "destination": "/courses/professional-financial-planning-program",
       "permanent": true
     },
     {
@@ -85,7 +99,7 @@
     },
     {
       "source": "/course/data-engineering-on-microsoft-azure-dp-203/:id*",
-      "destination": "/courses/data-engineering-on-microsoft-azure-dp-203",
+      "destination": "/courses/data-engineering-on-microsoft-azure",
       "permanent": true
     },
     {
@@ -504,6 +518,11 @@
       "permanent": true
     },
     {
+      "source": "/course/introductiont-to-data-structures-with-c-free-course/:id*",
+      "destination": "/courses/introduction-to-data-structures-with-c",
+      "permanent": true
+    },
+    {
       "source": "/course/skilling-with-data-platforms/:id*",
       "destination": "/courses/skilling-with-data-platforms",
       "permanent": true
@@ -526,6 +545,11 @@
     {
       "source": "/course/fundamental-of-c-programmig-free-course/:id*",
       "destination": "/courses/fundamentals-of-c-programming",
+      "permanent": true
+    },
+    {
+      "source": "/course/new-course-5/:id*",
+      "destination": "/courses/fundamentals-of-cplusplus",
       "permanent": true
     },
     {
@@ -880,7 +904,7 @@
     },
     {
       "source": "/course/prof_fin_plan_cert/:id*",
-      "destination": "/courses/professional-financial-planning-certification",
+      "destination": "/courses/professional-financial-planning-program",
       "permanent": true
     },
     {
@@ -1006,6 +1030,11 @@
     {
       "source": "/finance",
       "destination": "/ciro",
+      "permanent": true
+    },
+    {
+      "source": "/courses/view/all",
+      "destination": "/courses",
       "permanent": true
     }
   ]

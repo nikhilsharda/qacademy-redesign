@@ -3,15 +3,11 @@
 
 export const CONTACT = {
   office: ['2654 Norris Road', 'Kelowna, British Columbia', 'Canada V1X 7L9'],
-  // General enquiries inbox (also used on the policy pages). CONFIRM a general phone line before launch.
-  general: { email: 'sales@qacademy.ca' },
-  partnerships: {
-    name: 'Neha Chaudhary',
-    role: 'Manager, Strategic Partnerships',
-    phone: '+1 236 862 1842',
-    phoneHref: 'tel:+12368621842',
-    email: 'neha.chaudhary@qacademy.ca',
-  },
+  // Student enquiries. CONFIRM that info@ and sales@ receive mail before launch.
+  // phone: general line from Tejal, as { label: '+1 250 555 0100', href: 'tel:+12505550100' }. It appears on
+  // Contact us, How to enrol, the FAQ and Ask Q as soon as it is set.
+  general: { email: 'info@qacademy.ca', phone: null as { label: string; href: string } | null },
+  partnerships: { email: 'sales@qacademy.ca' },
   social: {
     linkedin: 'https://www.linkedin.com/company/qacademy/',
     facebook: 'https://www.facebook.com/QAcademyCA',
@@ -101,7 +97,7 @@ export const FORMATS = [
 export const FAQ = [
   {
     q: 'What is Q Academy?',
-    a: 'Q Academy is a Canadian training institution, founded in British Columbia in 2015. We help working professionals, employers and government teams build practical skills, from computer basics and Microsoft applications to data, cyber security and CIRO-accredited finance courses.',
+    a: 'Q Academy is a Canadian training institution, founded in British Columbia in 2015. We help working professionals, employers and government teams build practical skills, from computer basics and Microsoft applications to data, cyber security and finance.',
   },
   {
     q: 'Where are you based?',
@@ -121,7 +117,7 @@ export const FAQ = [
   },
   {
     q: 'How do I enrol?',
-    a: 'Pick a course, select Add to cart and pay online by card through Stripe or through Razorpay. Your access details arrive by email, and you sign in to the student dashboard in your browser. Not sure which course? Talk to an advisor.',
+    a: 'Pick a course, select Add to cart and pay securely online. Your access details arrive by email, and you sign in to the student dashboard in your browser. Not sure which course? Talk to an advisor.',
   },
   {
     q: 'I’m well beyond my college years. Can I still enrol?',

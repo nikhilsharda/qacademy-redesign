@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from 'react'
 import snapshot from '../data/generated/catalog.json'
 import { CIRO_COURSES, type CiroCourse } from '../data/ciro'
+import { EXAMS } from '../data/exams'
+import { TRACK_RANK } from '../data/tracks'
 
 // Course catalogue. Starts from the bundled snapshot (instant render, offline fallback) and switches
 // to live LMS data from /api/catalog once it loads. Both are produced by shared/curate.mjs.
@@ -44,9 +46,20 @@ export type CatalogState = {
   courseBySlug: (slug: string) => Course | undefined
 }
 
+// Catalogue order: career-track courses first, then IT subjects, then everything else.
+const IT_FIRST = ['data-ai', 'cloud', 'cyber-security', 'programming', 'microsoft', 'business', 'sales-marketing', 'professional-skills', 'accounting', 'finance', 'design-automation', 'computer-fundamentals', 'computer-basics', 'healthcare', 'blockchain', 'workplace-skills']
+const pos = (s: string) => (IT_FIRST.indexOf(s) + 1 || 99)
+export const subjectOrder = (a: string, b: string) => pos(a) - pos(b)
+export const recommended = (a: Course, b: Course) => (TRACK_RANK.get(a.slug) ?? 999) - (TRACK_RANK.get(b.slug) ?? 999) || subjectOrder(a.subject, b.subject) || a.name.localeCompare(b.name)
+
 function build(raw: Raw, source: CatalogState['source']): CatalogState {
-  const COURSES: Course[] = raw.courses.map(({ ciro, ...c }) => ({ ...c, delivery: c.delivery as Delivery, ciroCE: ciro }))
-  const CATALOG: Category[] = raw.subjects.map((s) => ({
+  const COURSES: Course[] = raw.courses.map(({ ciro, ...c }) => ({
+    ...c,
+    delivery: c.delivery as Delivery,
+    ciroCE: ciro,
+    body: c.body ?? (EXAMS[c.slug]?.startsWith('Microsoft') ? 'Microsoft' : null),
+  }))
+  const CATALOG: Category[] = [...raw.subjects].sort((a, b) => subjectOrder(a.slug, b.slug)).map((s) => ({
     category: s.name,
     slug: s.slug,
     description: s.description,
@@ -122,7 +135,11 @@ export const ciroPath = (c: CiroCourse, courses = state.COURSES) => {
 export const priceOf = (name: string, courses = state.COURSES) => courses.find((c) => norm(c.name) === norm(name))?.price ?? null
 
 export const BODIES = ['CIRO', 'Microsoft', 'AWS', 'CompTIA', 'EC-Council', '(ISC)²'] as const
-export const bodyLabel = (c: Pick<Course, 'body'>) => (c.body === 'CIRO' ? 'Accredited by CIRO' : c.body ? `${c.body} certification prep` : null)
+/** Vendor exam wording: always and only "Prepares for". */
+export const bodyLabel = (c: Pick<Course, 'body'>) => (c.body && c.body !== 'CIRO' ? `Prepares for ${c.body} exam` : null)
+
+/** Subjects kept for employer clients in the catalogue, but off the home page. */
+export const OFF_HOME = new Set(['healthcare', 'blockchain', 'workplace-skills', 'computer-basics', 'computer-fundamentals'])
 
 export const COLLECTIONS = ['Trending', 'Corporate', 'Self Paced', 'Worksafe'] as const
 export const LEVELS = ['Beginner', 'Intermediate', 'Expert', 'All levels'] as const

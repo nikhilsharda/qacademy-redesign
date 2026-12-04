@@ -2,15 +2,19 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { CheckCircle, WarningCircle } from '@phosphor-icons/react'
 import { useCatalog } from '../lib/catalog'
-import { CIRO_LABEL } from '../data/ciro'
+import { COUNTRIES, countryByIso } from '../data/countries'
+import { CONTACT } from '../data/site'
+import { emailError, fullPhone, phoneError, useFieldErrors } from '../lib/validate'
+import PhoneField from './PhoneField'
 import { track } from '../lib/analytics'
 import { BUSINESS_PROGRAMS, SubmitError, submitBusinessEnquiry, submitEnquiry } from '../lib/lms'
 
-type Errors = Partial<Record<'name' | 'email' | 'phone' | 'country' | 'program' | 'organization', string>>
+type Key = 'name' | 'email' | 'phone' | 'country' | 'program' | 'organization'
+type Errors = Partial<Record<Key, string>>
 
 const field = 'mt-2 block w-full rounded-[10px] border border-line bg-bg px-3.5 py-3 text-[15px] text-ink placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25'
 const label = 'text-sm font-medium text-ink'
-const SUPPORT_EMAIL = 'sales@qacademy.ca'
+const SUPPORT_EMAIL = CONTACT.general.email
 
 /**
  * Enquiry form. Course and general enquiries go to the LMS "Get in Touch" endpoint; employer,
@@ -22,16 +26,19 @@ export default function EnquiryForm({
   defaultMessage = '',
   submitLabel = 'Send enquiry',
 }: { defaultProgram?: string; course?: string; defaultMessage?: string; submitLabel?: string }) {
-  const [errors, setErrors] = useState<Errors>({})
+  const { errors, setErrors, onType, onLeave } = useFieldErrors<Key>()
+  const [country, setCountry] = useState('CA')
+  const [dialIso, setDialIso] = useState('CA')
+  const [phone, setPhone] = useState('')
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
   const [failure, setFailure] = useState('')
   const [program, setProgram] = useState(defaultProgram)
   const { CATALOG } = useCatalog()
   const groups: [string, string[]][] = [
-    ['Finance and CIRO', [`${CIRO_LABEL} finance courses`, 'CIRO training for a firm or branch']],
+    ['Finance and CIRO', ['Finance and CIRO courses', 'CIRO training for a firm or branch']],
     ['Courses by subject', CATALOG.map((c) => c.category)],
     ['Organizations', ['Corporate or government training', 'Partnership', 'Affiliate program']],
-    ['Other', ['Teaching at Q Academy', 'Careers at Q Academy', 'Something else']],
+    ['Other', ['Teaching at Q Academy', 'Something else']],
   ]
   const known = groups.some(([, opts]) => opts.includes(program))
   const business = BUSINESS_PROGRAMS.has(program)
@@ -48,10 +55,9 @@ export default function EnquiryForm({
     }
     const next: Errors = {}
     if (!v('name')) next.name = 'Enter your name.'
-    if (!v('email')) next.email = 'Enter your email address.'
-    else if (!/^\S+@\S+\.\S+$/.test(v('email'))) next.email = 'Enter an email address like name@example.com.'
-    if (!v('phone')) next.phone = 'Enter a phone number so an advisor can reach you.'
-    if (!v('country')) next.country = 'Choose your country.'
+    if (emailError(v('email'))) next.email = emailError(v('email'))
+    if (phoneError(phone, dialIso)) next.phone = phoneError(phone, dialIso)
+    if (!country) next.country = 'Choose your country.'
     if (!v('program')) next.program = 'Choose a program.'
     if (business && !v('organization')) next.organization = 'Enter your organization’s name.'
     setErrors(next)
@@ -60,7 +66,7 @@ export default function EnquiryForm({
       return
     }
     setStatus('sending')
-    const base = { name: v('name'), email: v('email'), phone: v('phone'), country: v('country'), program: v('program'), message: v('message'), marketing: f.get('marketing') === 'on' }
+    const base = { name: v('name'), email: v('email'), phone: fullPhone(phone, dialIso), country: countryByIso(country)?.name ?? country, program: v('program'), message: v('message'), marketing: f.get('marketing') === 'on' }
     try {
       if (business) await submitBusinessEnquiry({ ...base, organization: v('organization'), city: v('city') })
       else await submitEnquiry(base)
@@ -84,7 +90,7 @@ export default function EnquiryForm({
 
   const err = (k: keyof Errors) =>
     errors[k] ? (
-      <p id={`${k}-error`} className="mt-1.5 text-sm text-[#b42318] dark:text-[#ff8f86]">
+      <p id={`${k}-error`} role="alert" className="mt-1.5 text-sm text-[#b42318] dark:text-[#ff8f86]">
         {errors[k]}
       </p>
     ) : null
@@ -99,19 +105,40 @@ export default function EnquiryForm({
       </div>
       <div>
         <label htmlFor="email" className={label}>Email</label>
-        <input id="email" name="email" type="email" autoComplete="email" className={field} {...aria('email')} />
+        <input id="email" name="email" type="email" autoComplete="email" className={field} {...aria('email')} onChange={(e) => onType('email', e.target.value, () => emailError(e.target.value))} onBlur={(e) => onLeave('email', e.target.value, () => emailError(e.target.value))} />
         {err('email')}
       </div>
-      <div>
-        <label htmlFor="phone" className={label}>Phone</label>
-        <input id="phone" name="phone" type="tel" autoComplete="tel" className={field} {...aria('phone')} />
-        {err('phone')}
-      </div>
+      <PhoneField
+        id="phone"
+        iso={dialIso}
+        onIso={(iso) => {
+          setDialIso(iso)
+          if (phone) onLeave('phone', phone, () => phoneError(phone, iso))
+        }}
+        value={phone}
+        onValue={(p) => {
+          setPhone(p)
+          onType('phone', p, () => phoneError(p, dialIso))
+        }}
+        onBlur={() => onLeave('phone', phone, () => phoneError(phone, dialIso))}
+        error={errors.phone}
+      />
       <div>
         <label htmlFor="country" className={label}>Country</label>
-        <select id="country" name="country" defaultValue="Canada" className={field} {...aria('country')}>
-          {['Canada', 'United States', 'India', 'United Kingdom', 'Other'].map((c) => (
-            <option key={c}>{c}</option>
+        <select
+          id="country"
+          name="country"
+          autoComplete="country"
+          value={country}
+          onChange={(e) => {
+            setCountry(e.target.value)
+            if (!phone) setDialIso(e.target.value)
+          }}
+          className={field}
+          {...aria('country')}
+        >
+          {COUNTRIES.map((c) => (
+            <option key={c.iso} value={c.iso}>{c.name}</option>
           ))}
         </select>
         {err('country')}

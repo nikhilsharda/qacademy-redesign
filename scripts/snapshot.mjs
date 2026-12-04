@@ -36,7 +36,8 @@ const blog = curateBlog(posts, blogIndex, catalog.courses).map((p) => ({
 const reviews = offline
   ? (existsSync(join(OUT, 'reviews.json')) ? JSON.parse(readFileSync(join(OUT, 'reviews.json'), 'utf8')) : { rating: null, reviews: [] })
   : parseReviews(await (await fetch(LMS_REVIEWS_URL)).text())
-writeFileSync(join(OUT, 'reviews.json'), JSON.stringify(reviews))
+if (reviews.reviews.length) writeFileSync(join(OUT, 'reviews.json'), JSON.stringify(reviews))
+else console.warn('reviews: none found on the LMS page, keeping the existing snapshot')
 
 const { details, ...index } = catalog
 writeFileSync(join(OUT, 'catalog.json'), JSON.stringify({ ...index, source: 'snapshot' }))
@@ -50,16 +51,19 @@ const csv = [['Course', 'Hours', 'Price (CAD)', 'Price per hour', 'Check'], ...p
 writeFileSync(join(ROOT, 'docs/price-review.csv'), csv + '\n')
 
 const SITE = 'https://qacademy.ca'
-const statics = ['', 'courses', 'ciro', 'for-corporate', 'for-individuals', 'for-universities-colleges', 'about-us', 'instructors', 'life-at-qacademy', 'careers', 'blog', 'contact-us', 'how-to-enrol', 'faq', 'become-an-instructor', 'become-a-partner', 'become-an-affiliate', 'terms-and-conditions', 'privacy-policy', 'cancellations-refund']
-const roles = [...readFileSync(join(ROOT, 'src/data/people.ts'), 'utf8').matchAll(/\{ slug: '([a-z0-9-]+)', title:/g)].map((m) => m[1])
+const today = new Date().toISOString().slice(0, 10)
+const statics = ['', 'courses', 'ciro', 'for-corporate', 'for-individuals', 'for-universities-colleges', 'about-us', 'instructors', 'life-at-qacademy', 'start-here', 'career-tracks', 'blog', 'contact-us', 'how-to-enrol', 'faq', 'become-an-instructor', 'become-a-partner', 'become-an-affiliate', 'terms-and-conditions', 'privacy-policy', 'cancellations-refund']
+const TRACKS = [...readFileSync(join(ROOT, 'src/data/tracks.ts'), 'utf8').matchAll(/^    slug: '([a-z0-9-]+)'/gm)].map((m) => m[1])
 const urls = [
   ...statics.map((p) => `${SITE}/${p}`),
+  ...TRACKS.map((t) => `${SITE}/career-tracks/${t}`),
   ...catalog.subjects.map((s) => `${SITE}/courses/subject/${s.slug}`),
   // Courses without a description are noindexed on the page, so they stay out of the sitemap too.
   ...catalog.courses.filter((c) => c.ciro || c.summary?.trim()).map((c) => `${SITE}/courses/${c.slug}`),
   ...blog.map((p) => `${SITE}/blog/${p.slug}`),
 ]
-writeFileSync(join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`)
+writeFileSync(join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`)
+writeFileSync(join(ROOT, 'public/sitemap_index.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${SITE}/sitemap.xml</loc><lastmod>${today}</lastmod></sitemap>\n</sitemapindex>\n`)
 
 // 301 map from qacademy.ca URL patterns to the new pages (vercel.json "redirects").
 const vercelPath = join(ROOT, 'vercel.json')
@@ -68,6 +72,10 @@ const courseRedirects = catalog.courses
   .filter((c) => c.lmsSlug)
   .map((c) => ({ source: `/course/${c.lmsSlug}/:id*`, destination: `/courses/${c.slug}`, permanent: true }))
 vercel.redirects = [
+  // Renamed courses keep their old page addresses.
+  { source: '/courses/data-engineering-on-microsoft-azure-dp-203', destination: '/courses/data-engineering-on-microsoft-azure', permanent: true },
+  { source: '/courses/professional-financial-planning-certification', destination: '/courses/professional-financial-planning-program', permanent: true },
+  { source: '/finance/professional-financial-planning-certification', destination: '/courses/professional-financial-planning-program', permanent: true },
   ...courseRedirects,
   { source: '/course/:slug/:id*', destination: '/courses', permanent: true },
   { source: '/courses/:id(\\d+)/c/:rest*', destination: '/courses', permanent: true },

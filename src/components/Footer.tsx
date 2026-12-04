@@ -4,6 +4,7 @@ import { LinkedinLogo, FacebookLogo } from '@phosphor-icons/react'
 import { Container } from './ui'
 import { CONTACT } from '../data/site'
 import { CIRO_LABEL } from '../data/ciro'
+import { TRACKS } from '../data/tracks'
 import { STUDENT_LOGIN } from '../lib/lms'
 
 const cols = [
@@ -13,13 +14,16 @@ const cols = [
       { label: 'About us', to: '/about-us' },
       { label: 'Our instructors', to: '/instructors' },
       { label: 'Life at Q Academy', to: '/life-at-qacademy' },
-      { label: 'Careers', to: '/careers' },
       { label: 'Blog', to: '/blog' },
       { label: 'Contact us', to: '/contact-us' },
       { label: 'How to enrol', to: '/how-to-enrol' },
       { label: 'FAQ', to: '/faq' },
       { label: 'Student log in', to: STUDENT_LOGIN },
     ],
+  },
+  {
+    heading: 'Career tracks',
+    links: [{ label: 'New to tech? Start here', to: '/start-here' }, ...TRACKS.map((t) => ({ label: t.name, to: `/career-tracks/${t.slug}` }))],
   },
   {
     heading: 'Training for',
@@ -36,7 +40,7 @@ const cols = [
       { label: `${CIRO_LABEL} courses`, to: '/ciro' },
       { label: 'Retail Banking path', to: '/ciro#retail-banking' },
       { label: 'Financial Planning and Insurance path', to: '/ciro#planning' },
-      { label: 'CE course finder', to: '/ciro#finder' },
+      { label: 'Course finder', to: '/ciro#finder' },
       { label: 'For firms and branches', to: '/ciro#firms' },
     ],
   },
@@ -84,7 +88,7 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 xl:grid-cols-5">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 xl:grid-cols-6">
           {cols.map((c) => (
             <div key={c.heading}>
               <p className="text-sm font-semibold">{c.heading}</p>

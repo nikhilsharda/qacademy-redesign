@@ -139,3 +139,8 @@ body {
 .prose-article table { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .prose-article th, .prose-article td { border: 1px solid var(--line); padding: 0.6em 0.8em; text-align: left; vertical-align: top; }
 .prose-article th { background: var(--surface-2); color: var(--ink); font-weight: 600; }
+
+/* Grid items may shrink below their content width (long select options would otherwise widen the page on small phones). */
+.grid > * {
+  min-width: 0;
+}

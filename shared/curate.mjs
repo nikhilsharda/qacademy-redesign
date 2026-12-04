@@ -24,6 +24,9 @@ export const slugify = (s) =>
 export function courseKey(name) {
   let s = decode(name).toLowerCase()
   s = s
+    .replace(/c\+\+/g, 'cplusplus')
+    .replace(/\bdp[- ]?203\b/g, ' ')
+    .replace(/financial planning certification/g, 'financial planning program')
     .replace(/comptia\s*(security\s*\+|security\s*plus|s\s*\+)/g, 'comptiasec')
     .replace(/certified ethical hacker/g, 'ceh')
     .replace(/\b(free course|free|self paced|self-paced|by q academy|in \d+ hours|\(2 months access\))\b/g, ' ')
@@ -43,6 +46,7 @@ export function tidy(s = '') {
     .replace(/\s+/g, ' ')
     .replace(/\s+([.,;:])/g, '$1')
     .replace(/\benroll(ment|ments)?\b/gi, (m, suf) => (m[0] === 'E' ? 'Enrol' : 'enrol') + (suf ? suf : ''))
+    .replace(/,? proudly offered by Q Academy!?/gi, '')
     .replace(/\bFundamental of\b/g, 'Fundamentals of')
     .replace(/\bPractioner\b/g, 'Practitioner')
     .replace(/\bPrincipals of\b/g, 'Principles of')
@@ -59,12 +63,19 @@ export function cleanTitle(raw) {
   s = s.replace(/^QRangers\s*[–-]\s*/, 'QRangers: ')
   s = s.replace(/\s+[–]\s+/g, ': ')
   s = s.replace(/\bPowerBI\b/g, 'Power BI')
+  s = s.replace(/[\s:–-]+test$/i, '')
+  // Microsoft retired DP-203 on 31 March 2025. Not a credential we award.
+  s = s.replace(/\s*[-–:]?\s*\(?DP[- ]?203\)?/gi, '')
+  s = s.replace(/^Professional Financial Planning Certification$/i, 'Professional Financial Planning Program')
   return s.replace(/\s+/g, ' ').trim()
 }
 
 const text = (html = '') => tidy(String(html).replace(/<[^>]+>/g, ' '))
 const items = (html = '', tag) => [...String(html).matchAll(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'gi'))].map((m) => text(m[1])).filter(Boolean)
 const bullet = (s) => (s.length < 140 ? s.replace(/\.$/, '') : s)
+
+/** Drops audience text that asks for Indian ID or degrees, or says nothing. */
+const cleanAudience = (s) => (/\bpan card|aad?ha+r|any enthusiastic learner|\bBCA\b/i.test(s) ? '' : s)
 
 function summaryOf(src) {
   if (!src) return ''
@@ -143,11 +154,13 @@ export function curateCatalog(feed, ctx) {
     const name = cleanTitle(c.post_title)
     const key = courseKey(name)
     const paras = items(c.post_content, 'p')
-    const highlights = items(c.post_content, 'li').map(bullet)
+    const highlights = items(c.post_content, 'li').filter((x) => !/CCA ?175/i.test(x)).map(bullet)
     const about = paras.length || highlights.length ? paras : text(c.post_content) ? [text(c.post_content)] : []
     const topics = []
     for (const t of c.topics || []) {
       const title = cleanTitle(String(t.post_title).replace(/^(topic|module)\s*\d+\s*[:\-–.]\s*/i, ''))
+      // File names used as topic titles in the LMS are not a curriculum.
+      if (/student decks?$|^session (student deck|recording)s?$|^live session recordings?$|^self paced content$|^live sessions?$|^assignments?( \d+)?$|^assessments?$/i.test(title)) continue
       if (title && !topics.some((x) => x.toLowerCase() === title.toLowerCase())) topics.push(title)
     }
     const collections = String(c.category_names || '').split(',').map((x) => x.trim()).filter(Boolean)
@@ -157,7 +170,7 @@ export function curateCatalog(feed, ctx) {
     if (!Number.isFinite(price) || (c.sale_price === '' && c.regular_price === '' && c.price === '')) price = null
     if (c.course_price_type === 'free' || /\bfree\b/i.test(c.post_title)) price = 0
     const selfPaced = collections.includes('Self Paced') || /self[\s-]?paced/i.test(`${c.post_title} ${text(c.post_content).slice(0, 300)}`)
-    const score = String(c.post_content || '').length + 50 * topics.length
+    const score = String(c.post_content || '').length + 50 * new Set((c.topics || []).map((t) => cleanTitle(String(t.post_title)).toLowerCase())).size
     const rec = {
       lmsId: c.ID,
       lmsSlug: c.post_name,
@@ -176,9 +189,9 @@ export function curateCatalog(feed, ctx) {
       detail: {
         about,
         highlights,
-        benefits: (c.course_benefits || []).map(text).filter(Boolean).map(bullet),
+        benefits: (c.course_benefits || []).map((b) => text(b).replace(/^[•·▪-]\s*/, '')).filter((b) => b && !/CCA ?175|demonstrate readiness|prepare for and demonstrate/i.test(b)).map(bullet),
         requirements: (c.course_requirements || []).map(text).filter(Boolean).map(bullet),
-        audience: text(c.course_target_audience || ''),
+        audience: cleanAudience(text(c.course_target_audience || '')),
         topics,
       },
       _score: score,

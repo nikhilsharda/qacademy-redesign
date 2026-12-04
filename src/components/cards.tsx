@@ -3,8 +3,9 @@ import {
   ArrowRight, ArrowUpRight, Clock, SealCheck, Desktop, Cpu, MicrosoftExcelLogo, Calculator, Megaphone, Buildings, ChatsCircle, Database, Code, Cloud,
   ShieldCheck, LinkSimple, Bank, PenNib, FirstAidKit, Keyboard,
 } from '@phosphor-icons/react'
-import { cad, coursePath, hoursLabel, type Category, type Course } from '../lib/catalog'
-import { CIRO_SHORT, type CiroCourse } from '../data/ciro'
+import CourseArt from './CourseArt'
+import { bodyLabel, cad, coursePath, hoursLabel, type Category, type Course } from '../lib/catalog'
+import { ciroLabelFor, type CiroCourse } from '../data/ciro'
 import { topicOf, type Post } from '../lib/blog'
 import type { Instructor } from '../data/people'
 
@@ -15,9 +16,7 @@ export const SUBJECT_ICONS: Record<string, typeof Desktop> = {
   'design-automation': PenNib, healthcare: FirstAidKit, 'workplace-skills': Keyboard,
 }
 
-// One cover system for every course (replaces the AI-generated artwork): category colour, a quiet
-// grid pattern and the subject icon. CIRO courses use navy with a gold seal. Colours are fixed hues
-// with white text, so covers read the same in light and dark themes.
+// Subject tile colours. Course thumbnails are in CourseArt.tsx.
 export const SUBJECT_TONES: Record<string, string> = {
   'computer-basics': '#2f4a6d', 'computer-fundamentals': '#2c4f78', microsoft: '#1d5a4b', accounting: '#4b3f6e',
   'sales-marketing': '#7a3a3a', business: '#5b4a2d', 'professional-skills': '#365a60', 'data-ai': '#21476d',
@@ -27,38 +26,10 @@ export const SUBJECT_TONES: Record<string, string> = {
 export const CIRO_NAVY = '#0c2340'
 export const CIRO_GOLD = '#c9a45c'
 
-export function Cover({
-  subject,
-  title,
-  subjectName,
-  ciro = false,
-  meta,
-  className = '',
-}: {
-  subject: string
-  title?: string
-  subjectName?: string
-  ciro?: boolean
-  meta?: string
-  className?: string
-}) {
-  const Icon = SUBJECT_ICONS[subject] ?? Desktop
-  const bg = ciro ? CIRO_NAVY : SUBJECT_TONES[subject] ?? '#2a3858'
+export function Cover({ slug = '', subject, subjectName, badge, meta, className = '' }: { slug?: string; subject: string; title?: string; subjectName?: string; ciro?: boolean; badge?: string; meta?: string; className?: string }) {
   return (
-    <div className={`relative isolate flex size-full flex-col justify-between overflow-hidden p-5 text-white sm:p-6 ${className}`} style={{ background: bg }} aria-hidden>
-      <div className="absolute inset-0 -z-10 opacity-[0.14] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:28px_28px]" />
-      <div className="absolute -bottom-10 -right-10 -z-10 size-48 rounded-full bg-white/[0.06]" />
-      <Icon weight="duotone" className="absolute bottom-4 right-4 -z-10 size-24 text-white/20 sm:size-28" />
-      <div className="flex items-center justify-between gap-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/80">
-        <span className="truncate">{subjectName}</span>
-        {ciro && (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] text-[#0c2340]" style={{ background: CIRO_GOLD }}>
-            <SealCheck size={13} weight="fill" /> {CIRO_SHORT}
-          </span>
-        )}
-      </div>
-      {title && <p className="max-w-[18ch] text-2xl font-semibold leading-tight tracking-tight text-balance sm:text-[1.9rem]">{title}</p>}
-      {meta && <p className="text-sm text-white/75">{meta}</p>}
+    <div className={`size-full ${className}`}>
+      <CourseArt slug={slug} subject={subject} label={subjectName} badge={badge} big={!!meta} />
     </div>
   )
 }
@@ -70,13 +41,13 @@ export function CourseCard({ c, subjectName }: { c: Course; subjectName?: string
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_18px_40px_-24px_hsl(var(--shadow)/0.45)]"
     >
       <div className="aspect-[16/9] overflow-hidden">
-        <Cover subject={c.subject} subjectName={subjectName} ciro={c.ciroCE} className="transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
+        <Cover slug={c.slug} subject={c.subject} subjectName={subjectName} badge={ciroLabelFor(c.name)?.badge} className="transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
           {c.level && <span>{c.level}</span>}
           {c.delivery && <span>{c.delivery}</span>}
-          {c.body && c.body !== 'CIRO' && <span className="font-medium text-accent-text">{c.body} cert prep</span>}
+          {bodyLabel(c) && <span className="font-medium text-accent-text">{bodyLabel(c)}</span>}
         </div>
         <h3 className="mt-2 text-[17px] font-semibold leading-snug text-balance">{c.name}</h3>
         <div className="mt-auto flex items-center justify-between gap-3 pt-5 text-sm">
@@ -162,7 +133,7 @@ export function InstructorCard({ p, detailed = false }: { p: Instructor; detaile
   )
 }
 
-/** Premium card for CIRO-accredited courses: navy and gold, CE details, individual and branch CTAs. */
+/** Finance-track card: navy, with individual and branch CTAs. The CIRO label shows only for courses named in the letter. */
 export function CiroCard({ c, course }: { c: CiroCourse; course?: Course }) {
   const enrol = course ? coursePath(course) : '/ciro'
   return (
@@ -171,9 +142,11 @@ export function CiroCard({ c, course }: { c: CiroCourse; course?: Course }) {
         <div className="absolute inset-0 -z-10 opacity-[0.12] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:24px_24px]" />
         <div className="flex items-center justify-between gap-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/75">
           <span>{c.program}</span>
-          <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] text-[#0c2340]" style={{ background: CIRO_GOLD }}>
-            <SealCheck size={13} weight="fill" /> {CIRO_SHORT}
-          </span>
+          {ciroLabelFor(c.name) && (
+            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] text-[#0c2340]" style={{ background: CIRO_GOLD }}>
+              <SealCheck size={13} weight="fill" /> {ciroLabelFor(c.name)?.badge}
+            </span>
+          )}
         </div>
         <h3 className="mt-6 text-xl font-semibold leading-snug text-balance">{c.name}</h3>
       </div>
