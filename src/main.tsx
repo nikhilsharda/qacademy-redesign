@@ -10,7 +10,7 @@ import { startAnalytics, startClickTracking, trackPageView } from './lib/analyti
 import Home from './pages/Home'
 import { CIRO_COURSES } from './data/ciro'
 import { ciroPath, getCatalog, startLiveCatalog } from './lib/catalog'
-import { setSlugLookup } from './lib/cart'
+import { setNameLookup, setSlugLookup } from './lib/cart'
 import { startLiveBlog } from './lib/blog'
 import { PRIVACY, REFUND, TERMS } from './data/legal'
 
@@ -30,13 +30,21 @@ const Blog = lazy(() => import('./pages/Blog'))
 const BlogPost = lazy(() => import('./pages/BlogPost'))
 const Contact = lazy(() => import('./pages/Contact'))
 const WorkWithUs = lazy(() => import('./pages/WorkWithUs'))
+const Tracks = lazy(() => import('./pages/Tracks'))
+const TrackPage = lazy(() => import('./pages/Tracks').then((m) => ({ default: m.TrackPage })))
+const StartHere = lazy(() => import('./pages/Tracks').then((m) => ({ default: m.StartHere })))
 const Legal = lazy(() => import('./pages/Legal'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const Cart = lazy(() => import('./pages/Cart'))
+const CheckoutPage = lazy(() => import('./pages/Cart').then((m) => ({ default: m.CheckoutPage })))
 const Faq = lazy(() => import('./pages/Help'))
 const HowToEnrol = lazy(() => import('./pages/Help').then((m) => ({ default: m.HowToEnrol })))
 const CheckoutSuccess = lazy(() => import('./pages/Cart').then((m) => ({ default: m.CheckoutSuccess })))
 const CheckoutFailed = lazy(() => import('./pages/Cart').then((m) => ({ default: m.CheckoutFailed })))
+
+// Careers is hidden until the open roles are confirmed (Neha). Set to true, and restore the footer and Life
+// page links, the sitemap entry and the vercel.json /careers/:slug rewrite, to bring it back.
+const CAREERS_LIVE = false
 
 // The artifact preview runs in a sandboxed frame where path URLs do not exist, so it routes in memory.
 const Router = import.meta.env.MODE === 'artifact' ? MemoryRouter : BrowserRouter
@@ -80,13 +88,14 @@ function CiroRedirect() {
 // Live LMS data replaces the bundled snapshot as soon as it arrives.
 startLiveCatalog()
 setSlugLookup((id) => getCatalog().COURSES.find((c) => c.productId === id)?.slug)
+setNameLookup((id) => getCatalog().COURSES.find((c) => c.productId === id)?.name)
 startLiveBlog()
 startAnalytics()
 startClickTracking()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Router>
+    <Router basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
@@ -103,8 +112,11 @@ createRoot(document.getElementById('root')!).render(
           <Route path="about-us" element={<About />} />
           <Route path="instructors" element={<Instructors />} />
           <Route path="life-at-qacademy" element={<Life />} />
-          <Route path="careers" element={<Careers />} />
-          <Route path="careers/:slug" element={<CareerRoleRedirect />} />
+          {CAREERS_LIVE && <Route path="careers" element={<Careers />} />}
+          {CAREERS_LIVE && <Route path="careers/:slug" element={<CareerRoleRedirect />} />}
+          <Route path="career-tracks" element={<Tracks />} />
+          <Route path="career-tracks/:slug" element={<TrackPage />} />
+          <Route path="start-here" element={<StartHere />} />
           <Route path="blog" element={<Blog />} />
           <Route path="blog/:slug" element={<BlogPost />} />
           <Route path="contact-us" element={<Contact />} />
@@ -117,6 +129,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="faq" element={<Faq />} />
           <Route path="how-to-enrol" element={<HowToEnrol />} />
           <Route path="cart" element={<Cart />} />
+          <Route path="checkout" element={<CheckoutPage />} />
           <Route path="checkout-success" element={<CheckoutSuccess />} />
           <Route path="checkout-failed" element={<CheckoutFailed />} />
           <Route path="success_message" element={<CheckoutSuccess />} />

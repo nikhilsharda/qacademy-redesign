@@ -31,7 +31,7 @@ export default function About() {
               </p>
               <p>
                 We teach coding and web development, Microsoft applications, computer fundamentals, graphic design, data, cloud, cyber security and finance, to
-                learners from 17 to 60. Training runs online, either self-paced or live online, as courses, boot camps, short specialty courses and certificate programs, through
+                adult learners and working professionals. Training runs online, either self-paced or live online, as courses, boot camps, short specialty courses and certificate programs, through
                 our own learning management system.
               </p>
               <p>Every course is led by instructors with real professional experience, and can be customized to the learner or the team.</p>
@@ -73,7 +73,7 @@ export default function About() {
               </LinkButton>
             }
           />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {FEATURED_INSTRUCTORS.map((p) => (
               <li key={p.slug}>
                 <InstructorCard p={p} detailed />

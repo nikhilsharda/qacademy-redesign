@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Certificate, ClipboardText, Buildings, SealCheck, MagnifyingGlass, Plus, Minus, ArrowDown } from '@phosphor-icons/react'
 import { Container, Reveal, SectionHeading } from '../components/ui'
 import { CiroCard, CIRO_GOLD, CIRO_NAVY } from '../components/cards'
-import { CIRO_COURSES, CIRO_LABEL, CIRO_LONG, CIRO_PROGRAMS, CIRO_SHORT, type CiroProgram } from '../data/ciro'
+import { CIRO_CE, CIRO_COURSES, CIRO_LABEL, CIRO_PROGRAMS, type CiroProgram } from '../data/ciro'
 import { cad, courseForCiro, coursePath, useCatalog } from '../lib/catalog'
 import { useMeta } from '../lib/meta'
 
@@ -12,8 +12,8 @@ const BRANCH = `/contact-us?program=${encodeURIComponent('CIRO training for a fi
 
 const FAQ = [
   {
-    q: 'What does CIRO accreditation mean for me?',
-    a: 'These courses are accredited for continuing education (CE) credit with the Canadian Investment Regulatory Organization (CIRO). Your firm’s compliance team can confirm how the credits apply to your registration category and CE cycle.',
+    q: 'Do these courses count toward continuing education?',
+    a: `Yes. Each course on this page is CIRO CE accredited for 20.00 Professional Development credits for Investment Dealer (CIRO-ID) and Mutual Fund Dealer (CIRO-MFD, CERTS) Approved Persons, in CE ${CIRO_CE.cycle}. The credits do not count toward Compliance credits. ${CIRO_CE.disclaimer}`,
   },
   {
     q: 'Which path should I start with?',
@@ -21,7 +21,7 @@ const FAQ = [
   },
   {
     q: 'Can our firm enrol a whole branch or team?',
-    a: 'Yes. We run CIRO courses for groups, live online, scheduled around your operations, with group pricing. Tell us the team size and timeline and an advisor will send a proposal.',
+    a: 'Yes. We run finance courses for groups, live online, scheduled around your operations, with group pricing. Tell us the team size and timeline and an advisor will send a proposal.',
   },
   {
     q: 'How is completion recorded?',
@@ -30,7 +30,7 @@ const FAQ = [
 ]
 
 export default function Ciro() {
-  useMeta(`${CIRO_LABEL} Finance Courses`, `${CIRO_LABEL} continuing education courses in retail banking, financial planning and insurance, for advisors, planners and branch teams.`)
+  useMeta(`${CIRO_LABEL} Courses`, `Courses in retail banking, financial planning and insurance, for advisors, planners and branch teams.`)
   const { COURSES } = useCatalog()
   const [track, setTrack] = useState<CiroProgram | ''>('')
   const [q, setQ] = useState('')
@@ -44,7 +44,6 @@ export default function Ciro() {
         .sort((a, b) => a.c.program.localeCompare(b.c.program) || LEVEL_ORDER.indexOf(a.course?.level ?? '') - LEVEL_ORDER.indexOf(b.course?.level ?? '') || a.c.hours - b.c.hours),
     [COURSES, track, q, maxHours],
   )
-  const hasCredits = CIRO_COURSES.some((c) => c.ceCredits != null)
   const hours = CIRO_COURSES.map((c) => c.hours)
 
   return (
@@ -55,13 +54,13 @@ export default function Ciro() {
         <div className="absolute -right-40 -top-40 -z-10 size-[34rem] rounded-full bg-[#1d4f86]/40 blur-3xl" />
         <Container>
           <p className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold text-[#0c2340]" style={{ background: CIRO_GOLD }}>
-            <SealCheck size={16} weight="fill" /> {CIRO_LONG}
+            <SealCheck size={16} weight="fill" /> {CIRO_CE.badge}
           </p>
           <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.04] tracking-tight text-balance sm:text-6xl">
-            Continuing education for advisors, planners and branch teams.
+            {CIRO_CE.heading}
           </h1>
           <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-white/80">
-            {CIRO_LABEL} courses in two learning paths, from your first securities course to advanced planning, tax and estate advice.
+            Finance courses in two learning paths, from your first securities course to advanced planning, tax and estate advice.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href="#finder" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold text-[#0c2340]" style={{ background: CIRO_GOLD }}>
@@ -73,8 +72,8 @@ export default function Ciro() {
           </div>
           <dl className="mt-14 grid max-w-3xl grid-cols-3 gap-6 border-t border-white/15 pt-8">
             {[
-              ['CE', 'credit with CIRO'],
-              [String(CIRO_PROGRAMS.length), 'learning paths'],
+              ['20', 'PD credits per course'],
+              ['Cycle 11', 'CE cycle, 2026–2027'],
               [`${Math.min(...hours)} to ${Math.max(...hours)}`, 'hours per course'],
             ].map(([v, l]) => (
               <div key={l}>
@@ -89,8 +88,8 @@ export default function Ciro() {
       <section className="py-16 sm:py-24">
         <Container className="grid gap-10 lg:grid-cols-3">
           {[
-            { Icon: SealCheck, title: 'What accreditation means', body: 'Each course is accredited for continuing education credit with the Canadian Investment Regulatory Organization (CIRO), the national self-regulatory body for investment dealers and mutual fund dealers.' },
-            { Icon: Certificate, title: 'Certificates', body: 'Learners who complete a course receive a Q Academy course certificate. Keep it with your CE records and share it with your compliance team.' },
+            { Icon: SealCheck, title: 'CIRO CE accredited', body: `Each course carries 20.00 Professional Development credits for Investment Dealer (CIRO-ID) and Mutual Fund Dealer (CIRO-MFD, CERTS) Approved Persons, in CE ${CIRO_CE.cycle}. Credits are subject to your sponsoring firm’s acceptance.` },
+            { Icon: Certificate, title: 'Certificates', body: 'Learners who complete a course receive a Q Academy course certificate. Keep it with your training records and share it with your compliance team.' },
             { Icon: ClipboardText, title: 'Support for compliance teams', body: 'Enrolling a team? Tell us what your compliance team needs for its records and we will confirm the completion reporting we can provide before you start.' },
           ].map(({ Icon, title, body }) => (
             <Reveal key={title}>
@@ -104,7 +103,7 @@ export default function Ciro() {
 
       <section className="border-t border-line bg-surface py-16 sm:py-24">
         <Container>
-          <SectionHeading eyebrow="Learning paths" title="Two tracks, ordered from foundation to advanced." intro="Start where your experience fits and work up. Every course stands alone, so you can also take one for a specific CE need." />
+          <SectionHeading eyebrow="Learning paths" title="Two tracks, ordered from foundation to advanced." intro="Start where your experience fits and work up. Every course stands alone, so you can also take just one." />
           <div className="mt-12 grid gap-10 lg:grid-cols-2">
             {CIRO_PROGRAMS.map((p) => {
               const steps = CIRO_COURSES.filter((c) => c.program === p.name)
@@ -134,10 +133,10 @@ export default function Ciro() {
 
       <section id="finder" className="scroll-mt-36 py-16 sm:py-24">
         <Container>
-          <SectionHeading eyebrow="CE course finder" title={`Every ${CIRO_LABEL} course in one place.`} intro="Filter by track or length, or search by topic." />
+          <SectionHeading eyebrow="Course finder" title="Every course in this track in one place." intro="Filter by track or length, or search by topic." />
           <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-center">
             <label className="relative block lg:w-80">
-              <span className="sr-only">Search CIRO courses</span>
+              <span className="sr-only">Search finance courses</span>
               <MagnifyingGlass size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
               <input id="ciro-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. mortgage, estate, retirement" className="min-h-11 w-full rounded-full border border-line bg-surface pl-11 pr-4 text-[15px] outline-none placeholder:text-muted focus:border-accent" />
             </label>
@@ -167,7 +166,7 @@ export default function Ciro() {
                   <th scope="col" className="px-5 py-3 font-medium">Track</th>
                   <th scope="col" className="px-5 py-3 font-medium">Level</th>
                   <th scope="col" className="px-5 py-3 text-right font-medium">Hours</th>
-                  {hasCredits && <th scope="col" className="px-5 py-3 text-right font-medium">CE credits</th>}
+                  <th scope="col" className="px-5 py-3 text-right font-medium">PD credits</th>
                   <th scope="col" className="px-5 py-3 text-right font-medium">Price</th>
                 </tr>
               </thead>
@@ -182,7 +181,7 @@ export default function Ciro() {
                     <td className="px-5 py-3.5 text-ink-2">{c.program}</td>
                     <td className="px-5 py-3.5 text-ink-2">{course?.level ?? 'All levels'}</td>
                     <td className="px-5 py-3.5 text-right tabular-nums">{c.hours}</td>
-                    {hasCredits && <td className="px-5 py-3.5 text-right tabular-nums">{c.ceCredits ?? '-'}</td>}
+                    <td className="px-5 py-3.5 text-right tabular-nums">{c.ceCredits.toFixed(2)}</td>
                     <td className="px-5 py-3.5 text-right font-medium tabular-nums">{cad(course?.price ?? null)}</td>
                   </tr>
                 ))}
@@ -190,6 +189,9 @@ export default function Ciro() {
             </table>
             {rows.length === 0 && <p className="p-6 text-center text-ink-2">No courses match. Clear the search or choose another track.</p>}
           </div>
+          <p className="mt-4 max-w-[90ch] text-sm leading-relaxed text-muted">
+            Hours are hours of instruction; credits are CIRO CE Professional Development credits for {CIRO_CE.cycle}. {CIRO_CE.disclaimer}
+          </p>
         </Container>
       </section>
 
@@ -217,12 +219,15 @@ export default function Ciro() {
               <Buildings size={34} weight="duotone" style={{ color: CIRO_GOLD }} />
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">For firms and branches</h2>
               <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-white/80">
+                {CIRO_CE.firms}
+              </p>
+              <p className="mt-3 max-w-[52ch] leading-relaxed text-white/75">
                 Enrol a whole branch, region or new-hire cohort. We schedule around your operations, deliver live online, and price for groups.
               </p>
             </div>
             <div className="flex flex-col justify-center gap-4">
               <ul className="space-y-2.5 text-white/85">
-                {['Group pricing for teams and cohorts', 'Live online or on site, at times that suit your branch', 'Courses chosen to match each role', 'Completion records agreed with your compliance team'].map((x) => (
+                {['Group pricing for teams and cohorts', 'Live online, at times that suit your branch', 'Courses chosen to match each role', 'Completion records agreed with your compliance team'].map((x) => (
                   <li key={x} className="flex gap-2.5">
                     <SealCheck size={20} weight="fill" className="mt-0.5 shrink-0" style={{ color: CIRO_GOLD }} />
                     {x}
@@ -240,7 +245,7 @@ export default function Ciro() {
       <section className="border-t border-line bg-surface py-16 sm:py-24">
         <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <h2 className="text-3xl font-semibold tracking-tight">Questions about {CIRO_SHORT} courses</h2>
+            <h2 className="text-3xl font-semibold tracking-tight">Questions about these courses</h2>
             <p className="mt-4 text-ink-2">
               Something else? <Link to={BRANCH} className="font-medium text-accent-text underline underline-offset-4">Talk to a finance advisor</Link>.
             </p>
@@ -252,7 +257,7 @@ export default function Ciro() {
                   {f.q}
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line">{open === i ? <Minus size={14} weight="bold" /> : <Plus size={14} weight="bold" />}</span>
                 </button>
-                {open === i && <p className="max-w-[62ch] pb-5 leading-relaxed text-ink-2">{f.a}</p>}
+                <p hidden={open !== i} className="max-w-[62ch] pb-5 leading-relaxed text-ink-2">{f.a}</p>
               </div>
             ))}
           </div>

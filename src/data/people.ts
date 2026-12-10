@@ -5,7 +5,7 @@ export type Instructor = { slug: string; name: string; credential: string; focus
 
 const P = (f: string) => `/media/instructor/${f}.jpg`
 
-export const INSTRUCTORS: Instructor[] = [
+const ALL_INSTRUCTORS: Instructor[] = [
   { slug: 'ben-j-cote', name: 'Ben J. Cote', credential: 'Certified Graphic Designer', focus: 'Adobe Creative Cloud, computer fundamentals, Microsoft Office, sales, marketing and customer service', years: '30+', photo: P('Ben_J_Cote'), bio: 'Ran a full-service computer business for more than two decades. Has taught Photoshop through the Edmonton School Board adult education program and Canadore College.' },
   { slug: 'leslie-borerwe', name: 'Leslie Borerwe', credential: 'PhD, Innovation and Organizational Creativity', focus: 'Business and digital skills, soft skills, computer fundamentals, Microsoft Office, sales and customer service', years: '10+', photo: P('Leslie_Borerwe'), bio: 'Corporate trainer delivering Microsoft 365, customer service, time management, communication, negotiation and sales management.' },
   { slug: 'catherine-hovestad', name: 'Catherine Hovestad', credential: 'Adult Education Specialist', focus: 'Computer basics and fundamentals, Microsoft Office', years: '18+', photo: P('Catherine_Hovestad'), bio: 'Tailors training to each learner and supports workforce re-entry. Has trained teams at Vancouver Island Health Authority, Canada Revenue Agency and Sun Life.' },
@@ -60,8 +60,16 @@ export const INSTRUCTORS: Instructor[] = [
   { slug: 'basishta-chatterjee', name: 'Basishta Chatterjee', credential: 'PhD', focus: 'Managerial economics', years: '18+' },
 ]
 
-// Featured mix matches what the site leads with: data, cloud, development and cyber security, plus Microsoft and business.
-const FEATURED = ['gaurav-hajela', 'chirantan-lonkar', 'km-prasunamba', 'mukesh-kumar', 'ben-j-cote']
+// Only people with a signed agreement and written consent on file are shown (change list items 26-28,
+// Appendix G). Consent recorded: Mukesh Kumar, Amit Jain, Raunak Ansari, Meher (no profile yet),
+// Dev Vishwakarma, Sahil Nagpal, Anand Srivastava, Ritesh Mukherjee and Basishta Chatterjee.
+// Add a slug here only when HR confirms the agreement and consent; remove it within 10 business days of exit.
+const CONSENT_ON_FILE = ['mukesh-kumar', 'amit-jain', 'raunak-ansari', 'dev-prakash-vishwakarma', 'sahil-nagpal', 'anand-shrivastava', 'ritesh-mukherjee', 'basishta-chatterjee']
+export const INSTRUCTORS = ALL_INSTRUCTORS.filter((i) => CONSENT_ON_FILE.includes(i.slug))
+
+// Master Instructors, shown with photos (agreed with Tejal, 30 November): from the Appendix G shortlist,
+// only those with consent on file. Add more as consent and contracts arrive (target 10 to 15).
+const FEATURED = ['mukesh-kumar', 'ritesh-mukherjee', 'raunak-ansari', 'dev-prakash-vishwakarma']
 export const FEATURED_INSTRUCTORS = FEATURED.flatMap((s) => INSTRUCTORS.find((i) => i.slug === s) ?? [])
 
 // ---------- careers (qacademy.ca/careers) ----------

@@ -1,7 +1,7 @@
 import { IMG } from '../lib/images'
 import { ArrowRight, UsersThree, Laptop, Buildings, CheckCircle } from '@phosphor-icons/react'
 import { Container, LinkButton, PageHeader, Reveal } from '../components/ui'
-import { CLIENT_LOGOS, FORMATS } from '../data/site'
+import { TRAINED_ORGS, FORMATS } from '../data/site'
 import { useMeta } from '../lib/meta'
 
 const STEPS = [
@@ -116,16 +116,17 @@ export default function Corporate() {
       <section className="py-24">
         <Container>
           <Reveal>
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Organizations we have trained.</h2>
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Organizations whose staff have trained with Q Academy.</h2>
           </Reveal>
-          <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {CLIENT_LOGOS.map((c) => (
-              <li key={c.name} className="flex h-28 items-center justify-center rounded-2xl border border-line bg-white px-5 transition-transform duration-300 hover:-translate-y-1">
-                <img src={c.src} alt={c.name} title={c.name} loading="lazy" style={{ height: c.h ?? 36 }} className={`max-w-full object-contain ${c.dark ? 'brightness-0 opacity-80' : ''}`} />
+          <ul className="mt-10 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+            {TRAINED_ORGS.map((name) => (
+              <li key={name} className="flex items-start gap-2.5 border-b border-line pb-3 text-ink-2">
+                <CheckCircle size={18} weight="fill" className="mt-0.5 shrink-0 text-accent" aria-hidden />
+                {name}
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-sm text-muted">Also Correctional Service Canada, GT Hiring Solutions and other employers across British Columbia.</p>
+          <p className="mt-5 text-sm text-muted">Listing an organization does not mean it endorses Q Academy.</p>
           <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-2xl bg-accent-soft p-8 sm:flex-row sm:items-center sm:p-10">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight">Ready to scope a program?</h2>

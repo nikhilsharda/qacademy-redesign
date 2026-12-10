@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import PhoneField from './PhoneField'
+import { emailError, fullPhone, phoneError } from '../lib/validate'
+import { ciroLabelFor } from '../data/ciro'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, ArrowUp, CheckCircle, Headset, SealCheck, Sparkle, X } from '@phosphor-icons/react'
@@ -93,12 +96,15 @@ export default function AskQ() {
     ask(input)
   }
 
+  const [dialIso, setDialIso] = useState('CA')
+  const [phone, setPhone] = useState('')
+  const [phoneErr, setPhoneErr] = useState('')
   async function sendHandoff(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     const v = (k: string) => String(f.get(k) || '').trim()
-    if (!v('name') || !/^\S+@\S+\.\S+$/.test(v('email'))) {
-      setFailure('Please add your name and a valid email address.')
+    if (!v('name') || emailError(v('email')) || (phone && phoneError(phone, dialIso))) {
+      setFailure(!v('name') ? 'Enter your name.' : emailError(v('email')) || phoneError(phone, dialIso))
       return
     }
     setFailure('')
@@ -111,7 +117,7 @@ export default function AskQ() {
       await submitEnquiry({
         name: v('name'),
         email: v('email'),
-        phone: v('phone'),
+        phone: phone ? fullPhone(phone, dialIso) : '',
         country: 'Canada',
         program: 'Ask Q: talk to an advisor',
         message: `${v('note') || 'Requested an advisor from the Ask Q assistant.'}${transcript ? `\n\nQuestions asked in Ask Q:\n${transcript}` : ''}\nPage: ${pathname}`,
@@ -145,7 +151,7 @@ export default function AskQ() {
                 <X size={14} weight="bold" />
               </button>
               <p className="font-semibold">Hi, I’m Q.</p>
-              <p className="mt-1 text-ink-2">Looking for a course or CIRO credits? Ask me anything.</p>
+              <p className="mt-1 text-ink-2">Looking for a course or a career track? Ask me anything.</p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -205,7 +211,7 @@ export default function AskQ() {
             {/* Messages */}
             <div ref={scroller} className="flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-5" aria-live="polite">
               <Bubble from="q">
-                <p>Hi, I’m Q. I can help you find a course, explain CIRO accreditation, or connect you with an advisor. What would you like to know?</p>
+                <p>Hi, I’m Q. I can help you find a course, compare career tracks, or connect you with an advisor. What would you like to know?</p>
               </Bubble>
               {!started && (
                 <motion.div
@@ -247,7 +253,7 @@ export default function AskQ() {
                                 <ArrowRight size={14} weight="bold" className="mt-1 shrink-0 text-muted group-hover:text-accent-text" />
                               </span>
                               <span className="mt-1 block text-[13px] text-muted">
-                                {[c.body === 'CIRO' ? 'CIRO-accredited' : null, hoursLabel(c.hours), c.delivery, cad(c.price)].filter(Boolean).join(' · ')}
+                                {[ciroLabelFor(c.name)?.badge, hoursLabel(c.hours), c.delivery, cad(c.price)].filter(Boolean).join(' · ')}
                               </span>
                             </Link>
                           </li>
@@ -310,13 +316,13 @@ export default function AskQ() {
                   {[
                     ['name', 'Your name', 'name', 'text'],
                     ['email', 'Email', 'email', 'email'],
-                    ['phone', 'Phone (optional)', 'tel', 'tel'],
                   ].map(([n, l, ac, t]) => (
                     <label key={n} className="block">
                       <span className="sr-only">{l}</span>
                       <input name={n} type={t} autoComplete={ac} placeholder={l} className="block min-h-10 w-full rounded-lg border border-line bg-bg px-3 text-[14px] placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25" />
                     </label>
                   ))}
+                  <PhoneField compact id="askq-phone" label="Mobile number (optional)" iso={dialIso} onIso={setDialIso} value={phone} onValue={setPhone} onBlur={() => setPhoneErr(phone ? phoneError(phone, dialIso) : '')} error={phoneErr} />
                   <label className="block">
                     <span className="sr-only">Anything to add</span>
                     <textarea name="note" rows={2} placeholder="Anything to add? (optional)" className="block w-full rounded-lg border border-line bg-bg px-3 py-2 text-[14px] placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25" />
@@ -356,7 +362,7 @@ export default function AskQ() {
                   ref={inputRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about courses, CIRO, prices…"
+                  placeholder="Ask about courses, tracks, prices…"
                   autoComplete="off"
                   className="min-h-10 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted"
                 />

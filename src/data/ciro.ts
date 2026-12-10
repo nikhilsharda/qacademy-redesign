@@ -3,11 +3,31 @@
 
 export type CiroProgram = 'Retail Banking' | 'Financial Planning and Insurance'
 
-// Badge and label wording. CHECK against Q Academy's CIRO accreditation letter before launch
-// and change it here only: every page reads these constants.
-export const CIRO_LABEL = 'CIRO-accredited'
-export const CIRO_SHORT = 'CIRO CE'
-export const CIRO_LONG = 'Accredited for CIRO continuing education (CE) credit'
+// CIRO CE wording (change list items 1-9, Appendix A). Each of the 15 courses below is accredited for
+// 20.00 Professional Development credits on the CIRO-ID list and on CERTS (MFD), CE Cycle 11.
+// Never write "CIRO-approved", "approved by CIRO", "endorsed" or "aligned with national regulatory
+// standards", never use the CIRO logo, and never show a count of courses.
+export const CIRO_CE = {
+  badge: 'CIRO CE accredited · 20 PD credits',
+  credits: 20,
+  cycle: 'Cycle 11 (2026–2027)',
+  heading: 'CIRO CE-accredited courses for advisors, planners and branch teams.',
+  firms: 'One course covers the full 20-credit Professional Development requirement for the cycle. It does not count toward Compliance credits.',
+  disclaimer:
+    'Credits are subject to your sponsoring firm’s acceptance. Please confirm with your compliance team how this course applies to your CE requirements. CE credit cannot be claimed twice for the same course unless the course content has changed. On completion you receive a Q Academy certificate for your CE records; it is not a professional designation.',
+}
+
+// CIRO-ID course IDs from the accreditation letters (e.g. '26-1256P'). Compliance confirms each one
+// against its letter; until a course has an ID here, the ID line is left out.
+export const CIRO_COURSE_IDS: Record<string, string> = {}
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '')
+/** The CE wording, only for the accredited courses listed in CIRO_COURSES. */
+export const ciroLabelFor = (name: string) => (CIRO_COURSES.some((c) => norm(c.name) === norm(name)) ? CIRO_CE : null)
+
+// Neutral names for the finance track, used in navigation and headings.
+export const CIRO_LABEL = 'Finance and CIRO'
+export const CIRO_SHORT = 'Finance and CIRO'
 
 export type CiroModule = { title: string; topics?: string[] }
 
@@ -21,8 +41,8 @@ export type CiroCourse = {
   learn: string[]
   modules: CiroModule[]
   audience: string[]
-  /** CE credits per the accreditation letter. Leave undefined until confirmed: the UI hides the column. */
-  ceCredits?: number
+  /** Professional Development credits per the accreditation letter. */
+  ceCredits: number
 }
 
 export const CIRO_PROGRAMS: { name: CiroProgram; intro: string }[] = [
@@ -42,6 +62,7 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Canadian Investment and Securities Essentials',
     program: 'Retail Banking',
     hours: 140,
+    ceCredits: 20,
     summary: 'The foundation course for a career in Canadian investments: products, markets, analysis, portfolios and client service.',
     about: [
       'A broad grounding in how the Canadian investment industry works, from capital markets and regulation to the products advisors recommend every day.',
@@ -78,6 +99,7 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Personal Financial Services',
     program: 'Retail Banking',
     hours: 75,
+    ceCredits: 20,
     summary: 'Client communication, needs-based advice and ethical practice for front-line financial services professionals.',
     about: [
       'Built for advisors who meet clients every day. The course focuses on understanding each client’s situation and recommending products that fit their goals, needs and risk tolerance.',
@@ -102,6 +124,7 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Advanced Financial Planning Strategies',
     program: 'Retail Banking',
     hours: 110,
+    ceCredits: 20,
     summary: 'Integrated planning across investments, tax, retirement, insurance and estates for clients with complex needs.',
     about: [
       'Takes you from foundational planning to advice for clients with more complex situations. Each topic is applied to real client cases.',
@@ -138,9 +161,10 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Professional Financial Planning Certification',
     program: 'Retail Banking',
     hours: 50,
+    ceCredits: 20,
     summary: 'Exam preparation that tests how you apply planning knowledge and judgment to real client situations.',
     about: [
-      'Prepares you for a financial planning certification exam, taken alongside the required industry experience.',
+      'Builds the planning knowledge expected of experienced financial planners.',
       'The course covers each competency area tested and finishes with a final exam built around complex client scenarios.',
     ],
     learn: [
@@ -170,6 +194,7 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Consumer Lending and Mortgage Planning',
     program: 'Retail Banking',
     hours: 40,
+    ceCredits: 20,
     summary: 'Consumer credit, residential mortgages and specialized mortgage advice, from application to funding.',
     about: [
       'Covers consumer credit and both conventional and advanced mortgage products in depth, so you can answer detailed client questions with confidence.',
@@ -193,6 +218,7 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Strategic Business Development in Banking',
     program: 'Retail Banking',
     hours: 30,
+    ceCredits: 20,
     summary: 'Find growth in your branch or department and leave with a business plan you can put to work.',
     about: [
       'You assess how your branch or department operates, find the openings for growth and build marketing and sales approaches to act on them.',
@@ -217,6 +243,7 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Organizational Leadership and Team Dynamics',
     program: 'Retail Banking',
     hours: 35,
+    ceCredits: 20,
     summary: 'Coaching, motivation and performance management for leaders of teams in financial services.',
     about: [
       'Helps managers in financial services lead through coaching, motivation and clear performance expectations.',
@@ -242,10 +269,11 @@ export const CIRO_COURSES: CiroCourse[] = [
     audience: ['Branch, unit and specialist managers', 'Bankers moving into management'],
   },
   {
-    slug: 'strategic-financial-planning-course',
-    name: 'Strategic Financial Planning Course',
+    slug: 'strategic-financial-planning-program',
+    name: 'Strategic Financial Planning Program',
     program: 'Financial Planning and Insurance',
     hours: 50,
+    ceCredits: 20,
     summary: 'Competency-based planning that pulls tax, investments, retirement, insurance and estates into one recommendation.',
     about: [
       'Develops the competencies expected of professional planners and applies them to personal and business client scenarios.',
@@ -274,6 +302,7 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Comprehensive Financial Planning Enhancement',
     program: 'Financial Planning and Insurance',
     hours: 70,
+    ceCredits: 20,
     summary: 'In-depth planning practice, contract and family law, mortgages and insurance strategy toward a professional designation.',
     about: [
       'Builds the planning knowledge needed to pursue a recognized professional designation.',
@@ -306,6 +335,7 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Advanced Legal, Estate & Tax Advisory (ALETA)',
     program: 'Financial Planning and Insurance',
     hours: 70,
+    ceCredits: 20,
     summary: 'The legal, tax and estate rules behind sound planning, including corporate tax and U.S. tax for Canadians.',
     about: [
       'A focused course on the legal and tax principles that drive financial and estate planning.',
@@ -333,6 +363,7 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Foundations of Lending, Retirement & Insurance',
     program: 'Financial Planning and Insurance',
     hours: 40,
+    ceCredits: 20,
     summary: 'Credit, mortgages, insurance, government benefits and retirement plans in one foundation course.',
     about: [
       'An overview of personal lending, insurance, legal basics and retirement planning in a financial services setting.',
@@ -364,6 +395,7 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Mutual Fund Strategy & Client Advisory Program',
     program: 'Financial Planning and Insurance',
     hours: 50,
+    ceCredits: 20,
     summary: 'Planning, tax, retirement and practice management skills for mutual fund representatives.',
     about: [
       'For investment professionals who want deeper planning skills and stronger client relationships.',
@@ -391,6 +423,7 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Ethical Standards in Insurance Practice',
     program: 'Financial Planning and Insurance',
     hours: 40,
+    ceCredits: 20,
     summary: 'The bridging course for licensed insurance professionals moving between Quebec and other provinces.',
     about: [
       'A mandatory bridging course for people licensed to sell life or accident and sickness insurance who want to practise in Quebec, and for Quebec-licensed professionals moving to another province.',
@@ -413,6 +446,7 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Strategic Retirement Savings',
     program: 'Financial Planning and Insurance',
     hours: 50,
+    ceCredits: 20,
     summary: 'RRSPs, RRIFs, TFSAs, pensions, CPP and OAS, and how to turn savings into income that lasts.',
     about: [
       'Practical retirement savings and income planning for Canadian clients.',
@@ -441,6 +475,7 @@ export const CIRO_COURSES: CiroCourse[] = [
     name: 'Investment and Portfolio Planning',
     program: 'Financial Planning and Insurance',
     hours: 50,
+    ceCredits: 20,
     summary: 'Economics, asset classes, regulation and risk-return for advisors building client portfolios.',
     about: [
       'An introduction to the economics, products and rules behind investment planning.',

@@ -284,8 +284,8 @@ The endpoint is chosen by `localStorage.country === "IN"`. The body is FormData,
 
 ```ts
 interface CheckoutForm {
-  billing_address: string; // JSON.stringify({ first_name, last_name: " ", company: " ", address_1: " ", address_2: "",
-                           //   city: " ", state: " ", postcode: " ", country: userData.billing.country, phone, email })
+  billing_address: string; // JSON.stringify({ first_name, last_name, company, address_1, address_2,
+                           //   city, state, postcode, country, phone, email })
   customer_id: number;     // userID
   customer: string;        // JSON.stringify(userData)  (the full login user object)
   customer_note: "";
@@ -301,7 +301,7 @@ interface CheckoutForm {
   domain: string;          // window.location.hostname, e.g. "qacademy.ca" (the server presumably builds the Stripe return URLs from this)
 }
 ```
-The checkout form collects only **Full name, Email and Mobile** (prefilled from `userData.billing`). Placeholder strings `" "` fill the other billing fields.
+The original checkout form collected only **Full name, Email and Mobile** (prefilled from `userData.billing`) and sent placeholder strings for the other address fields. The rebuilt cart now collects a real street address, city, state/province and postal/ZIP code because WooCommerce rejects placeholder values.
 
 Response, as read by the client:
 ```ts
@@ -491,7 +491,7 @@ const post = (r: Region, path: string, body: Record<string, any>) =>
 2. **Credentials travel in GET query strings** (`login`, `signup`, `change-password`, `forgot-password`). They end up in Cloudflare, WP Engine and browser history logs. These should move to POST bodies.
 3. **No server-side session.** Cart, enrolled-courses, free enrolment and checkout all trust a client-supplied `user_id` or `customer_id`.
 4. **Hard-coded `pk_test_` key** in the production bundle. If CA checkout is really meant to be live, confirm which Stripe mode the WP server uses.
-5. Some checkout fields are wrong as sent: `payment_method:"razorpay"` is sent for Stripe, and billing fields are filled with `" "`.
+5. The original checkout client sent `payment_method:"razorpay"` for Stripe and placeholder billing fields. The rebuilt client now sends the selected gateway and asks for a real billing address.
 6. Return-page bugs: `lastOrder.order_id` vs `lastOrder.payload.order_id`, `sessionId` vs `sessionID`, and a hard-coded CA host on the failed page.
 7. The careers list parser expects `entries`, but the API returns `data`. CA form 8143 is not enabled in the plugin's API settings.
 8. `/courses` returns 2 to 4 MB of JSON. Cache it on the server or at build time (ISR) and serve trimmed fields.

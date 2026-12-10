@@ -1,31 +1,36 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ArrowRight, Check, Clock, SealCheck, ChartBar, Laptop, UsersThree, CurrencyCircleDollar, Certificate, CalendarBlank, Plus, Minus, EnvelopeSimple, Briefcase, Target, LinkedinLogo, Medal } from '@phosphor-icons/react'
+import { ArrowRight, Check, Clock, SealCheck, ChartBar, Laptop, UsersThree, CurrencyCircleDollar, Certificate, CalendarBlank, EnvelopeSimple, Briefcase, Target, LinkedinLogo, Medal } from '@phosphor-icons/react'
 import { Breadcrumbs, Container, LinkButton, Reveal } from '../components/ui'
 import { Cover, CourseCard, CIRO_GOLD, CIRO_NAVY } from '../components/cards'
 import EnrolButton from '../components/EnrolButton'
 import CONTENT from '../data/course-content.json'
 import { EXAMS } from '../data/exams'
 import { DELIVERY, bodyLabel, cad, ciroFor, courseForCiro, hoursLabel, loadCourseDetail, useCatalog, type CourseDetail } from '../lib/catalog'
-import { CIRO_COURSES, CIRO_LABEL, CIRO_LONG, CIRO_SHORT, type CiroModule } from '../data/ciro'
+import { CIRO_CE, CIRO_COURSE_IDS, CIRO_COURSES, CIRO_SHORT, ciroLabelFor, type CiroModule } from '../data/ciro'
+import { ONE_ON_ONE, SCHEDULE, nextIntake, weeksFor } from '../data/intakes'
+import { examFeeLink } from '../data/exams'
 import { useJsonLd, useMeta } from '../lib/meta'
+import { CONTACT } from '../data/site'
+import { trackOf } from '../data/tracks'
 import { track } from '../lib/analytics'
 
-type Extra = { objective?: string; skills?: string[]; roles?: string[]; outcomes?: string[] }
+type Extra = { objective?: string; skills?: string[]; roles?: string[]; outcomes?: string[]; modules?: string[]; audience?: string[]; requirements?: string[]; summary?: string; override?: boolean }
 const EXTRA = CONTENT as Record<string, Extra>
 const LEVEL_RANK: Record<string, number> = { Beginner: 0, 'All levels': 1, Intermediate: 1, Advanced: 2, Expert: 2 }
 const levelNo = (name: string) => Number(/level\s*(\d+)|level\s+(one|two|three|four|five)/i.exec(name)?.slice(1).find(Boolean)?.replace(/one/i, '1').replace(/two/i, '2').replace(/three/i, '3').replace(/four/i, '4').replace(/five/i, '5') ?? NaN)
 
-const SALES_EMAIL = 'sales@qacademy.ca'
+const HELP_EMAIL = CONTACT.general.email
 
 export default function Course() {
   const { slug = '' } = useParams()
   const { CATALOG, COURSES, courseBySlug } = useCatalog()
   const c = courseBySlug(slug)
   const [detail, setDetail] = useState<CourseDetail | null>(null)
-  const [faqOpen, setFaqOpen] = useState<number | null>(null)
   const ciro = c ? ciroFor(c) : undefined
-  useMeta(c ? c.name : 'Course', ciro?.summary ?? (c?.summary || undefined))
+  const letter = c ? ciroLabelFor(c.name) : null
+  const extra = (c && EXTRA[c.slug]) || {}
+  useMeta(c ? c.name : 'Course', ciro?.summary ?? extra.summary ?? (c?.summary || undefined))
   // Courses the LMS has not described yet stay out of search until their content is added.
   const thin = !!c && !c.summary?.trim() && !ciro
   useEffect(() => {
@@ -43,12 +48,12 @@ export default function Course() {
   useEffect(() => {
     let live = true
     setDetail(null)
-    if (c) loadCourseDetail(c.slug).then((d) => live && setDetail(d ?? null))
+    if (c) loadCourseDetail(c).then((d) => live && setDetail(d ?? null))
     return () => {
       live = false
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [c?.slug])
+  }, [c?.slug, c?.lmsId])
 
   const subject = c ? CATALOG.find((s) => s.slug === c.subject) : undefined
   const selfPaced = c?.delivery === 'Self-paced'
@@ -66,8 +71,13 @@ export default function Course() {
             ? 'A laptop or desktop with a reliable internet connection is recommended. You can review course material on a phone or tablet.'
             : 'A laptop or desktop with a webcam and a reliable internet connection. Phones are not suitable for live classes.',
         },
-        { q: 'Do I get a certificate?', a: 'Yes. Learners who complete the course receive a Q Academy course certificate.' + (ciro ? ` This course is ${CIRO_LABEL.toLowerCase()} for continuing education credit.` : '') },
-        { q: 'Can I cancel?', a: 'Cancel before the course starts for a full refund, or within the first two classes for a partial refund. See the cancellations and refunds policy for details.' },
+        { q: 'Do I get a certificate?', a: 'Yes. Learners who complete the course receive a Q Academy certificate of completion showing the course name and hours. It is not a vendor certification or a professional designation.' + (letter ? ` This course carries 20.00 CIRO CE Professional Development credits for ${CIRO_CE.cycle}. ${CIRO_CE.disclaimer}` : '') },
+        {
+          q: 'Can I cancel?',
+          a: selfPaced
+            ? 'Yes. You get a full refund if you cancel before you open any course material.'
+            : 'Yes. Cancel before the first class for a full refund, or before the third class for a pro-rata refund of the hours not yet delivered.',
+        },
       ]
     : []
 
@@ -82,7 +92,7 @@ export default function Course() {
               description: ciro?.summary ?? c.summary ?? c.name,
               provider: { '@type': 'Organization', name: 'Q Academy Ltd.', sameAs: 'https://qacademy.ca' },
               ...(c.price ? { offers: { '@type': 'Offer', price: c.price, priceCurrency: 'CAD', category: 'Paid' } } : {}),
-              hasCourseInstance: { '@type': 'CourseInstance', courseMode: selfPaced ? 'Online' : 'Blended', ...(c.hours ? { courseWorkload: `PT${Math.round(c.hours)}H` } : {}) },
+              hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', ...(c.hours ? { courseWorkload: `PT${Math.round(c.hours)}H` } : {}) },
             },
             {
               '@type': 'BreadcrumbList',
@@ -108,25 +118,31 @@ export default function Course() {
   const about = ciro?.about ?? detail?.about ?? []
   const highlights = detail?.highlights ?? []
   const learn = ciro?.learn ?? detail?.benefits ?? []
-  const modules: CiroModule[] = ciro?.modules ?? detail?.topics.map((t) => ({ title: t })) ?? []
-  const audience = ciro?.audience ?? (detail?.audience ? [detail.audience] : [])
+  const modules: CiroModule[] = ciro?.modules ?? (extra.modules ?? detail?.topics ?? []).map((t) => ({ title: t }))
+  const audience = ciro?.audience ?? extra.audience ?? (detail?.audience ? [detail.audience] : [])
   // LMS wording 'Mobile phones are not allowed' reads as a ban; say what it means, in line with the FAQ.
-  const requirements = (detail?.requirements ?? []).map((r) =>
+  const requirements = (extra.requirements ?? detail?.requirements ?? []).map((r) =>
     /^mobile phones are not allowed\.?$/i.test(r.trim()) ? 'Join live classes from a laptop or desktop, not a phone' : r,
   )
-  const intro = ciro?.summary ?? c.summary
-  const extra = EXTRA[c.slug] ?? {}
-  const outcomes = ciro?.learn ?? (learn.length >= 4 ? learn : extra.outcomes?.length ? extra.outcomes : learn)
+  const intro = ciro?.summary ?? extra.summary ?? c.summary
+  const outcomes = ciro?.learn ?? (extra.override && extra.outcomes ? extra.outcomes : learn.length >= 4 ? learn : extra.outcomes?.length ? extra.outcomes : learn)
   const roles = extra.roles?.length ? extra.roles : subject.careers.slice(0, 4)
   // Next step: the next numbered level of this course, else the next CIRO course in its path, else a higher-level course in the subject.
   const pool = ciro ? related : subject.courses.filter((x) => x.slug !== c.slug)
   const n = levelNo(c.name)
   const base = c.name.replace(/level.*$/i, '').trim().toLowerCase()
+  const path = trackOf(c.slug)?.courses
+  const trackNext = path ? COURSES.find((x) => x.slug === path[path.indexOf(c.slug) + 1]) : undefined
   const nextCourse =
+    trackNext ??
     (Number.isFinite(n) ? pool.find((x) => levelNo(x.name) === n + 1 && x.name.toLowerCase().startsWith(base)) : undefined) ??
     (ciro ? related[0] : pool.find((x) => (LEVEL_RANK[x.level] ?? 1) > (LEVEL_RANK[c.level] ?? 1)))
   const exam = EXAMS[c.slug]
-  const credential = ciro ? 'CIRO CE credit' : exam ? 'Exam prep' : 'Certificate'
+  const careerTrack = trackOf(c.slug)
+  const credential = letter ? '20 PD credits' : 'Certificate'
+  // Group live intakes are published for the career-track courses only (Appendix E).
+  const intake = !selfPaced && careerTrack ? nextIntake() : null
+  const weeks = intake ? weeksFor(c.hours) : null
   // Prerequisites: the LMS list where there is one, otherwise a plain statement by level.
   const prereqs = requirements.length
     ? requirements
@@ -151,7 +167,7 @@ export default function Course() {
               <div className="flex flex-wrap items-center gap-2 text-sm">
                 {ciro ? (
                   <Link to="/ciro" className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold text-[#0c2340]" style={{ background: CIRO_GOLD }}>
-                    <SealCheck size={15} weight="fill" /> {CIRO_LABEL}
+                    {letter && <SealCheck size={15} weight="fill" />} {letter?.badge ?? CIRO_SHORT}
                   </Link>
                 ) : (
                   <Link to={`/courses/subject/${subject.slug}`} className="rounded-full bg-accent-soft px-3 py-1 font-medium text-accent-text">
@@ -162,6 +178,7 @@ export default function Course() {
                 {c.body && c.body !== 'CIRO' && <span className="rounded-full border border-accent/30 px-3 py-1 font-medium text-accent-text">{bodyLabel(c)}</span>}
               </div>
               <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl">{c.name}</h1>
+              {/certification/i.test(c.name) && <p className="mt-3 text-sm font-medium text-muted">Learners receive a Q Academy certificate of completion. This is not a professional designation.</p>}
               {intro && <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink-2">{intro}</p>}
               <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {(
@@ -169,7 +186,7 @@ export default function Course() {
                     [Clock, 'Length', hoursLabel(c.hours)],
                     [ChartBar, 'Level', c.level],
                     [Laptop, 'Delivery', c.delivery],
-                    [CalendarBlank, 'Start', selfPaced ? 'Any time' : 'Rolling intakes'],
+                    [CalendarBlank, 'Start', selfPaced ? 'Any time' : intake ? intake.replace(/^\w+, /, '') : 'Set with your advisor'],
                     [Medal, 'Credential', credential],
                     [CurrencyCircleDollar, 'Price', cad(c.price)],
                   ] as const
@@ -190,24 +207,41 @@ export default function Course() {
             </Reveal>
             <Reveal delay={0.06}>
               <div className="aspect-[3/2] overflow-hidden rounded-2xl shadow-[0_30px_60px_-40px_rgba(12,35,64,0.6)]">
-                <Cover subject={c.subject} subjectName={ciro ? ciro.program : subject.category} title={c.name} ciro={c.ciroCE} meta={`${hoursLabel(c.hours)} · ${c.level} · ${c.delivery}`} />
+                <Cover slug={c.slug} subject={c.subject} subjectName={ciro ? ciro.program : subject.category} title={c.name} ciro={c.ciroCE} badge={letter?.badge} meta={`${hoursLabel(c.hours)} · ${c.level} · ${c.delivery}`} />
               </div>
             </Reveal>
           </div>
         </Container>
       </section>
 
-      {ciro && (
-        <section className="text-white" style={{ background: CIRO_NAVY }}>
-          <Container className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="flex items-center gap-3 font-medium">
-              <SealCheck size={24} weight="fill" style={{ color: CIRO_GOLD }} />
-              {CIRO_LONG}
-              {ciro.ceCredits != null && <span className="text-white/75">· {ciro.ceCredits} CE credits</span>}
-            </p>
-            <Link to="/ciro" className="inline-flex min-h-11 items-center gap-1.5 font-semibold" style={{ color: CIRO_GOLD }}>
-              All {CIRO_SHORT} courses <ArrowRight size={15} weight="bold" />
-            </Link>
+      {ciro && letter && (
+        <section aria-labelledby="credits-h" className="text-white" style={{ background: CIRO_NAVY }}>
+          <Container className="py-10">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <h2 id="credits-h" className="flex items-center gap-3 text-xl font-semibold">
+                <SealCheck size={24} weight="fill" style={{ color: CIRO_GOLD }} />
+                {CIRO_CE.badge}
+              </h2>
+              <Link to="/ciro" className="inline-flex min-h-11 items-center gap-1.5 font-semibold" style={{ color: CIRO_GOLD }}>
+                All {CIRO_SHORT} courses <ArrowRight size={15} weight="bold" />
+              </Link>
+            </div>
+            <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
+              {(
+                [
+                  ['Investment Dealer (CIRO-ID)', `Professional Development: ${ciro.ceCredits.toFixed(2)} credits${CIRO_COURSE_IDS[ciro.slug] ? ` · Course ID ${CIRO_COURSE_IDS[ciro.slug]}` : ''}`],
+                  ['Mutual Fund Dealer (CIRO-MFD, CERTS)', `Professional Development: ${ciro.ceCredits.toFixed(2)} credits`],
+                  ['CE cycle', CIRO_CE.cycle],
+                  ['Course length', `${ciro.hours} hours of instruction`],
+                ] as const
+              ).map(([k, v]) => (
+                <div key={k} className="p-5" style={{ background: CIRO_NAVY }}>
+                  <dt className="text-sm text-white/65">{k}</dt>
+                  <dd className="mt-1 font-semibold">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 max-w-[95ch] text-sm leading-relaxed text-white/75">{CIRO_CE.disclaimer}</p>
           </Container>
         </section>
       )}
@@ -316,7 +350,9 @@ export default function Course() {
               <p className="mt-1.5 leading-relaxed text-ink-2">
                 {selfPaced
                   ? 'Get access as soon as you enrol and study on your own schedule.'
-                  : 'Intakes run through the year, live online. An advisor confirms the next start date and class times (Pacific Time) when you enrol.'}
+                  : intake
+                    ? `Next group intake: ${intake}${weeks ? `, about ${weeks} weeks at 4 live hours a week` : ''}. ${SCHEDULE} ${ONE_ON_ONE}`
+                    : `Live online. An advisor confirms the start date and class times (Pacific Time) when you enrol. ${ONE_ON_ONE}`}
               </p>
               <p className="mt-3 text-sm text-muted">{DELIVERY[c.delivery]}</p>
             </div>
@@ -325,19 +361,19 @@ export default function Course() {
               <h3 className="mt-3 text-lg font-semibold">Course certificate</h3>
               <p className="mt-1.5 leading-relaxed text-ink-2">
                 Complete the course to earn a Q Academy course certificate
-                {ciro
-                  ? `. This course is ${CIRO_LABEL.toLowerCase()} for continuing education credit.`
+                {letter
+                  ? `. It is not a professional designation. The course carries 20.00 CIRO CE Professional Development credits for ${CIRO_CE.cycle}, subject to your sponsoring firm’s acceptance.`
                   : exam
-                    ? `. It prepares you for the ${exam} exam. The exam is booked with the vendor and the exam fee is not included in the course price.`
+                    ? `. It prepares for the ${exam} exam. The exam is booked with the vendor and the exam fee is not included in the course price.`
                     : '.'}
               </p>
             </div>
           </section>
 
-          {(roles.length > 0 || nextCourse) && (
+          {(roles.length > 0 || nextCourse || careerTrack) && (
             <section aria-labelledby="career-h">
               <h2 id="career-h" className="text-2xl font-semibold tracking-tight">Career pathway</h2>
-              <p className="mt-2 max-w-[64ch] text-ink-2">Roles this course prepares you for or helps you grow in.</p>
+              <p className="mt-2 max-w-[64ch] text-ink-2">Roles that use these skills.</p>
               {roles.length > 0 && (
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                   {roles.map((r) => (
@@ -346,6 +382,15 @@ export default function Course() {
                     </li>
                   ))}
                 </ul>
+              )}
+              {careerTrack && (
+                <Link to={`/career-tracks/${careerTrack.slug}`} className="group mt-4 flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-5 hover:border-accent/60">
+                  <span>
+                    <span className="block text-sm font-medium text-accent-text">Part of a career track</span>
+                    <span className="mt-0.5 block text-lg font-semibold text-ink">{careerTrack.name}: {careerTrack.tagline}</span>
+                  </span>
+                  <ArrowRight size={20} weight="bold" className="shrink-0 text-accent-text transition-transform group-hover:translate-x-1" />
+                </Link>
               )}
               {nextCourse && (
                 <Link to={`/courses/${nextCourse.slug}`} className="group mt-4 flex items-center justify-between gap-4 rounded-2xl bg-accent-soft p-5 hover:bg-accent-soft/70">
@@ -364,8 +409,8 @@ export default function Course() {
             <ul className="mt-6 space-y-3">
               {[
                 [Certificate, 'Q Academy course certificate', 'Issued when you complete the course, with the course name and hours.'],
-                ...(ciro ? [[SealCheck, `${CIRO_LABEL} continuing education`, 'Count this course toward your CIRO continuing education requirement.'] as const] : []),
-                ...(exam && !ciro ? [[Medal, 'Industry exam readiness', `Prepares you for the ${exam} exam, booked and paid separately with the vendor.`] as const] : []),
+                ...(letter ? [[SealCheck, letter.badge, `20.00 Professional Development credits for Investment Dealer and Mutual Fund Dealer Approved Persons, ${CIRO_CE.cycle}, subject to your sponsoring firm’s acceptance.`] as const] : []),
+                ...(exam && !ciro ? [[Medal, 'Vendor exam', `Prepares for the ${exam} exam, booked and paid separately with the vendor.`] as const] : []),
                 [LinkedinLogo, 'Add it to LinkedIn', 'List the certificate under Licences and certifications to show the skills on your profile.'],
               ].map(([Icon, t, d]) => (
                 <li key={t as string} className="flex gap-4 rounded-2xl border border-line bg-surface p-5">
@@ -409,21 +454,16 @@ export default function Course() {
 
           <section aria-labelledby="cfaq-h">
             <h2 id="cfaq-h" className="text-2xl font-semibold tracking-tight">Questions about this course</h2>
-            <div className="mt-4 divide-y divide-line border-y border-line">
-              {faq.map((f, i) => (
-                <div key={f.q}>
-                  <button onClick={() => setFaqOpen(faqOpen === i ? null : i)} aria-expanded={faqOpen === i} className="flex min-h-11 w-full items-center justify-between gap-6 py-4 text-left font-medium">
-                    {f.q}
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-line">{faqOpen === i ? <Minus size={12} weight="bold" /> : <Plus size={12} weight="bold" />}</span>
-                  </button>
-                  {faqOpen === i && (
-                    <p className="max-w-[64ch] pb-4 leading-relaxed text-ink-2">
-                      {f.a} {f.q === 'Can I cancel?' && <Link to="/cancellations-refund" className="text-accent-text underline underline-offset-4">Read the policy</Link>}
-                    </p>
-                  )}
+            <dl className="mt-4 divide-y divide-line border-y border-line">
+              {faq.map((f) => (
+                <div key={f.q} className="py-4">
+                  <dt className="font-medium">{f.q}</dt>
+                  <dd className="mt-1.5 max-w-[64ch] leading-relaxed text-ink-2">
+                    {f.a} {f.q === 'Can I cancel?' && <Link to="/cancellations-refund" className="text-accent-text underline underline-offset-4">Read the policy</Link>}
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </section>
         </div>
 
@@ -431,22 +471,31 @@ export default function Course() {
           <div className="rounded-2xl border border-line bg-surface p-6 shadow-[0_24px_50px_-36px_rgba(12,35,64,0.5)]">
             <p className="text-sm text-muted">{c.price ? 'Course fee' : 'Price'}</p>
             <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">{cad(c.price)}</p>
-            <p className="mt-1 text-sm text-muted">CAD, before tax and any exam fees</p>
+            <p className="mt-1 text-sm text-muted">{exam ? 'CAD, before tax. Vendor exam fee not included.' : 'CAD, before tax'}</p>
             <ul className="mt-5 space-y-2.5 border-t border-line pt-5 text-[15px] text-ink-2">
               <li className="flex justify-between gap-3"><span>Length</span><span className="font-medium text-ink">{hoursLabel(c.hours)}</span></li>
               <li className="flex justify-between gap-3"><span>Level</span><span className="font-medium text-ink">{c.level}</span></li>
               <li className="flex justify-between gap-3"><span>Delivery</span><span className="font-medium text-ink">{c.delivery}</span></li>
-              <li className="flex justify-between gap-3"><span>Schedule</span><span className="text-right font-medium text-ink">{selfPaced ? 'Your own pace' : 'Set with your advisor'}</span></li>
-              {ciro && <li className="flex justify-between gap-3"><span>Credit</span><span className="font-medium text-ink">{CIRO_SHORT}</span></li>}
+              {intake && <li className="flex justify-between gap-3"><span>Next intake</span><span className="text-right font-medium text-ink">{intake.replace(/^\w+, /, '')}</span></li>}
+              {weeks && <li className="flex justify-between gap-3"><span>Weeks</span><span className="text-right font-medium text-ink">About {weeks} weeks</span></li>}
+              <li className="flex justify-between gap-3"><span>Schedule</span><span className="text-right font-medium text-ink">{selfPaced ? 'Your own pace' : intake ? 'Sat mornings or Tue/Thu evenings (PT)' : 'Set with your advisor'}</span></li>
+              {letter && <li className="flex justify-between gap-3"><span>CIRO CE credits</span><span className="text-right font-medium text-ink">{ciro ? `${ciro.hours} hours · 20 PD credits` : '20 PD credits'}</span></li>}
               {exam && <li className="flex justify-between gap-3"><span>Prepares for</span><span className="text-right font-medium text-ink">{exam}</span></li>}
-              {exam && <li className="flex justify-between gap-3"><span>Exam fee</span><span className="font-medium text-ink">Not included</span></li>}
+              {exam && (
+                <li className="flex justify-between gap-3">
+                  <span>Exam fee</span>
+                  <span className="text-right font-medium text-ink">
+                    Not included{examFeeLink(exam) && <> · <a href={examFeeLink(exam)!} target="_blank" rel="noopener noreferrer" className="text-accent-text underline underline-offset-4">vendor price</a></>}
+                  </span>
+                </li>
+              )}
             </ul>
             <EnrolButton course={c} className="mt-6 w-full" label={ciro ? 'Enrol individually' : undefined} />
             <LinkButton to={branch} variant="secondary" className="mt-2 w-full">
               {ciro ? 'Train your branch' : 'Train a team'}
             </LinkButton>
             <p className="mt-4 flex items-center justify-center gap-1.5 text-sm text-muted">
-              <EnvelopeSimple size={15} /> Questions? <span className="select-all text-ink-2">{SALES_EMAIL}</span>
+              <EnvelopeSimple size={15} /> Questions? <span className="select-all text-ink-2">{HELP_EMAIL}</span>
             </p>
             <Link to="/how-to-enrol" className="mt-1 flex min-h-11 items-center justify-center gap-1.5 text-sm font-medium text-accent-text">
               How enrolment works <ArrowRight size={14} weight="bold" />

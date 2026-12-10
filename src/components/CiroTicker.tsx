@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, SealCheck } from '@phosphor-icons/react'
+import { ArrowRight } from '@phosphor-icons/react'
 import { CIRO_COURSES, CIRO_LABEL } from '../data/ciro'
 import { ciroPath, useCatalog } from '../lib/catalog'
 import { CIRO_GOLD, CIRO_NAVY } from './cards'
 
-/** CIRO ticker pinned under the main navigation on every page, so the accredited courses stay in view. */
+/** Finance-track ticker pinned under the main navigation. */
 export default function CiroTicker() {
   const { COURSES } = useCatalog()
   const row = [...CIRO_COURSES, ...CIRO_COURSES]
@@ -15,8 +15,7 @@ export default function CiroTicker() {
         className="relative z-10 flex shrink-0 items-center gap-2 px-4 text-[15px] font-semibold sm:px-6 text-[#0c2340] sm:flex"
         style={{ background: CIRO_GOLD }}
       >
-        <SealCheck size={20} weight="fill" />
-        <span className="sm:hidden">CIRO</span>
+        <span className="sm:hidden">Finance</span>
         <span className="hidden sm:inline">{CIRO_LABEL} courses</span>
         <ArrowRight size={14} weight="bold" className="hidden sm:block" />
         <span className="absolute -right-3 top-0 h-full w-6 skew-x-[-14deg]" style={{ background: CIRO_GOLD }} aria-hidden />
@@ -32,7 +31,7 @@ export default function CiroTicker() {
               >
                 {c.name}
               </Link>
-              <SealCheck size={16} weight="fill" style={{ color: CIRO_GOLD }} aria-hidden />
+              <span className="size-1.5 rounded-full" style={{ background: CIRO_GOLD }} aria-hidden />
             </li>
           ))}
         </ul>

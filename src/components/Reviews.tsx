@@ -1,10 +1,12 @@
 import { Star, Quotes } from '@phosphor-icons/react'
 import { Container, SectionHeading } from './ui'
 import { useReviews } from '../lib/reviews'
+import { GOOGLE_RATING } from '../data/site'
 
 /** Learner reviews from Q Academy's Google Business Profile (read through the LMS widget). */
 export default function Reviews() {
-  const { rating, reviews } = useReviews()
+  const { reviews } = useReviews()
+  const { rating, count, asOf } = GOOGLE_RATING
   if (!reviews.length) return null
   return (
     <section className="border-t border-line bg-surface py-24 sm:py-28" aria-labelledby="reviews-h">
@@ -13,19 +15,17 @@ export default function Reviews() {
           eyebrow="Learner reviews"
           title="What learners say about us."
           action={
-            rating ? (
-              <p className="flex items-center gap-3 rounded-2xl border border-line bg-bg px-5 py-3">
-                <span className="text-3xl font-semibold tabular-nums">{rating.toFixed(1)}</span>
-                <span>
-                  <span className="flex text-[#f5a623]" aria-label={`${rating} out of 5 stars`}>
-                    {[1, 2, 3, 4, 5].map((i) => (
-                      <Star key={i} size={16} weight={i <= Math.round(rating) ? 'fill' : 'regular'} />
-                    ))}
-                  </span>
-                  <span className="text-sm text-muted">Google rating</span>
+            <p className="flex items-center gap-3 rounded-2xl border border-line bg-bg px-5 py-3">
+              <span className="text-3xl font-semibold tabular-nums">{rating.toFixed(1)}</span>
+              <span>
+                <span className="flex text-[#f5a623]" aria-label={`${rating} out of 5 stars`}>
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <Star key={i} size={16} weight={i <= Math.round(rating) ? 'fill' : 'regular'} />
+                  ))}
                 </span>
-              </p>
-            ) : undefined
+                <span className="text-sm text-muted">on Google ({count} reviews, as of {asOf})</span>
+              </span>
+            </p>
           }
         />
         <h2 id="reviews-h" className="sr-only">Learner reviews</h2>

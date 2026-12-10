@@ -7,6 +7,7 @@
     "dev": "vite",
     "data": "node scripts/snapshot.mjs",
     "build": "tsc -b && vite build",
+    "build:dev": "tsc -b && vite build --base=/dev/",
     "build:artifact": "tsc -b && vite build --mode artifact && node scripts/inline-artifact.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
@@ -16,6 +17,7 @@
     "@phosphor-icons/react": "^2.1.10",
     "@phosphor-icons/web": "^2.1.1",
     "@tailwindcss/vite": "^4.3.5",
+    "libphonenumber-js": "^1.12.43",
     "motion": "^14.14.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

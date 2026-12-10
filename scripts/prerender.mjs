@@ -1,8 +1,8 @@
 // Prerenders every route in public/sitemap.xml to static HTML so search engines, AI crawlers and
 // social previews see real content, titles and JSON-LD without running JavaScript. Also writes
 // dist/404.html, which Vercel serves with a real 404 status for unknown URLs.
-// Needs a local Chromium (Playwright's cache). Where none exists (e.g. a remote CI build) it
-// skips with a warning and the site still works as a single-page app.
+// Needs a Chromium: Playwright's cache, or CHROMIUM_PATH (the Docker build sets it to Alpine's
+// chromium). Where none exists it skips with a warning and the site still works as a single-page app.
 import { createServer } from 'node:http'
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs'
 import { dirname, extname, join } from 'node:path'
@@ -15,7 +15,7 @@ const ORIGIN = 'https://qacademy.ca'
 let chromium
 try {
   ;({ chromium } = await import('playwright-core'))
-  if (!existsSync(chromium.executablePath())) throw new Error('no browser')
+  if (!existsSync(process.env.CHROMIUM_PATH || chromium.executablePath())) throw new Error('no browser')
 } catch {
   console.warn('prerender: no local Chromium, skipping (site will run as a single-page app)')
   process.exit(0)
@@ -56,7 +56,7 @@ const base = `http://localhost:${server.address().port}`
 const routes = [...readFileSync(join(ROOT, 'public/sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, '') || '/')
 routes.push('/__not-found__')
 
-const browser = await chromium.launch()
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox', '--disable-dev-shm-usage'] } : {})
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })
 let done = 0
 let failed = 0

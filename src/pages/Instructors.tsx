@@ -9,10 +9,9 @@ export default function Instructors() {
   useMeta('Our Instructors', 'Meet the Q Academy instructors: practitioners in technology, data, business, design and adult education.')
   const [q, setQ] = useState('')
   const match = (p: (typeof INSTRUCTORS)[number]) => !q || `${p.name} ${p.focus} ${p.credential}`.toLowerCase().includes(q.toLowerCase())
-  const others = INSTRUCTORS.slice(FEATURED_INSTRUCTORS.length)
-  // Everyone with a photo gets a full card; the rest (no photo on file) are listed without placeholders.
-  const withPhoto = others.filter((p) => p.photo && match(p))
-  const rest = others.filter((p) => !p.photo && match(p))
+  const others = INSTRUCTORS.filter((p) => !FEATURED_INSTRUCTORS.includes(p))
+  // Master Instructors get photo cards; everyone else is listed without a photo (Appendix G).
+  const rest = others.filter(match)
 
   return (
     <>
@@ -25,9 +24,9 @@ export default function Instructors() {
       <section className="py-16 sm:py-20">
         <Container>
           <Reveal>
-            <h2 className="text-2xl font-semibold tracking-tight">Lead instructors in Canada</h2>
+            <h2 className="text-2xl font-semibold tracking-tight">Master instructors</h2>
           </Reveal>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {FEATURED_INSTRUCTORS.map((p, i) => (
               <li key={p.slug}>
                 <Reveal delay={i * 0.04} className="h-full">
@@ -56,17 +55,9 @@ export default function Instructors() {
               />
             </label>
           </div>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {withPhoto.map((p) => (
-              <li key={p.slug}>
-                <InstructorCard p={p} />
-              </li>
-            ))}
-          </ul>
           {rest.length > 0 && (
             <>
-              <h3 className="mt-14 text-lg font-semibold tracking-tight">Also teaching with us</h3>
-              <ul className="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
                 {rest.map((p) => (
                   <li key={p.slug} className="border-b border-line py-3.5">
                     <p className="font-semibold leading-snug">{p.name}</p>
@@ -77,7 +68,7 @@ export default function Instructors() {
               </ul>
             </>
           )}
-          {rest.length + withPhoto.length === 0 && <p className="mt-8 text-ink-2">No instructors match that search.</p>}
+          {rest.length === 0 && <p className="mt-8 text-ink-2">No instructors match that search.</p>}
         </Container>
       </section>
 

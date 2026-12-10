@@ -9,7 +9,7 @@ export type AskLink = { label: string; to: string }
 export type Answer = { text: string; links?: AskLink[]; courses?: Course[]; followUps?: string[]; handoff?: boolean }
 
 export const STARTERS = [
-  'Which CIRO courses do you offer?',
+  'I am new to tech. Where do I start?',
   'How much do courses cost?',
   'Can I study online?',
   'Training for my team',
@@ -73,13 +73,13 @@ const TOPICS: Topic[] = [
     },
   },
   {
-    test: /\b(price|prices|cost|costs|fee|fees|how much|expensive|cheap|afford|payment|pay|invoice|funding|grant)\b/,
+    test: /\b(price|prices|cost|costs|fee|fees|how much|expensive|cheap|afford|payment|pay|invoice)\b/,
     answer: () => {
       const { CATALOG } = getCatalog()
       const froms = CATALOG.map(fromPrice).filter((n): n is number => n != null)
       const low = froms.length ? Math.min(...froms) : null
       return {
-        text: `Every course shows its price up front in Canadian dollars${low ? `, with courses starting from ${cad(low)}` : ''}. Some introductory courses are free. Employers get a single quote for the whole team, and an advisor can talk you through payment and funding options.`,
+        text: `Every course shows its price up front in Canadian dollars${low ? `, with courses starting from ${cad(low)}` : ''}.  Employers get a single quote for the whole team.`,
         links: [
           { label: 'Browse courses and prices', to: '/courses' },
           { label: 'Team pricing', to: '/for-corporate' },
@@ -91,7 +91,7 @@ const TOPICS: Topic[] = [
   {
     test: /\b(online|remote|virtual|self.?paced|in.?person|campus|campuses|location|where|victoria|vancouver|kelowna|hybrid|zoom|live)\b/,
     answer: () => ({
-      text: `You can learn the way that suits you: self-paced online, or live online classes with an instructor. Our office is in Kelowna, BC, and almost every course is available anywhere in Canada.`,
+      text: `You can learn the way that suits you: self-paced online, or live online classes with an instructor. Our office is in Kelowna, BC, and every course is available anywhere in Canada.`,
       links: [
         { label: 'Self-paced courses', to: '/courses?delivery=Self-paced' },
         { label: 'Instructor-led courses', to: '/courses?delivery=Instructor-led' },
@@ -102,7 +102,7 @@ const TOPICS: Topic[] = [
   {
     test: /\b(team|teams|staff|employee|employees|employer|company|corporate|organization|organisation|government|department|business|workforce|group)\b/,
     answer: () => ({
-      text: 'We build training programs for teams of any size, from WorkSafeBC and federal departments to local businesses. Sessions are scheduled around your operations, delivered live or online, and managers get weekly progress reports.',
+      text: 'We build training programs for teams of any size, from WorkSafeBC and federal departments to local businesses. Sessions are scheduled around your operations, delivered live online, and managers get weekly progress reports.',
       links: [
         { label: 'Training for organizations', to: '/for-corporate' },
         { label: 'CIRO training for firms', to: '/ciro#firms' },
@@ -132,7 +132,7 @@ const TOPICS: Topic[] = [
   {
     test: /\b(certificate|certification|certified|exam|aws|azure|microsoft|comptia|cissp|ccsp|ceh|ec.?council|credential|accredited|accreditation)\b/,
     answer: () => ({
-      text: 'You receive a Q Academy certificate when you complete a course. Many courses also prepare you for industry certifications, including AWS, Microsoft Azure, CompTIA, EC-Council and (ISC)², and our finance courses are CIRO-accredited.',
+      text: 'You receive a Q Academy certificate when you complete a course. Some courses prepare you for vendor exams, booked and paid separately, including AWS, Microsoft Azure, CompTIA, EC-Council and (ISC)², and we run a separate finance track.',
       links: [
         { label: 'AWS', to: '/courses?body=AWS' },
         { label: 'Microsoft', to: '/courses?body=Microsoft' },
@@ -153,16 +153,6 @@ const TOPICS: Topic[] = [
     }),
   },
   {
-    test: /\b(job|jobs|career at|careers|hiring|vacancy|vacancies|work at|work for)\b/,
-    answer: () => ({
-      text: 'We’re growing. See our open roles and what it’s like to work at Q Academy.',
-      links: [
-        { label: 'Careers', to: '/careers' },
-        { label: 'Life at Q Academy', to: '/life-at-qacademy' },
-      ],
-    }),
-  },
-  {
     test: /\b(refund|cancel|cancellation|withdraw|money back|reschedule)\b/,
     answer: () => ({
       text: 'Our cancellation and refund policy sets out exactly how changes and refunds work. If your plans change, an advisor will help you reschedule or find the best option.',
@@ -173,7 +163,7 @@ const TOPICS: Topic[] = [
   {
     test: /\b(contact|phone|email|address|office|reach|hours|open)\b/,
     answer: () => ({
-      text: `You can reach our partnerships team on ${CONTACT.partnerships.phone} or ${CONTACT.partnerships.email}. Our office is at ${CONTACT.office.slice(0, 2).join(', ')}. Or leave your details here and an advisor will get back to you.`,
+      text: `You can reach us at ${CONTACT.general.email}${CONTACT.general.phone ? ` or ${CONTACT.general.phone.label}` : ''}. Our office is at ${CONTACT.office.slice(0, 2).join(', ')}. Or leave your details here and an advisor will get back to you.`,
       links: [{ label: 'Contact us', to: '/contact-us' }],
       followUps: [HANDOFF],
     }),
@@ -181,9 +171,8 @@ const TOPICS: Topic[] = [
   {
     test: /\b(beginner|beginners|new to|never used|no experience|basics|older|senior|retired|age)\b/,
     answer: () => ({
-      text: 'You’re in the right place. Many learners start with no experience at all, and our instructors are known for their patience. Computer Basics and Computer Fundamentals are great first steps.',
-      courses: searchCourses('computer basics fundamentals level 1', 3),
-      links: [{ label: 'Beginner courses', to: '/courses?level=Beginner' }],
+      text: 'You’re in the right place. Many learners start with no experience at all. Our Start here page suggests one first course for data, cloud, cyber security and AI.',
+      links: [{ label: 'New to tech? Start here', to: '/start-here' }, { label: 'Beginner courses', to: '/courses?level=Beginner' }],
     }),
   },
   {
@@ -199,7 +188,7 @@ const TOPICS: Topic[] = [
   {
     test: /^(hi|hello|hey|good (morning|afternoon|evening)|thanks|thank you)\b/,
     answer: () => ({
-      text: 'Hi! I’m Q, Q Academy’s assistant. Ask me about courses, prices, CIRO accreditation, online learning or training for your team.',
+      text: 'Hi! I’m Q, Q Academy’s assistant. Ask me about courses, career tracks, prices, online learning or training for your team.',
       followUps: STARTERS.slice(0, 4),
     }),
   },

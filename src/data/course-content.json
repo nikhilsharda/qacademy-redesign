@@ -154,9 +154,25 @@
       "Reporting Clerk",
       "Administrative Assistant",
       "Operations Coordinator"
+    ],
+    "audience": [
+      "Beginners who want to work with data",
+      "Office and administrative staff who report from spreadsheets",
+      "Career switchers exploring data analysis"
+    ],
+    "requirements": [
+      "Basic computer skills",
+      "No data analysis experience needed",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
+    ],
+    "modules": [
+      "Excel fundamentals and data analysis concepts",
+      "Formulas, functions and PivotTables",
+      "Cleaning and organizing data",
+      "Visualizing data and building basic reports"
     ]
   },
-  "data-engineering-on-microsoft-azure-dp-203": {
+  "data-engineering-on-microsoft-azure": {
     "objective": "Equip learners to design, build and manage scalable data solutions on Microsoft Azure, covering ingestion, storage, transformation and batch and stream processing.",
     "skills": [
       "Data ingestion",
@@ -172,7 +188,37 @@
       "Azure Data Engineer",
       "ETL Developer",
       "Cloud Data Specialist"
-    ]
+    ],
+    "audience": [
+      "Data analysts, database developers and IT staff moving into data engineering",
+      "Software developers who want to build data pipelines on Azure"
+    ],
+    "requirements": [
+      "Working knowledge of SQL",
+      "Basic Python or another programming language",
+      "Familiarity with cloud concepts; Azure Fundamentals is a good first course",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
+    ],
+    "modules": [
+      "Data engineering concepts and the Azure data platform",
+      "Ingesting data from multiple sources",
+      "Storing structured and unstructured data",
+      "Transforming data and building pipelines",
+      "Batch and stream processing",
+      "Security, governance and compliance",
+      "Monitoring, troubleshooting and optimization"
+    ],
+    "outcomes": [
+      "Explain core data engineering concepts and their role in a modern organization",
+      "Design and implement data ingestion into Azure",
+      "Build and manage storage for structured and unstructured data",
+      "Develop and optimize transformation pipelines with Azure data services",
+      "Implement batch and stream processing for reporting and analytics",
+      "Apply security, governance and compliance practices to Azure data platforms",
+      "Monitor and troubleshoot pipelines for performance, reliability and cost"
+    ],
+    "summary": "Design, build and manage data solutions on Microsoft Azure, from ingestion and storage to transformation, batch and stream processing.",
+    "override": true
   },
   "excel-deep-dive-spreadsheet-analysis": {
     "objective": "Help experienced Excel users project and test outcomes with Goal Seek, data tables, scenarios and Solver, and audit workbooks so their analysis holds up.",
@@ -795,6 +841,14 @@
       "Data Analyst",
       "Reporting Analyst",
       "Power BI Developer"
+    ],
+    "audience": [
+      "Analysts and business staff who build reports",
+      "People who know Excel and want to move to dashboards"
+    ],
+    "requirements": [
+      "Comfortable working with data in Excel",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
     ]
   },
   "sharepoint-end-user": {
@@ -1483,6 +1537,14 @@
       "Junior Data Engineer",
       "Hadoop Developer Trainee",
       "Data Operations Analyst"
+    ],
+    "audience": [
+      "Developers, analysts and IT staff new to big data"
+    ],
+    "requirements": [
+      "Basic programming knowledge",
+      "Familiarity with databases",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
     ]
   },
   "data-analysis-and-wrangling-with-sql": {
@@ -1501,6 +1563,15 @@
       "SQL Analyst",
       "Reporting Analyst",
       "Database Support Analyst"
+    ],
+    "audience": [
+      "Beginners who want to query and clean data",
+      "Analysts who work in spreadsheets and want to add SQL"
+    ],
+    "requirements": [
+      "Basic computer skills",
+      "No programming experience needed",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
     ]
   },
   "data-platform-architecture": {
@@ -1561,6 +1632,13 @@
       "Describe how data science is applied in finance, healthcare and retail",
       "Build a simple predictive model using a machine learning algorithm",
       "Evaluate a model's performance using appropriate measures"
+    ],
+    "audience": [
+      "Beginners who want to move into data science"
+    ],
+    "requirements": [
+      "Comfortable with basic mathematics",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
     ]
   },
   "excel-deep-dive-data-list-management": {
@@ -1595,6 +1673,14 @@
       "Business Analyst",
       "Digital Transformation Coordinator",
       "Product Coordinator"
+    ],
+    "audience": [
+      "Anyone curious about AI, with no technical background",
+      "Professionals who want to understand how AI is used in their field"
+    ],
+    "requirements": [
+      "No prior knowledge of AI needed",
+      "A laptop or desktop with a reliable internet connection"
     ]
   },
   "introduction-to-big-data": {
@@ -1651,6 +1737,14 @@
       "Data Platform Analyst",
       "Junior Data Architect",
       "BI Developer"
+    ],
+    "audience": [
+      "IT and data staff who want to understand modern data platforms",
+      "People preparing for data engineering courses"
+    ],
+    "requirements": [
+      "Basic knowledge of databases",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
     ]
   },
   "statistics-for-decision-making": {
@@ -1693,6 +1787,14 @@
       "Add interactivity, filtering and drill-down to Tableau visualizations",
       "Incorporate images and other media into visualizations",
       "Present data stories in reports and presentations for different audiences"
+    ],
+    "audience": [
+      "Analysts who present data to others",
+      "Beginners in data visualization"
+    ],
+    "requirements": [
+      "Basic spreadsheet skills",
+      "A laptop or desktop with a reliable internet connection"
     ]
   },
   "fundamentals-of-c": {
@@ -1783,7 +1885,24 @@
       "Build and Release Engineer",
       "System Administrator",
       "Software Developer"
-    ]
+    ],
+    "outcomes": [
+      "Explain DevOps and how it changes the way development and operations teams work",
+      "Describe continuous integration and continuous deployment, and when to use each",
+      "Outline a release management process",
+      "Explain infrastructure as code and its benefits",
+      "Choose key performance indicators (KPIs) to measure software delivery"
+    ],
+    "requirements": [
+      "Basic understanding of how software is built or IT systems are run",
+      "No DevOps experience needed",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
+    ],
+    "audience": [
+      "Software developers, system administrators and IT professionals",
+      "People new to DevOps who want a solid foundation"
+    ],
+    "override": true
   },
   "fundamentals-of-java-full-stack-program": {
     "objective": "Train learners to build front-end and back-end web applications with Java, moving from HTML, CSS, JavaScript and Angular to Core Java, Spring, JPA with Hibernate, SQL and a capstone.",
@@ -1821,13 +1940,19 @@
       "Python Developer Trainee"
     ],
     "outcomes": [
-      "Write Python code using variables, operators and control flow",
-      "Define functions and organize code into modules",
-      "Use classes and objects to structure Python programs",
-      "Work with lists, tuples and dictionaries to hold data",
-      "Apply Python libraries to load and handle datasets",
-      "Prepare data in Python for further analysis"
-    ]
+      "Write basic Python programs",
+      "Use functions, modules and objects",
+      "Work with Python libraries",
+      "Load and handle data in Python"
+    ],
+    "audience": [
+      "Analysts and beginners who want to use Python with data"
+    ],
+    "requirements": [
+      "Comfortable with spreadsheets; no Python experience needed",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
+    ],
+    "override": true
   },
   "insight-to-java-full-stack-program": {
     "objective": "Give beginners a first look at full stack development with Java, covering HTML, CSS, Bootstrap, JavaScript and Core Java as preparation for further study.",
@@ -2232,6 +2357,15 @@
       "IT Support Specialist",
       "Cloud Sales Associate",
       "Junior Cloud Administrator"
+    ],
+    "audience": [
+      "Beginners who want to understand cloud services",
+      "Business and IT staff who work with AWS"
+    ],
+    "requirements": [
+      "Basic computer skills",
+      "No cloud experience needed",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
     ]
   },
   "aws-data-engineer": {
@@ -2251,6 +2385,14 @@
       "Data Engineer",
       "Cloud Data Engineer",
       "ETL Developer"
+    ],
+    "audience": [
+      "Developers, analysts and IT staff moving into data engineering on AWS"
+    ],
+    "requirements": [
+      "Basic programming knowledge",
+      "Familiarity with databases",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
     ]
   },
   "aws-solutions-architect": {
@@ -2269,7 +2411,25 @@
       "Cloud Architect",
       "Cloud Engineer",
       "Systems Engineer"
-    ]
+    ],
+    "audience": [
+      "IT professionals and developers who design systems on AWS",
+      "Learners who have completed AWS Cloud Practitioner"
+    ],
+    "requirements": [
+      "AWS fundamentals, or the AWS Cloud Practitioner course",
+      "Basic networking knowledge",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
+    ],
+    "modules": [
+      "Cloud computing and solution architecture principles",
+      "Networking in AWS: VPCs, subnets, gateways and routing",
+      "Choosing compute, storage and database services",
+      "Secure, scalable and highly available designs",
+      "Identity, access control and data protection",
+      "Performance, reliability and cost"
+    ],
+    "summary": "Design secure, scalable and cost-aware solutions on Amazon Web Services, from networking and storage to security and reliability."
   },
   "azure-fundamentals-az-900": {
     "objective": "Give beginners and business users a foundation in cloud computing and core Microsoft Azure services, including security, governance with Azure Policy, Resource Manager and cost control.",
@@ -2286,6 +2446,15 @@
       "Junior Azure Administrator",
       "IT Support Specialist",
       "Technical Sales Associate"
+    ],
+    "audience": [
+      "Beginners who want to understand cloud services",
+      "Business, sales and IT staff who work with cloud teams"
+    ],
+    "requirements": [
+      "Basic computer skills",
+      "No cloud experience needed",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
     ]
   },
   "cloud-administrator": {
@@ -2420,6 +2589,13 @@
       "Data Engineering Trainee",
       "Cloud Support Associate",
       "IT Analyst"
+    ],
+    "audience": [
+      "IT and data staff who want to learn cloud storage and data ingestion"
+    ],
+    "requirements": [
+      "Basic IT knowledge",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
     ]
   },
   "linux-system-and-administration": {
@@ -2534,7 +2710,7 @@
       "Junior Developer"
     ]
   },
-  "certified-cloud-security-professional": {
+  "ccsp-exam-preparation": {
     "objective": "Teach IT and security professionals the concepts, practices and techniques used to secure cloud environments across service and deployment models.",
     "skills": [
       "Cloud service models",
@@ -2551,7 +2727,7 @@
       "Cloud Architect"
     ]
   },
-  "certified-ethical-hacker": {
+  "ceh-exam-preparation": {
     "objective": "Develop experienced learners' ethical hacking skills to find vulnerabilities in systems and networks, run basic penetration tests and recommend risk mitigation within legal and ethical limits.",
     "skills": [
       "Ethical hacking",
@@ -2575,7 +2751,7 @@
       "Apply legal and ethical considerations to security testing work"
     ]
   },
-  "certified-information-systems-security-professional": {
+  "cissp-exam-preparation": {
     "objective": "Prepare experienced IT and security professionals for senior security leadership by working through the CISSP domains, from governance and risk to network security and operations.",
     "skills": [
       "Security governance",
@@ -2625,6 +2801,24 @@
       "IT Support Specialist",
       "Security Operations Trainee",
       "Compliance Assistant"
+    ],
+    "audience": [
+      "Beginners interested in cyber security",
+      "IT staff, students and administrators who want a foundation"
+    ],
+    "requirements": [
+      "Basic computer skills",
+      "A laptop or desktop with a webcam, microphone and reliable internet connection"
+    ],
+    "modules": [
+      "The cyber security landscape",
+      "Security principles and policies",
+      "Network security",
+      "Operating system security",
+      "Web application security",
+      "Data protection and encryption",
+      "Threat detection and incident response",
+      "Security awareness"
     ]
   },
   "information-systems-security-and-cloud-security-professional": {
@@ -3103,7 +3297,7 @@
     ]
   },
   "professional-financial-planning-certification": {
-    "objective": "Prepare planners for a financial planning certification exam by applying knowledge and judgment across every tested competency area to complex client scenarios.",
+    "objective": "Help experienced planners apply their knowledge and judgment across every area of financial planning to complex client scenarios.",
     "skills": [
       "Professional conduct",
       "Practice management",
@@ -3137,7 +3331,7 @@
       "Commercial Banking Associate"
     ]
   },
-  "strategic-financial-planning-course": {
+  "strategic-financial-planning-program": {
     "objective": "Develop the competencies expected of professional planners and apply them through case analysis to integrated recommendations for individuals and business owners.",
     "skills": [
       "Competency-based planning",

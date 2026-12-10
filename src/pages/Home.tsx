@@ -1,20 +1,22 @@
 import { IMG } from '../lib/images'
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import {
-  ArrowRight, Plus, Minus, ChalkboardTeacher, ChartLineUp, CalendarCheck, Translate, Buildings, SealCheck,
+  ArrowRight, ChalkboardTeacher, ChartLineUp, CalendarCheck, Translate, Buildings, SealCheck,
 } from '@phosphor-icons/react'
 import { Container, LinkButton, Reveal, SectionHeading } from '../components/ui'
 import EnquiryForm from '../components/EnquiryForm'
 import StackingCards, { StackingCardItem } from '../components/StackingCards'
 import Reviews from '../components/Reviews'
-import { courseForCiro, useCatalog } from '../lib/catalog'
-import { CLIENT_LOGOS, FAQ } from '../data/site'
+import { courseForCiro, OFF_HOME, useCatalog } from '../lib/catalog'
+import { TRAINED_ORGS, FAQ } from '../data/site'
+import { TRACKS, TRACK_RANK } from '../data/tracks'
+import { TrackCard } from '../components/TrackCard'
+import { useMeta } from '../lib/meta'
 import { FEATURED_INSTRUCTORS } from '../data/people'
 import { usePosts } from '../lib/blog'
 import { CiroCard, CIRO_GOLD, CIRO_NAVY, CourseCard, InstructorCard, PostCard, SubjectCard } from '../components/cards'
-import { CIRO_COURSES, CIRO_LABEL, CIRO_PROGRAMS, CIRO_SHORT } from '../data/ciro'
+import { CIRO_COURSES, CIRO_LABEL, CIRO_PROGRAMS } from '../data/ciro'
 
 
 function Hero() {
@@ -29,7 +31,7 @@ function Hero() {
             Build job-ready IT, data and cloud skills, online.
           </h1>
           <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-ink-2">
-            Live online and self-paced courses in IT, data, cloud, cyber security and Microsoft, plus a dedicated CIRO finance track for financial services teams.
+            Live online and self-paced courses in IT, data, cloud, cyber security and Microsoft, with clear career tracks to follow.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <LinkButton to="/courses">
@@ -40,13 +42,11 @@ function Hero() {
             </LinkButton>
           </div>
           <Link
-            to="/ciro"
-            className="group mt-8 inline-flex max-w-full items-center gap-3 rounded-full border border-[#0c2340]/15 bg-surface py-1.5 pl-1.5 pr-4 text-[15px] shadow-sm hover:border-[#0c2340]/40 dark:border-white/15"
+            to="/start-here"
+            className="group mt-8 inline-flex max-w-full items-center gap-3 rounded-full border border-line bg-surface py-1.5 pl-1.5 pr-4 text-[15px] shadow-sm hover:border-accent/60"
           >
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold text-[#0c2340]" style={{ background: CIRO_GOLD }}>
-              <SealCheck size={13} weight="fill" /> {CIRO_SHORT}
-            </span>
-            <span className="truncate font-medium">{CIRO_LABEL} courses for advisors, planners and branch teams</span>
+            <span className="inline-flex shrink-0 items-center rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-text">New to tech?</span>
+            <span className="truncate font-medium">Start here: one first course for each direction</span>
             <ArrowRight size={15} weight="bold" className="shrink-0 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </motion.div>
@@ -63,7 +63,7 @@ function Hero() {
             {[
               ['Live', 'or self-paced'],
               ['CAD', 'prices up front'],
-              ['CIRO', 'accredited finance'],
+              ['Online', 'across Canada'],
             ].map(([n, l]) => (
               <div key={l} className="px-4 py-4">
                 <p className="text-2xl font-semibold tabular-nums tracking-tight">{n}</p>
@@ -78,40 +78,21 @@ function Hero() {
 }
 
 function Clients() {
-  const row = [...CLIENT_LOGOS, ...CLIENT_LOGOS]
   return (
-    <section className="border-y border-line bg-surface py-12" aria-labelledby="clients-h">
-      <Container className="flex flex-col items-center gap-2 text-center">
+    <section className="border-y border-line bg-surface py-14" aria-labelledby="clients-h">
+      <Container className="text-center">
         <h2 id="clients-h" className="text-xl font-semibold tracking-tight sm:text-2xl">
-          Trusted by organizations across Canada
+          Organizations whose staff have trained with Q Academy
         </h2>
-        <p className="text-[15px] text-muted">Government departments, public agencies and employers we have trained since 2015.</p>
-      </Container>
-      <div className="marquee relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_7%,#000_93%,transparent)]">
-        <ul className="marquee-track flex w-max items-center gap-4 pr-4 [animation-duration:55s]">
-          {row.map((c, i) => (
-            <li
-              key={i}
-              aria-hidden={i >= CLIENT_LOGOS.length}
-              className="group flex h-24 w-56 shrink-0 items-center justify-center rounded-2xl border border-line bg-white px-6 shadow-[0_1px_2px_rgba(6,18,31,.04)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_-14px_rgba(6,18,31,.25)]"
-            >
-              <img
-                src={c.src}
-                alt={i < CLIENT_LOGOS.length ? c.name : ''}
-                title={c.name}
-                loading="lazy"
-                style={{ height: c.h ?? 36 }}
-                className={`max-w-full object-contain transition-[filter,opacity] duration-300 ${
-                  c.dark ? 'brightness-0 opacity-75 group-hover:opacity-100' : ''
-                }`}
-              />
+        <p className="mt-2 text-[15px] text-muted">Public bodies and employers across Canada, since 2015.</p>
+        <ul className="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-2.5">
+          {TRAINED_ORGS.map((name) => (
+            <li key={name} className="rounded-full border border-line bg-bg px-4 py-2 text-sm font-medium text-ink-2">
+              {name}
             </li>
           ))}
         </ul>
-      </div>
-      <p className="mt-6 text-center text-sm text-muted">
-        Also trusted by Correctional Service Canada, GT Hiring Solutions and more.
-      </p>
+      </Container>
     </section>
   )
 }
@@ -134,7 +115,7 @@ function Audiences() {
     },
     {
       title: 'Finance professionals',
-      body: 'CIRO-accredited courses in retail banking, financial planning and insurance.',
+      body: 'A separate track in retail banking, financial planning and insurance.',
       to: '/ciro',
       img: IMG.finance,
       cls: 'lg:col-span-5 min-h-[16rem]',
@@ -170,24 +151,36 @@ function Audiences() {
   )
 }
 
-function Subjects() {
-  const { CATALOG } = useCatalog()
+function CareerTracks() {
   return (
-    <section className="border-t border-line bg-surface py-24 sm:py-32">
+    <section className="py-24 sm:py-32" aria-labelledby="tracks-h">
       <Container>
-        <SectionHeading
-          title="From computer basics to CIRO finance."
-          intro="Every course lists its hours, level and price up front."
-          action={
-            <LinkButton to="/courses" variant="secondary">
-              See the full catalogue
-            </LinkButton>
-          }
-        />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CATALOG.map((c) => (
-            <SubjectCard key={c.slug} s={c} />
+        <Reveal className="max-w-3xl">
+          <h2 id="tracks-h" className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Pick a career track.</h2>
+          <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-ink-2">Each track is a short list of courses in the order to take them. Take the whole track or just the course you need.</p>
+        </Reveal>
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {TRACKS.map((t) => (
+            <li key={t.slug}>
+              <TrackCard t={t} />
+            </li>
           ))}
+        </ul>
+        <div className="mt-5 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+          <Link to="/start-here" className="group flex flex-col justify-between gap-6 rounded-2xl bg-accent p-7 text-on-accent sm:flex-row sm:items-center">
+            <span>
+              <span className="block text-2xl font-semibold tracking-tight">New to tech? Start here</span>
+              <span className="mt-1.5 block max-w-[44ch] leading-relaxed opacity-90">Changing careers or just curious? See one beginner course for each direction.</span>
+            </span>
+            <ArrowRight size={24} weight="bold" className="shrink-0 transition-transform group-hover:translate-x-1" />
+          </Link>
+          <Link to="/ciro" className="group flex flex-col justify-between gap-6 rounded-2xl p-7 text-white sm:flex-row sm:items-center" style={{ background: CIRO_NAVY }}>
+            <span>
+              <span className="block text-xl font-semibold tracking-tight">{CIRO_LABEL}</span>
+              <span className="mt-1.5 block max-w-[34ch] leading-relaxed text-white/75">A separate track for financial services professionals.</span>
+            </span>
+            <ArrowRight size={22} weight="bold" className="shrink-0 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </Container>
     </section>
@@ -196,16 +189,16 @@ function Subjects() {
 
 function Trending() {
   const { CATALOG, COURSES } = useCatalog()
-  const list = COURSES.filter((c) => c.collections.includes('Trending')).slice(0, 8)
+  const list = [...TRACK_RANK.keys()].flatMap((s) => COURSES.find((c) => c.slug === s) ?? []).slice(0, 8)
   return (
-    <section className="py-24 sm:py-32">
+    <section className="border-t border-line bg-surface py-24 sm:py-32">
       <Container>
         <SectionHeading
-          eyebrow="Trending now"
-          title="Programs learners are choosing."
+          eyebrow="Featured courses"
+          title="Start with data, cloud or AI."
           action={
-            <LinkButton to="/courses?collection=Trending" variant="ghost">
-              All trending courses <ArrowRight size={16} weight="bold" />
+            <LinkButton to="/career-tracks" variant="ghost">
+              All career tracks <ArrowRight size={16} weight="bold" />
             </LinkButton>
           }
         />
@@ -221,18 +214,42 @@ function Trending() {
   )
 }
 
+function Subjects() {
+  const { CATALOG } = useCatalog()
+  return (
+    <section className="border-t border-line py-24 sm:py-32">
+      <Container>
+        <SectionHeading
+          title="Browse by subject."
+          intro="Every course lists its hours, level and price up front."
+          action={
+            <LinkButton to="/courses" variant="secondary">
+              See the full catalogue
+            </LinkButton>
+          }
+        />
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {CATALOG.filter((c) => !OFF_HOME.has(c.slug)).map((c) => (
+            <SubjectCard key={c.slug} s={c} />
+          ))}
+        </div>
+      </Container>
+    </section>
+  )
+}
+
 // The USPs, as a scroll-driven card stack (21st.dev "Stacking Cards").
 function Usps() {
   const cards = [
     {
       icon: SealCheck,
-      kicker: 'CIRO-accredited',
-      title: 'Finance training that counts toward your CE.',
-      body: `A growing range of ${CIRO_LABEL} courses for advisors, planners and branch teams, from securities essentials to advanced tax and estate advice.`,
-      stat: [String(CIRO_COURSES.length), 'CIRO-accredited courses'],
-      img: IMG.finance,
-      to: '/ciro',
-      cta: 'Explore CIRO courses',
+      kicker: 'Career tracks',
+      title: 'A clear path, not a pile of courses.',
+      body: 'Data Analyst, Data Engineering, Cloud Fundamentals and AI at Work: each track tells you which course to take first and what comes next.',
+      stat: ['Step', 'by step, in order'],
+      img: IMG.learner,
+      to: '/career-tracks',
+      cta: 'Compare the tracks',
       tone: 'navy',
     },
     {
@@ -359,7 +376,7 @@ function Ciro() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 text-[15px] font-semibold" style={{ color: CIRO_GOLD }}>
-              <SealCheck size={18} weight="fill" /> Finance and CIRO continuing education
+              <SealCheck size={18} weight="fill" /> For financial services professionals
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">{CIRO_LABEL} courses for advisors, planners and branch teams.</h2>
             <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-white/75">
@@ -368,7 +385,7 @@ function Ciro() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link to="/ciro" className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-semibold text-[#0c2340]" style={{ background: CIRO_GOLD }}>
-              Explore CIRO courses <ArrowRight size={16} weight="bold" />
+              Explore the finance track <ArrowRight size={16} weight="bold" />
             </Link>
             <Link to="/ciro#firms" className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full border border-white/30 px-6 text-[15px] font-semibold hover:bg-white/10">
               For firms and branches
@@ -400,7 +417,7 @@ function Instructors() {
             </LinkButton>
           }
         />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURED_INSTRUCTORS.map((p, i) => (
             <li key={p.slug}>
               <Reveal delay={i * 0.05} className="h-full">
@@ -440,8 +457,7 @@ function Blog() {
 }
 
 function Faq() {
-  const [open, setOpen] = useState<number | null>(0)
-  const reduce = useReducedMotion()
+  // Every answer is shown open: collapsed answers read as unanswered questions (compliance review R2).
   return (
     <section className="border-t border-line bg-surface py-24 sm:py-32">
       <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
@@ -452,42 +468,14 @@ function Faq() {
             <Link to="/contact-us" className="font-medium text-accent-text underline underline-offset-4">talk to an advisor</Link>.
           </p>
         </Reveal>
-        <div className="divide-y divide-line border-y border-line">
-          {FAQ.map((f, i) => {
-            const isOpen = open === i
-            return (
-              <div key={f.q}>
-                <h3>
-                  <button
-                    onClick={() => setOpen(isOpen ? null : i)}
-                    aria-expanded={isOpen}
-                    aria-controls={`faq-${i}`}
-                    className="flex min-h-11 w-full items-center justify-between gap-6 py-5 text-left text-lg font-medium"
-                  >
-                    {f.q}
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line text-ink-2">
-                      {isOpen ? <Minus size={14} weight="bold" /> : <Plus size={14} weight="bold" />}
-                    </span>
-                  </button>
-                </h3>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`faq-${i}`}
-                      initial={reduce ? false : { height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <p className="max-w-[62ch] pb-6 leading-relaxed text-ink-2">{f.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            )
-          })}
-        </div>
+        <dl className="divide-y divide-line border-y border-line">
+          {FAQ.map((f) => (
+            <div key={f.q} className="py-5">
+              <dt className="text-lg font-medium">{f.q}</dt>
+              <dd className="mt-2 max-w-[62ch] leading-relaxed text-ink-2">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </section>
   )
@@ -512,12 +500,14 @@ function Enquiry() {
 }
 
 export default function Home() {
+  useMeta('Q Academy | Online IT, Data and Cloud Courses in Canada')
   return (
     <>
       <Hero />
       <Clients />
-      <Subjects />
+      <CareerTracks />
       <Trending />
+      <Subjects />
       <Usps />
       <Audiences />
       <Ciro />

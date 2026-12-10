@@ -5,7 +5,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/(courses|blog|careers)/:slug",
+      "source": "/(courses|blog)/:slug",
       "destination": "/index.html"
     },
     {
@@ -17,7 +17,11 @@
       "destination": "/index.html"
     },
     {
-      "source": "/(cart|checkout-success|checkout-failed|success_message|failed_message)",
+      "source": "/career-tracks/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(cart|checkout|checkout-success|checkout-failed|success_message|failed_message)",
       "destination": "/index.html"
     }
   ],
@@ -34,9 +38,179 @@
   ],
   "redirects": [
     {
-      "source": "/courses/view/all",
-      "destination": "/courses",
+      "source": "/courses/data-engineering-on-microsoft-azure-dp-203",
+      "destination": "/courses/data-engineering-on-microsoft-azure",
       "permanent": true
+    },
+    {
+      "source": "/courses/professional-financial-planning-program",
+      "destination": "/courses/professional-financial-planning-certification",
+      "permanent": true
+    },
+    {
+      "source": "/finance/professional-financial-planning-certification",
+      "destination": "/courses/professional-financial-planning-certification",
+      "permanent": true
+    },
+    {
+      "source": "/courses/strategic-financial-planning-course",
+      "destination": "/courses/strategic-financial-planning-program",
+      "permanent": true
+    },
+    {
+      "source": "/courses/certified-ethical-hacker",
+      "destination": "/courses/ceh-exam-preparation",
+      "permanent": true
+    },
+    {
+      "source": "/courses/certified-information-systems-security-professional",
+      "destination": "/courses/cissp-exam-preparation",
+      "permanent": true
+    },
+    {
+      "source": "/courses/certified-cloud-security-professional",
+      "destination": "/courses/ccsp-exam-preparation",
+      "permanent": true
+    },
+    {
+      "source": "/courses/certified-life-insurance-licensing-program",
+      "destination": "/courses/subject/finance",
+      "permanent": false
+    },
+    {
+      "source": "/course/cert_life_ins_license/:id*",
+      "destination": "/courses/subject/finance",
+      "permanent": false
+    },
+    {
+      "source": "/courses/intro-to-the-marketing-online-strategies",
+      "destination": "/courses/subject/sales-marketing",
+      "permanent": false
+    },
+    {
+      "source": "/course/intro-to-the-marketing-online-strategies/:id*",
+      "destination": "/courses/subject/sales-marketing",
+      "permanent": false
+    },
+    {
+      "source": "/courses/introduction-to-sales",
+      "destination": "/courses/subject/sales-marketing",
+      "permanent": false
+    },
+    {
+      "source": "/course/introduction-to-sales/:id*",
+      "destination": "/courses/subject/sales-marketing",
+      "permanent": false
+    },
+    {
+      "source": "/courses/medical-terminology-1-1-or-customized-schedule",
+      "destination": "/courses/subject/healthcare",
+      "permanent": false
+    },
+    {
+      "source": "/course/medical-terminology-11-or-customized-schedule/:id*",
+      "destination": "/courses/subject/healthcare",
+      "permanent": false
+    },
+    {
+      "source": "/courses/medical-terminology-group-classes",
+      "destination": "/courses/subject/healthcare",
+      "permanent": false
+    },
+    {
+      "source": "/course/medical-terminology-group-classes/:id*",
+      "destination": "/courses/subject/healthcare",
+      "permanent": false
+    },
+    {
+      "source": "/courses/python-full-stack-web-development-in-120-hours",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/course/python-full-stack-web-development-3/:id*",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/courses/web-development-with-python-full-stack",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/course/python-full-stack-web-development-2/:id*",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/courses/ruby-on-rails-for-beginners",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/course/ruby-on-rails-for-beginners-2/:id*",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/courses/mastering-in-pythonic-python",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/course/new-course-2/:id*",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/courses/introduction-to-java-fullstack-with-devops",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/course/introduction-to-java-fullstack-with-devops/:id*",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/courses/fundamentals-of-java-full-stack-program",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/course/java-full-stack-program-2/:id*",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/courses/web-developer",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/course/web-developer/:id*",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/courses/software-developer",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/course/software-developer/:id*",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/courses/java-full-stack-program",
+      "destination": "/courses/subject/programming",
+      "permanent": false
+    },
+    {
+      "source": "/course/java-full-stack-program/:id*",
+      "destination": "/courses/subject/programming",
+      "permanent": false
     },
     {
       "source": "/course/computer-basics-level-1/:id*",
@@ -85,7 +259,7 @@
     },
     {
       "source": "/course/data-engineering-on-microsoft-azure-dp-203/:id*",
-      "destination": "/courses/data-engineering-on-microsoft-azure-dp-203",
+      "destination": "/courses/data-engineering-on-microsoft-azure",
       "permanent": true
     },
     {
@@ -324,16 +498,6 @@
       "permanent": true
     },
     {
-      "source": "/course/intro-to-the-marketing-online-strategies/:id*",
-      "destination": "/courses/intro-to-the-marketing-online-strategies",
-      "permanent": true
-    },
-    {
-      "source": "/course/introduction-to-sales/:id*",
-      "destination": "/courses/introduction-to-sales",
-      "permanent": true
-    },
-    {
       "source": "/course/marketing-101/:id*",
       "destination": "/courses/marketing-101",
       "permanent": true
@@ -396,6 +560,16 @@
     {
       "source": "/course/managing-conflict-2/:id*",
       "destination": "/courses/managing-conflict",
+      "permanent": true
+    },
+    {
+      "source": "/course/certified-cloud-security-professional/:id*",
+      "destination": "/courses/ccsp-exam-preparation",
+      "permanent": true
+    },
+    {
+      "source": "/course/certified-ethical-hacker/:id*",
+      "destination": "/courses/ceh-exam-preparation",
       "permanent": true
     },
     {
@@ -504,6 +678,11 @@
       "permanent": true
     },
     {
+      "source": "/course/introductiont-to-data-structures-with-c-free-course/:id*",
+      "destination": "/courses/introduction-to-data-structures-with-c",
+      "permanent": true
+    },
+    {
       "source": "/course/skilling-with-data-platforms/:id*",
       "destination": "/courses/skilling-with-data-platforms",
       "permanent": true
@@ -529,6 +708,11 @@
       "permanent": true
     },
     {
+      "source": "/course/new-course-5/:id*",
+      "destination": "/courses/fundamentals-of-cplusplus",
+      "permanent": true
+    },
+    {
       "source": "/course/new-course-4/:id*",
       "destination": "/courses/fundamentals-of-data-structure-with-c",
       "permanent": true
@@ -536,11 +720,6 @@
     {
       "source": "/course/new-course-6/:id*",
       "destination": "/courses/fundamentals-of-devops",
-      "permanent": true
-    },
-    {
-      "source": "/course/java-full-stack-program-2/:id*",
-      "destination": "/courses/fundamentals-of-java-full-stack-program",
       "permanent": true
     },
     {
@@ -564,18 +743,8 @@
       "permanent": true
     },
     {
-      "source": "/course/introduction-to-java-fullstack-with-devops/:id*",
-      "destination": "/courses/introduction-to-java-fullstack-with-devops",
-      "permanent": true
-    },
-    {
       "source": "/course/new-course-8/:id*",
       "destination": "/courses/introduction-to-principles-of-programming",
-      "permanent": true
-    },
-    {
-      "source": "/course/java-full-stack-program/:id*",
-      "destination": "/courses/java-full-stack-program",
       "permanent": true
     },
     {
@@ -589,11 +758,6 @@
       "permanent": true
     },
     {
-      "source": "/course/new-course-2/:id*",
-      "destination": "/courses/mastering-in-pythonic-python",
-      "permanent": true
-    },
-    {
       "source": "/course/minecraft-101/:id*",
       "destination": "/courses/minecraft-101",
       "permanent": true
@@ -601,11 +765,6 @@
     {
       "source": "/course/predictive-analytics-with-r-programming/:id*",
       "destination": "/courses/predictive-analytics-with-r-programming",
-      "permanent": true
-    },
-    {
-      "source": "/course/python-full-stack-web-development-3/:id*",
-      "destination": "/courses/python-full-stack-web-development-in-120-hours",
       "permanent": true
     },
     {
@@ -619,28 +778,8 @@
       "permanent": true
     },
     {
-      "source": "/course/ruby-on-rails-for-beginners-2/:id*",
-      "destination": "/courses/ruby-on-rails-for-beginners",
-      "permanent": true
-    },
-    {
       "source": "/course/skilling-with-pl-sql-self-paced/:id*",
       "destination": "/courses/skilling-with-pl-sql",
-      "permanent": true
-    },
-    {
-      "source": "/course/software-developer/:id*",
-      "destination": "/courses/software-developer",
-      "permanent": true
-    },
-    {
-      "source": "/course/web-developer/:id*",
-      "destination": "/courses/web-developer",
-      "permanent": true
-    },
-    {
-      "source": "/course/python-full-stack-web-development-2/:id*",
-      "destination": "/courses/web-development-with-python-full-stack",
       "permanent": true
     },
     {
@@ -729,18 +868,8 @@
       "permanent": true
     },
     {
-      "source": "/course/certified-cloud-security-professional/:id*",
-      "destination": "/courses/certified-cloud-security-professional",
-      "permanent": true
-    },
-    {
-      "source": "/course/certified-ethical-hacker/:id*",
-      "destination": "/courses/certified-ethical-hacker",
-      "permanent": true
-    },
-    {
       "source": "/course/certified-information-systems-security-professional/:id*",
-      "destination": "/courses/certified-information-systems-security-professional",
+      "destination": "/courses/cissp-exam-preparation",
       "permanent": true
     },
     {
@@ -801,11 +930,6 @@
     {
       "source": "/course/cife/:id*",
       "destination": "/courses/canadian-investment-fund-essentials",
-      "permanent": true
-    },
-    {
-      "source": "/course/cert_life_ins_license/:id*",
-      "destination": "/courses/certified-life-insurance-licensing-program",
       "permanent": true
     },
     {
@@ -890,7 +1014,7 @@
     },
     {
       "source": "/course/strat_fin_plan/:id*",
-      "destination": "/courses/strategic-financial-planning-course",
+      "destination": "/courses/strategic-financial-planning-program",
       "permanent": true
     },
     {
@@ -906,16 +1030,6 @@
     {
       "source": "/course/customer-service-digital-marketing/:id*",
       "destination": "/courses/customer-service-digital-marketing-10-days",
-      "permanent": true
-    },
-    {
-      "source": "/course/medical-terminology-11-or-customized-schedule/:id*",
-      "destination": "/courses/medical-terminology-1-1-or-customized-schedule",
-      "permanent": true
-    },
-    {
-      "source": "/course/medical-terminology-group-classes/:id*",
-      "destination": "/courses/medical-terminology-group-classes",
       "permanent": true
     },
     {
@@ -1006,6 +1120,11 @@
     {
       "source": "/finance",
       "destination": "/ciro",
+      "permanent": true
+    },
+    {
+      "source": "/courses/view/all",
+      "destination": "/courses",
       "permanent": true
     }
   ]

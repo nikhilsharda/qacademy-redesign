@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from 'react'
 import snapshot from '../data/generated/catalog.json'
 import { CIRO_COURSES, type CiroCourse } from '../data/ciro'
+import { EXAMS } from '../data/exams'
+import { TRACK_RANK } from '../data/tracks'
 
 // Course catalogue. Starts from the bundled snapshot (instant render, offline fallback) and switches
 // to live LMS data from /api/catalog once it loads. Both are produced by shared/curate.mjs.
@@ -23,6 +25,7 @@ export type Course = {
   lmsId: number
   lmsSlug: string
   productId: string | null
+  image?: string | null
 }
 
 export type CourseDetail = { about: string[]; highlights: string[]; benefits: string[]; requirements: string[]; audience: string; topics: string[] }
@@ -44,9 +47,20 @@ export type CatalogState = {
   courseBySlug: (slug: string) => Course | undefined
 }
 
+// Catalogue order: career-track courses first, then IT subjects, then everything else.
+const IT_FIRST = ['data-ai', 'cloud', 'cyber-security', 'programming', 'microsoft', 'business', 'sales-marketing', 'professional-skills', 'accounting', 'finance', 'design-automation', 'computer-fundamentals', 'computer-basics', 'healthcare', 'blockchain', 'workplace-skills']
+const pos = (s: string) => (IT_FIRST.indexOf(s) + 1 || 99)
+export const subjectOrder = (a: string, b: string) => pos(a) - pos(b)
+export const recommended = (a: Course, b: Course) => (TRACK_RANK.get(a.slug) ?? 999) - (TRACK_RANK.get(b.slug) ?? 999) || subjectOrder(a.subject, b.subject) || a.name.localeCompare(b.name)
+
 function build(raw: Raw, source: CatalogState['source']): CatalogState {
-  const COURSES: Course[] = raw.courses.map(({ ciro, ...c }) => ({ ...c, delivery: c.delivery as Delivery, ciroCE: ciro }))
-  const CATALOG: Category[] = raw.subjects.map((s) => ({
+  const COURSES: Course[] = raw.courses.map(({ ciro, ...c }) => ({
+    ...c,
+    delivery: c.delivery as Delivery,
+    ciroCE: ciro,
+    body: c.body ?? (EXAMS[c.slug]?.startsWith('Microsoft') ? 'Microsoft' : null),
+  }))
+  const CATALOG: Category[] = [...raw.subjects].sort((a, b) => subjectOrder(a.slug, b.slug)).map((s) => ({
     category: s.name,
     slug: s.slug,
     description: s.description,
@@ -88,18 +102,34 @@ export function startLiveCatalog() {
 export const useCatalog = () => useSyncExternalStore(subscribe, () => state)
 export const getCatalog = () => state
 
-let details: Promise<Record<string, CourseDetail>> | null = null
-export function loadCourseDetail(slug: string) {
-  details ??= fetch('/api/catalog?part=details')
-    .then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : Promise.reject()))
-    .catch(() => import('../data/generated/course-details.json').then((m) => m.default as Record<string, CourseDetail>))
-  return details.then((d) => d[slug] as CourseDetail | undefined)
+type CourseDetailResponse = { id: number; price: number | null; image?: string | null; content: CourseDetail }
+const details = new Map<number, Promise<CourseDetail | undefined>>()
+export function loadCourseDetail(course: Pick<Course, 'lmsId' | 'slug'>) {
+  const cached = details.get(course.lmsId)
+  if (cached) return cached
+
+  const request = fetch(`/api/catalog?part=details&id=${course.lmsId}`)
+    .then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() as Promise<CourseDetailResponse> : Promise.reject()))
+    .then((result) => {
+      if (result.id !== course.lmsId) throw new Error(`Course detail ID mismatch: expected ${course.lmsId}, received ${result.id}`)
+      return result.content
+    })
+    .catch(() => import('../data/generated/course-details.json').then((m) => (m.default as Record<string, CourseDetail>)[course.slug]))
+  details.set(course.lmsId, request)
+  return request
 }
 
 // ---------- formatting and helpers ----------
 export const cad = (n: number | null) =>
   // A price of 0 in the LMS is not confirmed as free (Tejal, 30 Nov), so it shows as on request.
-  n == null || n === 0 ? 'On request' : new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(n)
+  n == null || n === 0
+    ? 'On request'
+    : new Intl.NumberFormat('en-CA', {
+        style: 'currency',
+        currency: 'CAD',
+        minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+        maximumFractionDigits: 2,
+      }).format(n)
 
 export const hoursLabel = (h: number | null) => (h ? `${Number.isInteger(h) ? h : h.toFixed(1)} hours` : 'Flexible length')
 
@@ -122,7 +152,11 @@ export const ciroPath = (c: CiroCourse, courses = state.COURSES) => {
 export const priceOf = (name: string, courses = state.COURSES) => courses.find((c) => norm(c.name) === norm(name))?.price ?? null
 
 export const BODIES = ['CIRO', 'Microsoft', 'AWS', 'CompTIA', 'EC-Council', '(ISC)²'] as const
-export const bodyLabel = (c: Pick<Course, 'body'>) => (c.body === 'CIRO' ? 'Accredited by CIRO' : c.body ? `${c.body} certification prep` : null)
+/** Vendor exam wording: always and only "Prepares for". */
+export const bodyLabel = (c: Pick<Course, 'body'>) => (c.body && c.body !== 'CIRO' ? `Prepares for ${c.body} exam` : null)
+
+/** Subjects kept for employer clients in the catalogue, but off the home page. */
+export const OFF_HOME = new Set(['healthcare', 'blockchain', 'workplace-skills', 'computer-basics', 'computer-fundamentals'])
 
 export const COLLECTIONS = ['Trending', 'Corporate', 'Self Paced', 'Worksafe'] as const
 export const LEVELS = ['Beginner', 'Intermediate', 'Expert', 'All levels'] as const

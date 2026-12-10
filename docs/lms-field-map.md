@@ -43,7 +43,7 @@ These are kept in files in the website code today. Each one needs a custom field
 | Duration in weeks | not stored | `qa_weeks` (number) |
 | Class schedule | not stored | `qa_schedule` (text, Pacific Time) |
 | Delivery format | worked out from category or title | `qa_format` (self-paced / live online) |
-| Card image | `public/media/` | featured image (already in the feed as `images`; needs a usable image on every course) |
+| Cart thumbnail | LMS feed `images[].guid` | Featured image is shown in the cart when provided |
 
 ## Payments
 

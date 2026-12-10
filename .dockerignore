@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-artifact
+.git
+.claude
+.vercel
+rip
+image-originals
+.env*
+*.log
