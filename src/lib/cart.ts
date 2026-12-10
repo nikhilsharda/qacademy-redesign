@@ -152,35 +152,52 @@ export function inCart(productId: string | null) {
   return !!productId && state.items.some((i) => i.productId === productId)
 }
 
+let queue: Promise<unknown> = Promise.resolve()
+function enqueue<T>(fn: () => Promise<T>): Promise<T> {
+  const next = queue.then(fn, fn)
+  queue = next.catch(() => {})
+  return next
+}
+
 export async function addToCart(c: Course) {
-  if (!c.productId) throw new CartError('This course is not available to buy online yet. Send us an enquiry instead.')
-  if (inCart(c.productId)) return
-  const e = await post('cart-add-item', { id: c.productId, quantity: '1', user_id: '', cookies: cookieField() })
-  if (!ok(e)) {
-    // 400 usually means it is already in this Woo session's cart.
-    if (e.body?.items) set(fromWoo(e.body, e.cookies ?? state.cookies))
-    else throw new CartError(plain(e.body?.message) || 'We could not add this course to your cart. Please try again.')
-  } else set(fromWoo(e.body, e.cookies ?? state.cookies))
-  track('add_to_cart', { currency: 'CAD', value: c.price ?? 0, items: [{ item_id: c.slug, item_name: c.name, price: c.price ?? 0 }] })
+  return enqueue(async () => {
+    if (!c.productId) throw new CartError('This course is not available to buy online yet. Send us an enquiry instead.')
+    if (inCart(c.productId)) return
+    const e = await post('cart-add-item', { id: c.productId, quantity: '1', user_id: '', cookies: cookieField() })
+    if (!ok(e)) {
+      // 400 usually means it is already in this Woo session's cart.
+      if (e.body?.items) set(fromWoo(e.body, e.cookies ?? state.cookies))
+      else throw new CartError(plain(e.body?.message) || 'We could not add this course to your cart. Please try again.')
+    } else {
+      set(fromWoo(e.body, e.cookies ?? state.cookies))
+      track('add_to_cart', { currency: 'CAD', value: c.price ?? 0, items: [{ item_id: c.slug, item_name: c.name, price: c.price ?? 0 }] })
+    }
+  })
 }
 
 export async function removeFromCart(key: string) {
-  const e = await post('cart-remove-item', { key, cookies: cookieField() })
-  if (e.response?.code === 409) return set(EMPTY)
-  if (!ok(e)) throw new CartError(plain(e.body?.message) || 'We could not update your cart. Please try again.')
-  set(fromWoo(e.body, e.cookies ?? state.cookies))
+  return enqueue(async () => {
+    const e = await post('cart-remove-item', { key, cookies: cookieField() })
+    if (e.response?.code === 409) return set(EMPTY)
+    if (!ok(e)) throw new CartError(plain(e.body?.message) || 'We could not update your cart. Please try again.')
+    set(fromWoo(e.body, e.cookies ?? state.cookies))
+  })
 }
 
 export async function applyCoupon(code: string) {
-  const e = await post('cart-add-coupon', { code: code.trim(), cookies: cookieField() })
-  if (!ok(e)) throw new CartError(plain(e.body?.message) || 'That code is not valid.')
-  set(fromWoo(e.body, e.cookies ?? state.cookies))
+  return enqueue(async () => {
+    const e = await post('cart-add-coupon', { code: code.trim(), cookies: cookieField() })
+    if (!ok(e)) throw new CartError(plain(e.body?.message) || 'That code is not valid.')
+    set(fromWoo(e.body, e.cookies ?? state.cookies))
+  })
 }
 
 export async function removeCoupon(code: string) {
-  const e = await post('cart-remove-coupon', { code, cookies: cookieField() })
-  if (!ok(e)) throw new CartError(plain(e.body?.message) || 'We could not remove that code.')
-  set(fromWoo(e.body, e.cookies ?? state.cookies))
+  return enqueue(async () => {
+    const e = await post('cart-remove-coupon', { code, cookies: cookieField() })
+    if (!ok(e)) throw new CartError(plain(e.body?.message) || 'We could not remove that code.')
+    set(fromWoo(e.body, e.cookies ?? state.cookies))
+  })
 }
 
 export function clearCart() {

@@ -149,7 +149,7 @@ export function initCareers(root: HTMLElement, overlays: HTMLElement, ctx: Peopl
     { key: 'work', kicker: 'Your work', q: 'Show us what you have done.', help: 'A CV is required. Links are optional, but they help.', body: () => `
         <div class="field" data-f="file"><span class="lbl">CV or resume</span>
           ${D().file ? `<div class="file-chip"><i class="ph ph-file-text"></i><div><b>${esc(D().file!.name)}</b><small>${(D().file!.size / 1024 / 1024).toFixed(2)} MB</small></div><button type="button" id="rmFile" aria-label="Remove file"><i class="ph ph-trash"></i></button></div>`
-            : '<label class="drop" id="drop" tabindex="0"><i class="ph ph-upload-simple"></i><b>Drop your CV here, or browse</b><small>PDF, DOC or DOCX, up to 5 MB</small><input type="file" id="f-file" accept=".pdf,.doc,.docx" class="sr-only"></label>'}
+            : '<label class="drop" id="drop"><i class="ph ph-upload-simple"></i><b>Drop your CV here, or browse</b><small>PDF, DOC or DOCX, up to 5 MB</small><input type="file" id="f-file" accept=".pdf,.doc,.docx" class="sr-only"></label>'}
           <span class="msg" id="fileMsg"><i class="ph ph-warning-circle"></i><span>Please attach your CV.</span></span></div>
         <div class="field" data-f="linkedin"><label for="f-li">LinkedIn profile <span class="opt-tag">(optional)</span></label><input class="inp" id="f-li" name="linkedin" type="url" inputmode="url" placeholder="linkedin.com/in/your-name" value="${esc(D().linkedin)}"><span class="msg"><i class="ph ph-warning-circle"></i>That does not look like a LinkedIn link.</span></div>
         <div class="field"><label for="f-pf">Portfolio, GitHub or sample lesson <span class="opt-tag">(optional)</span></label><input class="inp" id="f-pf" name="portfolio" type="url" inputmode="url" placeholder="https://" value="${esc(D().portfolio)}"></div>`,
@@ -182,25 +182,37 @@ export function initCareers(root: HTMLElement, overlays: HTMLElement, ctx: Peopl
     const { file, ...rest } = A
     ctx.store.set(draftKey(roleForApply.id), JSON.stringify({ ...rest, fileMeta: file ? { name: file.name, size: file.size } : null, idx }))
   }
+  let applyFocus: HTMLElement | null = null
+  apply.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !apply.classList.contains('open')) return
+    const focusables = [...apply.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    if (!focusables.length) return
+    const first = focusables[0], last = focusables[focusables.length - 1]
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+  }, { signal })
   function openApply(id: string) {
     roleForApply = id === 'general' ? { id: 'general', title: 'Talent pool', location: '', team: '' } : roles.find((r) => r.id === id) || null
     if (!roleForApply) return
+    applyFocus = drawer.classList.contains('open') ? lastFocus : (document.activeElement as HTMLElement | null)
     let d: (Partial<Draft> & { idx?: number; fileMeta?: unknown }) | null = null
     try { d = JSON.parse(ctx.store.get(draftKey(roleForApply.id)) || 'null') } catch { /* bad draft */ }
     A = Object.assign(blank(), d || {}); A.file = null
     idx = d && d.idx && d.idx < steps.length ? d.idx : 0
     if (d && d.fileMeta && idx > 3) idx = 3 // files cannot be restored from a draft, so return to the upload step
     $('#aRole').innerHTML = `Applying for <b>${esc(roleForApply.title)}</b>`
-    if (drawer.classList.contains('open')) { drawer.classList.remove('open'); scrim.classList.remove('open'); drawer.setAttribute('inert', '') }
+    if (drawer.classList.contains('open')) { drawer.classList.remove('open'); scrim.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); drawer.setAttribute('inert', '') }
+    apply.setAttribute('aria-hidden', 'false'); apply.removeAttribute('inert')
     apply.classList.add('open'); document.body.style.overflow = 'hidden'
     if (d && idx > 0) ctx.toast('Welcome back. We saved your progress.', 'ph-floppy-disk')
     draw()
+    later(() => $('#aClose').focus(), 60)
   }
   function closeApply() {
     if (A && !A.done) save()
-    apply.classList.remove('open'); document.body.style.overflow = ''
-    replaceUrl(location.pathname + location.search)
+    apply.classList.remove('open'); apply.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''
     document.title = pageTitle
+    applyFocus?.focus()
     if (A && !A.done && (A.name || A.email)) ctx.toast('Progress saved on this device', 'ph-floppy-disk')
   }
   $('#aClose').addEventListener('click', closeApply)

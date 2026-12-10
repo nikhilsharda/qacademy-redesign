@@ -5,7 +5,7 @@ import { Container, LinkButton } from '../components/ui'
 import { applyCoupon, CartError, checkout, completeStripe, lastOrder, removeCoupon, removeFromCart, useCart, type LastOrder } from '../lib/cart'
 import { useCatalog } from '../lib/catalog'
 import { STUDENT_LOGIN } from '../lib/lms'
-import { useMeta } from '../lib/meta'
+import { useMeta, useNoIndex } from '../lib/meta'
 import { track } from '../lib/analytics'
 import PhoneField from '../components/PhoneField'
 import { COUNTRIES } from '../data/countries'
@@ -13,17 +13,6 @@ import { emailError, fullPhone, phoneError, useFieldErrors } from '../lib/valida
 
 const field = 'mt-2 block w-full rounded-[10px] border border-line bg-bg px-3.5 py-3 text-[15px] text-ink placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25'
 const label = 'text-sm font-medium text-ink'
-
-/** Cart, coupon and payment pages are for the visitor only: keep them out of search. */
-function useNoIndex() {
-  useEffect(() => {
-    const tag = document.createElement('meta')
-    tag.name = 'robots'
-    tag.content = 'noindex'
-    document.head.appendChild(tag)
-    return () => tag.remove()
-  }, [])
-}
 
 const money = (n: number) => new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' }).format(n)
 const errText = (e: unknown) => (e instanceof CartError ? e.message : 'Something went wrong. Please try again.')
@@ -142,8 +131,8 @@ export default function Cart() {
                 <div className="flex justify-between"><dt className="text-ink-2">Subtotal</dt><dd className="tabular-nums">{money(cart.subtotal)}</dd></div>
                 {cart.discount > 0 && <div className="flex justify-between"><dt className="text-ink-2">Discount</dt><dd className="tabular-nums">-{money(cart.discount)}</dd></div>}
                 <div className="flex justify-between border-t border-line pt-3 text-lg font-semibold"><dt>Total (CAD)</dt><dd className="tabular-nums">{money(cart.total)}</dd></div>
-                <p className="text-sm text-muted">Any applicable tax is shown before you pay.</p>
               </dl>
+              <p className="mt-2 text-sm text-muted">Any applicable tax is shown before you pay.</p>
               <div className="mt-6 flex justify-end">
                 <LinkButton to="/checkout">
                   Proceed to checkout <ArrowRight size={16} weight="bold" />
@@ -183,8 +172,8 @@ export function CheckoutPage() {
               <div className="flex justify-between"><dt className="text-ink-2">Subtotal</dt><dd className="tabular-nums">{money(cart.subtotal)}</dd></div>
               {cart.discount > 0 && <div className="flex justify-between"><dt className="text-ink-2">Discount</dt><dd className="tabular-nums">-{money(cart.discount)}</dd></div>}
               <div className="flex justify-between border-t border-line pt-3 text-lg font-semibold"><dt>Total (CAD)</dt><dd className="tabular-nums">{money(cart.total)}</dd></div>
-              <p className="text-sm text-muted">Any applicable tax is shown before you pay.</p>
             </dl>
+            <p className="mt-2 text-sm text-muted">Any applicable tax is shown before you pay.</p>
             <Link to="/cart" className="mt-5 inline-flex min-h-11 items-center font-medium text-accent-text hover:underline">
               Back to cart
             </Link>

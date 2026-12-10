@@ -15,7 +15,8 @@ import { TrackCard } from '../components/TrackCard'
 import { useMeta } from '../lib/meta'
 import { FEATURED_INSTRUCTORS } from '../data/people'
 import { usePosts } from '../lib/blog'
-import { CiroCard, CIRO_GOLD, CIRO_NAVY, CourseCard, InstructorCard, PostCard, SubjectCard } from '../components/cards'
+import { CiroCard, CourseCard, InstructorCard, PostCard, SubjectCard } from '../components/cards'
+import { CIRO_GOLD, CIRO_NAVY } from '../components/cardTheme'
 import { CIRO_COURSES, CIRO_LABEL, CIRO_PROGRAMS } from '../data/ciro'
 
 
@@ -368,7 +369,7 @@ function Usps() {
 
 function Ciro() {
   const { COURSES } = useCatalog()
-  const featured = ['canadian-investment-and-securities-essentials', 'personal-financial-services', 'advanced-financial-planning-strategies'].map((slug) => CIRO_COURSES.find((c) => c.slug === slug)!)
+  const featured = ['canadian-investment-and-securities-essentials', 'personal-financial-services', 'advanced-financial-planning-strategies'].flatMap((slug) => CIRO_COURSES.find((c) => c.slug === slug) ?? [])
   return (
     <section id="ciro" className="relative isolate scroll-mt-36 overflow-hidden py-20 text-white sm:py-28" style={{ background: CIRO_NAVY }}>
       <div className="absolute inset-0 -z-10 opacity-[0.08] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:40px_40px]" />
@@ -410,14 +411,14 @@ function Instructors() {
       <Container>
         <SectionHeading
           title="Taught by people who have done the job."
-          intro={`Instructors and trainers across technology, data, design and business.`}
+          intro={`Instructors and trainers across design, Microsoft Office, business, marketing and animation.`}
           action={
             <LinkButton to="/instructors" variant="ghost">
               Meet all instructors <ArrowRight size={16} weight="bold" />
             </LinkButton>
           }
         />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {FEATURED_INSTRUCTORS.map((p, i) => (
             <li key={p.slug}>
               <Reveal delay={i * 0.05} className="h-full">

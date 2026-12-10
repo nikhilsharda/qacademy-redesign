@@ -57,8 +57,23 @@ function Layout() {
   }, [pathname, hash])
   // Page views after the page has set its title.
   useEffect(() => {
-    const t = setTimeout(trackPageView, 300)
-    return () => clearTimeout(t)
+    let done = false
+    const fire = () => {
+      if (done) return
+      done = true
+      obs?.disconnect()
+      clearTimeout(fallback)
+      trackPageView()
+    }
+    const titleEl = document.querySelector('title')
+    const obs = titleEl ? new MutationObserver(() => requestAnimationFrame(fire)) : null
+    obs?.observe(titleEl!, { childList: true, characterData: true, subtree: true })
+    const fallback = setTimeout(fire, 1500)
+    return () => {
+      done = true
+      obs?.disconnect()
+      clearTimeout(fallback)
+    }
   }, [pathname])
   return (
     <>

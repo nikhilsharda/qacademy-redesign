@@ -48,34 +48,6 @@ export const WHY = [
   { title: 'A dedicated support contact', body: 'One person to call about enrolment, invoices and scheduling.' },
 ]
 
-export const INSTRUCTORS = [
-  {
-    name: 'Catherine Hovestad',
-    focus: 'Computer applications and workforce re-entry',
-    bio: '18 years in adult education and technology training. Has trained teams at Vancouver Island Health Authority, Canada Revenue Agency and Sun Life Assurance Company of Canada.',
-  },
-  {
-    name: 'Ben J. Cote',
-    focus: 'Computer basics, Microsoft Office and Adobe Creative Suite',
-    bio: 'Ran a full-service computer business for more than two decades. Certified graphic designer who has taught Photoshop through the Edmonton School Board and Canadore College.',
-  },
-  {
-    name: 'Leslie Borerwe',
-    focus: 'Microsoft 365, customer service and sales management',
-    bio: 'Corporate trainer with over ten years in business and digital skills. PhD candidate in Innovation and Organizational Creativity.',
-  },
-  {
-    name: 'Shruti Shrivastava',
-    focus: 'Leadership, soft skills, animation and graphic design',
-    bio: 'Corporate trainer and facilitator with more than 20 years of experience. Award-winning animator whose short film “Kulhad” was made for a corporate project.',
-  },
-  {
-    name: 'Shantanu Tambat',
-    focus: 'AI, generative AI and sales',
-    bio: '20 years across media, technology and business skills. Teaches AI literacy, prompt engineering, sales and digital marketing.',
-  },
-]
-
 export const FORMATS = [
   { name: 'Self-paced', body: 'Online modules with instructor check-ins. Lowest cost per learner.' },
   { name: 'Live online', body: 'Scheduled live classes with an instructor, online from anywhere in Canada.' },

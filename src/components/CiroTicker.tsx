@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from '@phosphor-icons/react'
 import { CIRO_COURSES, CIRO_LABEL } from '../data/ciro'
 import { ciroPath, useCatalog } from '../lib/catalog'
-import { CIRO_GOLD, CIRO_NAVY } from './cards'
+import { CIRO_GOLD, CIRO_NAVY } from './cardTheme'
 
 /** Finance-track ticker pinned under the main navigation. */
 export default function CiroTicker() {

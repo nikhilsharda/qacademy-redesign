@@ -20,14 +20,14 @@ async function send(url: string, init: RequestInit) {
   } catch {
     throw new SubmitError('We could not reach our server. Check your connection and try again.')
   }
-  let body: { success?: boolean; status?: number | string; message?: string } = {}
+  let body: { success?: boolean; status?: number | string; message?: string }
   try {
     body = await res.json()
   } catch {
-    /* some endpoints return plain text */
+    throw new SubmitError('Something went wrong on our side. Please try again in a moment.')
   }
-  const ok = res.ok && body.success !== false && body.status !== 'error'
-  if (!ok) throw new SubmitError(body.message || 'Something went wrong on our side. Please try again in a moment.')
+  const ok = res.ok && !!body && typeof body === 'object' && body.success !== false && body.status !== 'error'
+  if (!ok) throw new SubmitError(body?.message || 'Something went wrong on our side. Please try again in a moment.')
   return body
 }
 

@@ -11,10 +11,20 @@ export function useReviews(): Reviews {
   const [data, setData] = useState<Reviews>({ ...(snapshot as Reviews), rating: null })
   useEffect(() => {
     if (import.meta.env.MODE === 'artifact') return
+    let mounted = true
     live ??= fetch('/api/reviews')
       .then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : null))
       .catch(() => null)
-    live.then((d) => d?.reviews?.length && setData(d))
+    live.then((d) => {
+      if (!d?.reviews?.length) {
+        live = null
+        return
+      }
+      if (mounted) setData(d)
+    })
+    return () => {
+      mounted = false
+    }
   }, [])
   return data
 }

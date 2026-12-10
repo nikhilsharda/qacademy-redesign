@@ -10,8 +10,8 @@ export const HIDDEN_REVIEWERS = ['Vaishnavi Dhakad', 'Thakur Surya']
 const hidden = new Set(HIDDEN_REVIEWERS.map((n) => n.toLowerCase()))
 
 const pick = (html, cls) => {
-  const m = html.match(new RegExp(`class="${cls}[^"]*"[^>]*>([\\s\\S]*?)</`))
-  return m ? tidy(m[1].replace(/<[^>]+>/g, ' ')) : ''
+  const m = html.match(new RegExp(`<([a-z0-9]+)\\b[^>]*class="[^"]*\\b${cls}\\b[^"]*"[^>]*>([\\s\\S]*?)<\\/\\1>`, 'i'))
+  return m ? tidy(m[2].replace(/<[^>]+>/g, ' ')) : ''
 }
 
 export function parseReviews(html) {
@@ -19,12 +19,15 @@ export function parseReviews(html) {
   const reviews = html
     .split(/class="ue-google-reviews__item[" ]/)
     .slice(1)
-    .map((it) => ({
-      name: pick(it, 'ue-google-reviews__item-author-name'),
-      when: pick(it, 'ue-google-reviews__item-time-ago'),
-      text: pick(it, 'ue-google-reviews__item-text-item'),
-      avatar: it.match(/ue-google-reviews__item-img[^>]*src="([^"]+)"/)?.[1] ?? null,
-    }))
+    .map((it) => {
+      const rawAvatar = it.match(/ue-google-reviews__item-img[^>]*src="([^"]+)"/)?.[1] ?? null
+      return {
+        name: pick(it, 'ue-google-reviews__item-author-name'),
+        when: pick(it, 'ue-google-reviews__item-time-ago'),
+        text: pick(it, 'ue-google-reviews__item-text-item'),
+        avatar: rawAvatar && /^https?:\/\//i.test(rawAvatar) ? rawAvatar : null,
+      }
+    })
     .filter((r) => r.name && r.text && !hidden.has(r.name.toLowerCase()))
   return { rating, reviews, source: 'Google' }
 }

@@ -22,6 +22,7 @@ export function getConsent(): Consent | null {
 }
 
 let loaded = false
+let consentGranted = getConsent() === 'granted'
 function load() {
   if (loaded || !PROD_HOSTS.includes(location.hostname)) return
   loaded = true
@@ -45,6 +46,7 @@ function load() {
 }
 
 export function setConsent(v: Consent) {
+  consentGranted = v === 'granted'
   try {
     localStorage.setItem(KEY, v)
   } catch {
@@ -58,10 +60,11 @@ export function setConsent(v: Consent) {
 
 /** Call once at start-up: loads tags for returning visitors who already accepted. */
 export function startAnalytics() {
-  if (getConsent() === 'granted') load()
+  if (consentGranted) load()
 }
 
 export function track(event: string, params: Record<string, unknown> = {}) {
+  if (!consentGranted) return
   const win = w()
   win.dataLayer = win.dataLayer || []
   win.dataLayer.push({ event, ...params })

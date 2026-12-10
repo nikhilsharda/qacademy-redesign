@@ -1,7 +1,7 @@
 // Ask Q: the site assistant's answer engine. Runs entirely in the browser: it matches the question
 // to a topic and searches the live course catalogue. Nothing is sent anywhere until the visitor
 // chooses to hand the conversation to an advisor.
-import { cad, coursePath, fromPrice, getCatalog, type Course } from './catalog'
+import { cad, fromPrice, getCatalog, type Course } from './catalog'
 import { CIRO_LABEL } from '../data/ciro'
 import { CONTACT } from '../data/site'
 
@@ -218,5 +218,3 @@ export function answer(question: string): Answer {
     followUps: [HANDOFF, 'Find a course for me'],
   }
 }
-
-export const courseLink = coursePath

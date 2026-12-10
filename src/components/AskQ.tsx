@@ -39,7 +39,15 @@ export default function AskQ() {
   const reduce = useReducedMotion()
   const scroller = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const panelRef = useRef<HTMLElement>(null)
+  const launcherRef = useRef<HTMLButtonElement>(null)
+  const askTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const { pathname } = useLocation()
+
+  useEffect(() => {
+    const ref = askTimer
+    return () => clearTimeout(ref.current)
+  }, [])
 
   // A one-time hint bubble a few seconds after the first page view.
   useEffect(() => {
@@ -68,12 +76,32 @@ export default function AskQ() {
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const prev = document.activeElement as HTMLElement | null
+    const launcher = launcherRef.current
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        return
+      }
+      if (e.key !== 'Tab' || !panelRef.current) return
+      const focusables = [...panelRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      if (!focusables.length) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
     window.addEventListener('keydown', onKey)
     const t = setTimeout(() => inputRef.current?.focus(), 250)
     return () => {
       window.removeEventListener('keydown', onKey)
       clearTimeout(t)
+      ;(prev ?? launcher)?.focus()
     }
   }, [open])
 
@@ -84,10 +112,11 @@ export default function AskQ() {
     setInput('')
     setTyping(true)
     const a = answer(q)
-    setTimeout(() => {
+    clearTimeout(askTimer.current)
+    askTimer.current = setTimeout(() => {
       setTyping(false)
       setMsgs((m) => [...m, { id: nextId++, from: 'q', text: a.text, a }])
-      if (a.handoff && handoff !== 'sent') setHandoff('form')
+      if (a.handoff) setHandoff((h) => (h !== 'sent' ? 'form' : h))
     }, reduce ? 0 : 550 + Math.min(a.text.length * 4, 700))
   }
 
@@ -156,6 +185,7 @@ export default function AskQ() {
           )}
         </AnimatePresence>
         <motion.button
+          ref={launcherRef}
           onClick={() => {
             setOpen((o) => !o)
             dismissNudge()
@@ -179,8 +209,10 @@ export default function AskQ() {
       <AnimatePresence>
         {open && (
           <motion.section
+            ref={panelRef}
             id="askq-panel"
             role="dialog"
+            aria-modal="true"
             aria-label="Ask Q, the Q Academy assistant"
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -289,7 +321,7 @@ export default function AskQ() {
 
               {typing && (
                 <Bubble from="q">
-                  <span className="flex h-5 items-center gap-1" aria-label="Q is typing">
+                  <span role="status" className="flex h-5 items-center gap-1" aria-label="Q is typing">
                     {[0, 1, 2].map((i) => (
                       <motion.span
                         key={i}
@@ -316,18 +348,29 @@ export default function AskQ() {
                   {[
                     ['name', 'Your name', 'name', 'text'],
                     ['email', 'Email', 'email', 'email'],
-                  ].map(([n, l, ac, t]) => (
-                    <label key={n} className="block">
-                      <span className="sr-only">{l}</span>
-                      <input name={n} type={t} autoComplete={ac} placeholder={l} className="block min-h-10 w-full rounded-lg border border-line bg-bg px-3 text-[14px] placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25" />
-                    </label>
-                  ))}
+                  ].map(([n, l, ac, t]) => {
+                    const hasErr = (n === 'name' && failure === 'Enter your name.') || (n === 'email' && !!failure && failure !== 'Enter your name.' && !phoneErr)
+                    return (
+                      <label key={n} className="block">
+                        <span className="sr-only">{l}</span>
+                        <input
+                          name={n}
+                          type={t}
+                          autoComplete={ac}
+                          placeholder={l}
+                          aria-invalid={hasErr}
+                          aria-describedby={hasErr ? 'askq-handoff-err' : undefined}
+                          className="block min-h-10 w-full rounded-lg border border-line bg-bg px-3 text-[14px] placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+                        />
+                      </label>
+                    )
+                  })}
                   <PhoneField compact id="askq-phone" label="Mobile number (optional)" iso={dialIso} onIso={setDialIso} value={phone} onValue={setPhone} onBlur={() => setPhoneErr(phone ? phoneError(phone, dialIso) : '')} error={phoneErr} />
                   <label className="block">
                     <span className="sr-only">Anything to add</span>
                     <textarea name="note" rows={2} placeholder="Anything to add? (optional)" className="block w-full rounded-lg border border-line bg-bg px-3 py-2 text-[14px] placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25" />
                   </label>
-                  {failure && <p role="alert" className="text-[13px] text-[#b42318] dark:text-[#ff8f86]">{failure}</p>}
+                  {failure && <p id="askq-handoff-err" role="alert" className="text-[13px] text-[#b42318] dark:text-[#ff8f86]">{failure}</p>}
                   <div className="flex items-center justify-between gap-3 pt-1">
                     <button type="button" onClick={() => setHandoff('off')} className="text-[13px] font-medium text-muted hover:text-ink">
                       Not now

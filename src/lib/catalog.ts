@@ -92,11 +92,16 @@ export function startLiveCatalog() {
   fetch('/api/catalog')
     .then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : null))
     .then((raw: Raw | null) => {
-      if (!raw?.courses?.length) return
+      if (!raw?.courses?.length) {
+        started = false
+        return
+      }
       state = build(raw, 'lms')
       listeners.forEach((l) => l())
     })
-    .catch(() => {})
+    .catch(() => {
+      started = false
+    })
 }
 
 export const useCatalog = () => useSyncExternalStore(subscribe, () => state)
@@ -114,7 +119,10 @@ export function loadCourseDetail(course: Pick<Course, 'lmsId' | 'slug'>) {
       if (result.id !== course.lmsId) throw new Error(`Course detail ID mismatch: expected ${course.lmsId}, received ${result.id}`)
       return result.content
     })
-    .catch(() => import('../data/generated/course-details.json').then((m) => (m.default as Record<string, CourseDetail>)[course.slug]))
+    .catch(() => {
+      details.delete(course.lmsId)
+      return import('../data/generated/course-details.json').then((m) => (m.default as Record<string, CourseDetail>)[course.slug])
+    })
   details.set(course.lmsId, request)
   return request
 }
@@ -149,7 +157,6 @@ export const ciroPath = (c: CiroCourse, courses = state.COURSES) => {
   const m = courseForCiro(c, courses)
   return m ? coursePath(m) : '/ciro'
 }
-export const priceOf = (name: string, courses = state.COURSES) => courses.find((c) => norm(c.name) === norm(name))?.price ?? null
 
 export const BODIES = ['CIRO', 'Microsoft', 'AWS', 'CompTIA', 'EC-Council', '(ISC)²'] as const
 /** Vendor exam wording: always and only "Prepares for". */

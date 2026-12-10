@@ -56,8 +56,8 @@ export default function ApplicationForm({ role, submitLabel = 'Send application'
     )
   }
 
-  const err = (k: keyof Errors) => (errors[k] ? <p id={`${k}-error`} className="mt-1.5 text-sm text-[#b42318] dark:text-[#ff8f86]">{errors[k]}</p> : null)
-  const aria = (k: keyof Errors) => ({ 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `${k}-error` : undefined })
+  const err = (k: keyof Errors) => (errors[k] ? <p id={`app-${k}-error`} className="mt-1.5 text-sm text-[#b42318] dark:text-[#ff8f86]">{errors[k]}</p> : null)
+  const aria = (k: keyof Errors) => ({ 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `app-${k}-error` : undefined })
 
   return (
     <form noValidate onSubmit={onSubmit} className="grid gap-5 rounded-2xl border border-line bg-surface p-6 sm:grid-cols-2 sm:p-8">
@@ -88,14 +88,14 @@ export default function ApplicationForm({ role, submitLabel = 'Send application'
       </div>
       <div className="sm:col-span-2">
         <span className={label}>Résumé</span>
-        <label htmlFor="app-resume" className="mt-2 flex cursor-pointer items-center gap-3 rounded-[10px] border border-dashed border-line bg-bg px-4 py-4 hover:border-accent">
+        <label htmlFor="app-resume" className="mt-2 flex cursor-pointer items-center gap-3 rounded-[10px] border border-dashed border-line bg-bg px-4 py-4 hover:border-accent focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
           <FileArrowUp size={24} className="shrink-0 text-accent-text" />
           <span className="min-w-0 text-[15px]">
             <span className="block truncate font-medium">{fileName || 'Choose a file'}</span>
             <span className="text-sm text-muted">PDF or Word, up to 5 MB</span>
           </span>
+          <input id="app-resume" name="resume" type="file" accept=".pdf,.doc,.docx" className="sr-only" onChange={(e) => setFileName(e.target.files?.[0]?.name ?? '')} {...aria('resume')} />
         </label>
-        <input id="app-resume" name="resume" type="file" accept=".pdf,.doc,.docx" className="sr-only" onChange={(e) => setFileName(e.target.files?.[0]?.name ?? '')} {...aria('resume')} />
         {err('resume')}
       </div>
       <div className="hidden" aria-hidden>

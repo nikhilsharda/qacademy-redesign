@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { cleanTitle, courseKey, curateCatalog, priceReview } from '../shared/curate.mjs'
-import { curateBlog } from '../shared/blog.mjs'
+import { curateBlog, fetchAllPosts } from '../shared/blog.mjs'
 import { CONTEXT, LMS_COURSES_URL, LMS_BLOG_HOST } from '../shared/context.mjs'
 import { LMS_REVIEWS_URL, parseReviews } from '../shared/reviews.mjs'
 
@@ -26,16 +26,21 @@ const get = async (url) => {
 
 const feed = offline ? rip('courses.json') : await get(LMS_COURSES_URL)
 const catalog = curateCatalog(feed, CONTEXT)
-const posts = offline ? rip('posts.json') : await get(`${LMS_BLOG_HOST}/wp-json/wp/v2/posts?per_page=100&_fields=id,slug,date,title,content,excerpt`)
+const posts = offline ? rip('posts.json') : await fetchAllPosts(LMS_BLOG_HOST, get)
 const blogIndex = offline ? rip('blog.json').blogs : (await get(`${LMS_BLOG_HOST}/wp-json/lmscourses/v2/view-blog`)).blogs
 const blog = curateBlog(posts, blogIndex, catalog.courses).map((p) => ({
   ...p,
   image: existsSync(join(ROOT, 'public/media/blog', `${p.slug}.jpg`)) ? `/media/blog/${p.slug}.jpg` : p.image,
 }))
 
-const reviews = offline
-  ? (existsSync(join(OUT, 'reviews.json')) ? JSON.parse(readFileSync(join(OUT, 'reviews.json'), 'utf8')) : { rating: null, reviews: [] })
-  : parseReviews(await (await fetch(LMS_REVIEWS_URL)).text())
+let reviews
+if (offline) {
+  reviews = existsSync(join(OUT, 'reviews.json')) ? JSON.parse(readFileSync(join(OUT, 'reviews.json'), 'utf8')) : { rating: null, reviews: [] }
+} else {
+  const r = await fetch(LMS_REVIEWS_URL, { headers: { 'User-Agent': 'q-academy-site-build' }, signal: AbortSignal.timeout(15000) })
+  if (!r.ok) throw new Error(`${r.status} ${LMS_REVIEWS_URL}`)
+  reviews = parseReviews(await r.text())
+}
 if (reviews.reviews.length) writeFileSync(join(OUT, 'reviews.json'), JSON.stringify(reviews))
 else console.warn('reviews: none found on the LMS page, keeping the existing snapshot')
 
@@ -69,7 +74,7 @@ const check = feed
 writeFileSync(join(ROOT, 'docs/lms-course-check.csv'), [q(['LMS ID', 'LMS title', 'LMS status', 'On the site', 'Site title', 'Page or reason']), ...check.map(q)].join('\n') + '\n')
 console.log(`LMS records ${feed.length}: shown ${check.filter((r) => r[3] === 'Yes').length}, merged ${check.filter((r) => r[3] === 'Merged').length}, hidden or unpublished ${check.filter((r) => r[3] === 'No').length}`)
 writeFileSync(join(OUT, 'course-details.json'), JSON.stringify(details))
-writeFileSync(join(OUT, 'blog-index.json'), JSON.stringify(blog.map(({ html, ...p }) => p)))
+writeFileSync(join(OUT, 'blog-index.json'), JSON.stringify(blog.map(({ html: _html, ...p }) => p)))
 writeFileSync(join(OUT, 'blog-bodies.json'), JSON.stringify(Object.fromEntries(blog.map((p) => [p.slug, p.html]))))
 
 const csv = [['Course', 'Hours', 'Price (CAD)', 'Price per hour', 'Check'], ...priceReview(catalog.courses)]
@@ -89,7 +94,8 @@ const urls = [
   ...catalog.courses.filter((c) => c.ciro || c.summary?.trim()).map((c) => `${SITE}/courses/${c.slug}`),
   ...blog.map((p) => `${SITE}/blog/${p.slug}`),
 ]
-writeFileSync(join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`)
+const escXml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+writeFileSync(join(ROOT, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${escXml(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`)
 writeFileSync(join(ROOT, 'public/sitemap_index.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${SITE}/sitemap.xml</loc><lastmod>${today}</lastmod></sitemap>\n</sitemapindex>\n`)
 
 // 301 map from qacademy.ca URL patterns to the new pages (vercel.json "redirects").

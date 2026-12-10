@@ -93,16 +93,6 @@
       "permanent": false
     },
     {
-      "source": "/courses/introduction-to-sales",
-      "destination": "/courses/subject/sales-marketing",
-      "permanent": false
-    },
-    {
-      "source": "/course/introduction-to-sales/:id*",
-      "destination": "/courses/subject/sales-marketing",
-      "permanent": false
-    },
-    {
       "source": "/courses/medical-terminology-1-1-or-customized-schedule",
       "destination": "/courses/subject/healthcare",
       "permanent": false
@@ -495,6 +485,11 @@
     {
       "source": "/course/intimidate-sales-skills/:id*",
       "destination": "/courses/intermediate-sales-skills",
+      "permanent": true
+    },
+    {
+      "source": "/course/introduction-to-sales/:id*",
+      "destination": "/courses/introduction-to-sales",
       "permanent": true
     },
     {

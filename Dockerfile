@@ -9,7 +9,13 @@ FROM node:24-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+ARG SITE_URL=https://qacademy.ca
+ARG PRERENDER_API=""
+ARG API_PROXY_URL=""
+ENV SITE_URL=${SITE_URL}
+ENV PRERENDER_API=${PRERENDER_API}
+ENV API_PROXY_URL=${API_PROXY_URL}
+RUN node scripts/nginx-conf.mjs && npm run build
 # Prerender every sitemap page to static HTML (as the Vercel build does), so crawlers and link
 # previews get real content. Uses Alpine's Chromium; if anything fails the build carries on and the
 # site runs as a single-page app.
@@ -23,8 +29,8 @@ COPY --from=builder /app/dist /usr/share/nginx/html
 # Old-URL redirects (an http-level map) and the site's routes: /api/* goes to the live LMS data
 # functions, prerendered pages are served when present, everything else falls back to the app.
 # Both files are generated from vercel.json by scripts/nginx-conf.mjs.
-COPY deploy/nginx/qacademy-redirects.conf /etc/nginx/conf.d/00-qacademy-redirects.conf
-COPY deploy/nginx/qacademy-server.conf /etc/nginx/qacademy-routes.conf
+COPY --from=builder /app/deploy/nginx/qacademy-redirects.conf /etc/nginx/conf.d/00-qacademy-redirects.conf
+COPY --from=builder /app/deploy/nginx/qacademy-server.conf /etc/nginx/qacademy-routes.conf
 RUN printf 'server {\n\
   listen 80;\n\
   server_name _;\n\

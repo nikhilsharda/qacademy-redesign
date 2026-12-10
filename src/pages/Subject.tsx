@@ -1,7 +1,8 @@
 import { Navigate, useParams } from 'react-router-dom'
 import { ArrowRight } from '@phosphor-icons/react'
 import { Breadcrumbs, Container, LinkButton, Reveal } from '../components/ui'
-import { CourseCard, SubjectCard, SUBJECT_ICONS, SUBJECT_TONES } from '../components/cards'
+import { CourseCard, SubjectCard } from '../components/cards'
+import { SUBJECT_ICONS, SUBJECT_TONES } from '../components/cardTheme'
 import { cad, fromPrice, recommended, useCatalog } from '../lib/catalog'
 import { useMeta } from '../lib/meta'
 

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowRight, Check, Clock, SealCheck, ChartBar, Laptop, UsersThree, CurrencyCircleDollar, Certificate, CalendarBlank, EnvelopeSimple, Briefcase, Target, LinkedinLogo, Medal } from '@phosphor-icons/react'
 import { Breadcrumbs, Container, LinkButton, Reveal } from '../components/ui'
-import { Cover, CourseCard, CIRO_GOLD, CIRO_NAVY } from '../components/cards'
+import { Cover, CourseCard } from '../components/cards'
+import { CIRO_GOLD, CIRO_NAVY } from '../components/cardTheme'
 import EnrolButton from '../components/EnrolButton'
 import CONTENT from '../data/course-content.json'
 import { EXAMS } from '../data/exams'
@@ -10,7 +11,7 @@ import { DELIVERY, bodyLabel, cad, ciroFor, courseForCiro, hoursLabel, loadCours
 import { CIRO_CE, CIRO_COURSE_IDS, CIRO_COURSES, CIRO_SHORT, ciroLabelFor, type CiroModule } from '../data/ciro'
 import { ONE_ON_ONE, SCHEDULE, nextIntake, weeksFor } from '../data/intakes'
 import { examFeeLink } from '../data/exams'
-import { useJsonLd, useMeta } from '../lib/meta'
+import { useJsonLd, useMeta, useNoIndex } from '../lib/meta'
 import { CONTACT } from '../data/site'
 import { trackOf } from '../data/tracks'
 import { track } from '../lib/analytics'
@@ -33,14 +34,7 @@ export default function Course() {
   useMeta(c ? c.name : 'Course', ciro?.summary ?? extra.summary ?? (c?.summary || undefined))
   // Courses the LMS has not described yet stay out of search until their content is added.
   const thin = !!c && !c.summary?.trim() && !ciro
-  useEffect(() => {
-    if (!thin) return
-    const tag = document.createElement('meta')
-    tag.name = 'robots'
-    tag.content = 'noindex'
-    document.head.appendChild(tag)
-    return () => tag.remove()
-  }, [thin])
+  useNoIndex(thin)
   useEffect(() => {
     if (c) track('view_item', { item_id: c.slug, item_name: c.name, price: c.price ?? undefined, currency: 'CAD' })
   }, [c?.slug])
@@ -48,7 +42,11 @@ export default function Course() {
   useEffect(() => {
     let live = true
     setDetail(null)
-    if (c) loadCourseDetail(c).then((d) => live && setDetail(d ?? null))
+    if (c) {
+      loadCourseDetail(c)
+        .then((d) => live && setDetail(d ?? null))
+        .catch(() => live && setDetail(null))
+    }
     return () => {
       live = false
     }
@@ -226,6 +224,11 @@ export default function Course() {
                 All {CIRO_SHORT} courses <ArrowRight size={15} weight="bold" />
               </Link>
             </div>
+            {CIRO_COURSE_IDS[ciro.slug] && (
+              <p className="mt-3 font-medium text-white/85">
+                CIRO course ID: {CIRO_COURSE_IDS[ciro.slug]} · CE {CIRO_CE.cycle} · {CIRO_CE.credits} PD credits
+              </p>
+            )}
             <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
               {(
                 [

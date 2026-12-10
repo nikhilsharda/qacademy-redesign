@@ -3,10 +3,12 @@
 //   - scripts/snapshot.mjs (writes the bundled fallback used when the API is unreachable)
 // Input is the raw LMS course feed (wp-json/lmscourses/v2/courses). Pure functions, no I/O.
 
+const safePoint = (cp) => (cp >= 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : '')
+
 const decode = (s = '') =>
   String(s)
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (_, n) => safePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => safePoint(parseInt(n, 16)))
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
@@ -93,7 +95,9 @@ function summaryOf(src) {
     if (out && out.length + p.length > 280) break
     out = `${out} ${p}`.trim()
   }
-  return out.length <= 300 ? out : `${out.slice(0, out.lastIndexOf(' ', 280))}...`
+  if (out.length <= 300) return out
+  const cut = out.lastIndexOf(' ', 280)
+  return `${out.slice(0, cut > 0 ? cut : 280)}...`
 }
 
 const RULES = [
@@ -174,8 +178,9 @@ export function curateCatalog(feed, ctx) {
     const collections = String(c.category_names || '').split(',').map((x) => x.trim()).filter(Boolean)
     const dur = c.course_duration || {}
     const hours = (Number(dur.hours) || 0) + Math.round(((Number(dur.minutes) || 0) / 60) * 10) / 10
-    let price = Number(c.sale_price || c.regular_price || c.price)
-    if (!Number.isFinite(price) || (c.sale_price === '' && c.regular_price === '' && c.price === '')) price = null
+    const rawPrice = [c.sale_price, c.regular_price, c.price].find((v) => v != null && String(v).trim() !== '')
+    let price = rawPrice === undefined ? null : Number(rawPrice)
+    if (price !== null && !Number.isFinite(price)) price = null
     if (c.course_price_type === 'free' || /\bfree\b/i.test(c.post_title)) price = 0
     const selfPaced = collections.includes('Self Paced') || /self[\s-]?paced/i.test(`${c.post_title} ${text(c.post_content).slice(0, 300)}`)
     const image = Array.isArray(c.images)
@@ -251,7 +256,7 @@ export function curateCatalog(feed, ctx) {
     })
     .filter((s) => s.count)
 
-  const index = courses.map(({ detail, _score, ...rest }) => rest)
+  const index = courses.map(({ detail: _detail, _score, ...rest }) => rest)
   const details = Object.fromEntries(courses.map((c) => [c.slug, c.detail]))
   return { subjects, courses: index, details, hidden, source: 'lms', builtAt: new Date().toISOString() }
 }

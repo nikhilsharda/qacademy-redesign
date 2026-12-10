@@ -17,9 +17,26 @@ export const CIRO_CE = {
     'Credits are subject to your sponsoring firm’s acceptance. Please confirm with your compliance team how this course applies to your CE requirements. CE credit cannot be claimed twice for the same course unless the course content has changed. On completion you receive a Q Academy certificate for your CE records; it is not a professional designation.',
 }
 
-// CIRO-ID course IDs from the accreditation letters (e.g. '26-1256P'). Compliance confirms each one
-// against its letter; until a course has an ID here, the ID line is left out.
-export const CIRO_COURSE_IDS: Record<string, string> = {}
+// CIRO-ID course IDs, from the CIRO Course ID List Ramkumar Venkatasamy sent on 9 Dec 2026
+// (Cycle 11, 2026–2027, PD category, 20 credits each). That list titles 26-0395P "Personal Financial
+// Services Advice"; the site keeps "Personal Financial Services" per the 9 Dec compliance review (C4).
+export const CIRO_COURSE_IDS: Record<string, string> = {
+  'personal-financial-services': '26-0395P',
+  'advanced-legal-estate-and-tax-advisory-aleta': '26-0840P',
+  'foundations-of-lending-retirement-and-insurance': '26-0844P',
+  'advanced-financial-planning-strategies': '26-0845P',
+  'canadian-investment-and-securities-essentials': '26-0869P',
+  'comprehensive-financial-planning-enhancement': '26-0870P',
+  'ethical-standards-in-insurance-practice': '26-0871P',
+  'mutual-fund-strategy-and-client-advisory-program': '26-0872P',
+  'professional-financial-planning-certification': '26-0874P',
+  'consumer-lending-and-mortgage-planning': '26-1059P',
+  'strategic-business-development-in-banking': '26-1107P',
+  'organizational-leadership-and-team-dynamics': '26-1108P',
+  'investment-and-portfolio-planning': '26-1110P',
+  'strategic-retirement-savings': '26-1111P',
+  'strategic-financial-planning-program': '26-1256P',
+}
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '')
 /** The CE wording, only for the accredited courses listed in CIRO_COURSES. */
@@ -498,7 +515,3 @@ export const CIRO_COURSES: CiroCourse[] = [
     audience: ['Professionals moving into investment advice'],
   },
 ]
-
-export const CIRO_NAMES = new Set(CIRO_COURSES.map((c) => c.name))
-export const ciroBySlug = (slug: string) => CIRO_COURSES.find((c) => c.slug === slug)
-export const CIRO_HOURS = CIRO_COURSES.reduce((n, c) => n + c.hours, 0)

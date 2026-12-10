@@ -6,7 +6,7 @@ import type { Course } from '../lib/catalog'
 import { addToCart, CartError, useCart } from '../lib/cart'
 
 /** True when the course can be bought online through the LMS cart. */
-export const buyable = (c: Course) => !!c.productId && !!c.price && c.price > 0
+const buyable = (c: Course) => !!c.productId && !!c.price && c.price > 0
 
 /**
  * Primary enrolment action. Paid courses with an LMS product go into the LMS cart and on to checkout;
@@ -55,7 +55,7 @@ export default function EnrolButton({ course, className = '', label }: { course:
         {added ? 'View cart' : (label ?? 'Add to cart')}
       </button>
       {error && (
-        <p role="alert" className="mt-2 text-sm text-[#b42318]">
+        <p role="alert" className="mt-2 text-sm text-[#b42318] dark:text-[#ff8f86]">
           {error}
         </p>
       )}

@@ -33,6 +33,18 @@ export default function EnquiryForm({
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
   const [failure, setFailure] = useState('')
   const [program, setProgram] = useState(defaultProgram)
+  const [prevDefaultProgram, setPrevDefaultProgram] = useState(defaultProgram)
+  if (prevDefaultProgram !== defaultProgram) {
+    setPrevDefaultProgram(defaultProgram)
+    setProgram(defaultProgram)
+  }
+  const initialMsg = course ? `I'm interested in: ${course}` : defaultMessage
+  const [message, setMessage] = useState(initialMsg)
+  const [prevInitialMsg, setPrevInitialMsg] = useState(initialMsg)
+  if (prevInitialMsg !== initialMsg) {
+    setPrevInitialMsg(initialMsg)
+    setMessage(initialMsg)
+  }
   const { CATALOG } = useCatalog()
   const groups: [string, string[]][] = [
     ['Finance and CIRO', ['Finance and CIRO courses', 'CIRO training for a firm or branch']],
@@ -90,11 +102,11 @@ export default function EnquiryForm({
 
   const err = (k: keyof Errors) =>
     errors[k] ? (
-      <p id={`${k}-error`} role="alert" className="mt-1.5 text-sm text-[#b42318] dark:text-[#ff8f86]">
+      <p id={`enq-${k}-error`} role="alert" className="mt-1.5 text-sm text-[#b42318] dark:text-[#ff8f86]">
         {errors[k]}
       </p>
     ) : null
-  const aria = (k: keyof Errors) => ({ 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `${k}-error` : undefined })
+  const aria = (k: keyof Errors) => ({ 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `enq-${k}-error` : undefined })
 
   return (
     <form noValidate onSubmit={onSubmit} className="grid gap-5 rounded-2xl border border-line bg-surface p-6 sm:grid-cols-2 sm:p-8">
@@ -175,7 +187,7 @@ export default function EnquiryForm({
         <label htmlFor="message" className={label}>
           {business ? 'Team size, roles and timeline' : 'What would you like to learn?'} <span className="font-normal text-muted">(optional)</span>
         </label>
-        <textarea id="message" name="message" rows={4} defaultValue={course ? `I'm interested in: ${course}` : defaultMessage} className={field} />
+        <textarea id="message" name="message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} className={field} />
       </div>
       <div className="hidden" aria-hidden>
         <label htmlFor="website">Website</label>

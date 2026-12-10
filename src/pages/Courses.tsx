@@ -98,7 +98,7 @@ export default function Courses() {
       if (sort === 'name') return a.name.localeCompare(b.name)
       return recommended(a, b)
     })
-  }, [COURSES, CATALOG, SUBJECT_NAME, q, subject, level, collection, length, ciro, sort, delivery, body])
+  }, [COURSES, CATALOG, SUBJECT_NAME, draft, q, subject, level, collection, length, ciro, sort, delivery, body])
 
   const filtering = Boolean(q || subject || level || collection || length || ciro || delivery || body)
 

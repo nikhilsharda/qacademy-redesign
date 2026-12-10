@@ -1,18 +1,11 @@
-import { useEffect } from 'react'
 import { ArrowRight } from '@phosphor-icons/react'
 import { Container, LinkButton } from '../components/ui'
-import { useMeta } from '../lib/meta'
+import { useMeta, useNoIndex } from '../lib/meta'
 
 export default function NotFound() {
   useMeta('Page not found')
   // Keep unknown URLs out of search results; the static 404.html is also served with a 404 status.
-  useEffect(() => {
-    const tag = document.createElement('meta')
-    tag.name = 'robots'
-    tag.content = 'noindex'
-    document.head.appendChild(tag)
-    return () => tag.remove()
-  }, [])
+  useNoIndex()
   return (
     <Container className="flex min-h-[70dvh] flex-col items-start justify-center pb-20 pt-48">
       <p className="text-sm font-semibold tabular-nums text-accent-text">404</p>

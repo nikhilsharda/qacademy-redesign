@@ -153,10 +153,13 @@ export default function Navbar() {
   useEffect(() => () => clearTimeout(timer.current), [])
   const ease = [0.22, 1, 0.36, 1] as const
 
-  useEffect(() => {
+  const routeKey = `${location.pathname}${location.hash}`
+  const [prevRoute, setPrevRoute] = useState(routeKey)
+  if (prevRoute !== routeKey) {
+    setPrevRoute(routeKey)
     setOpen(null)
     setMobile(false)
-  }, [location.pathname, location.hash])
+  }
 
   useEffect(() => {
     let active = true
@@ -179,16 +182,20 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    if (!open) return
-    const onDown = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && setOpen(null)
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null)
+    if (!open && !mobile) return
+    const closeAll = () => {
+      setOpen(null)
+      setMobile(false)
+    }
+    const onDown = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && closeAll()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeAll()
     document.addEventListener('mousedown', onDown)
     document.addEventListener('keydown', onKey)
     return () => {
       document.removeEventListener('mousedown', onDown)
       document.removeEventListener('keydown', onKey)
     }
-  }, [open])
+  }, [open, mobile])
 
   const { CATALOG } = useCatalog()
   const MENUS = useMemo(() => buildMenus(CATALOG), [CATALOG])
@@ -243,6 +250,7 @@ export default function Navbar() {
                       setOpen((c) => (c === item.label && pointer.current !== 'mouse' ? null : item.label))
                     }}
                     aria-expanded={open === item.label}
+                    aria-controls={`nav-menu-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                     className={`flex min-h-11 items-center gap-1 whitespace-nowrap rounded-full px-2.5 text-[15px] font-medium transition-colors ${
                       open === item.label ? 'bg-surface-2 text-ink' : 'text-ink-2 hover:bg-surface-2 hover:text-ink'
                     }`}
@@ -310,6 +318,7 @@ export default function Navbar() {
           <AnimatePresence initial={false}>
             {active && (
               <motion.div
+                id={`nav-menu-${open!.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                 key={open}
                 initial={reduce ? false : { height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
@@ -362,6 +371,7 @@ export default function Navbar() {
                         <button
                           onClick={() => setOpen((c) => (c === item.label ? null : item.label))}
                           aria-expanded={open === item.label}
+                    aria-controls={`nav-menu-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                           className="flex min-h-11 w-full items-center justify-between rounded-xl px-3 text-left text-base font-medium"
                         >
                           {item.label}

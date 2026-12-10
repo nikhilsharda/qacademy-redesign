@@ -6,7 +6,7 @@ import { FEATURED_INSTRUCTORS, INSTRUCTORS } from '../data/people'
 import { useMeta } from '../lib/meta'
 
 export default function Instructors() {
-  useMeta('Our Instructors', 'Meet the Q Academy instructors: practitioners in technology, data, business, design and adult education.')
+  useMeta('Our Instructors', 'Meet the Q Academy instructors: practitioners in design, Microsoft Office, business, marketing and animation.')
   const [q, setQ] = useState('')
   const match = (p: (typeof INSTRUCTORS)[number]) => !q || `${p.name} ${p.focus} ${p.credential}`.toLowerCase().includes(q.toLowerCase())
   const others = INSTRUCTORS.filter((p) => !FEATURED_INSTRUCTORS.includes(p))
@@ -18,7 +18,7 @@ export default function Instructors() {
       <PageHeader
         eyebrow="Our instructors"
         title="Taught by people who have done the work"
-        intro={`Instructors and trainers across technology, data, design, business and adult education.`}
+        intro={`Instructors and trainers across design, Microsoft Office, business, marketing and animation.`}
       />
 
       <section className="py-16 sm:py-20">
@@ -26,7 +26,7 @@ export default function Instructors() {
           <Reveal>
             <h2 className="text-2xl font-semibold tracking-tight">Master instructors</h2>
           </Reveal>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {FEATURED_INSTRUCTORS.map((p, i) => (
               <li key={p.slug}>
                 <Reveal delay={i * 0.04} className="h-full">
@@ -38,6 +38,7 @@ export default function Instructors() {
         </Container>
       </section>
 
+      {others.length > 0 && (
       <section className="border-t border-line bg-surface py-16 sm:py-20">
         <Container>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -71,6 +72,7 @@ export default function Instructors() {
           {rest.length === 0 && <p className="mt-8 text-ink-2">No instructors match that search.</p>}
         </Container>
       </section>
+      )}
 
       <section className="py-16">
         <Container className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-accent-soft p-8 sm:flex-row sm:items-center sm:p-10">

@@ -6,11 +6,11 @@ export type Instructor = { slug: string; name: string; credential: string; focus
 const P = (f: string) => `/media/instructor/${f}.jpg`
 
 const ALL_INSTRUCTORS: Instructor[] = [
-  { slug: 'ben-j-cote', name: 'Ben J. Cote', credential: 'Certified Graphic Designer', focus: 'Adobe Creative Cloud, computer fundamentals, Microsoft Office, sales, marketing and customer service', years: '30+', photo: P('Ben_J_Cote'), bio: 'Ran a full-service computer business for more than two decades. Has taught Photoshop through the Edmonton School Board adult education program and Canadore College.' },
-  { slug: 'leslie-borerwe', name: 'Leslie Borerwe', credential: 'PhD, Innovation and Organizational Creativity', focus: 'Business and digital skills, soft skills, computer fundamentals, Microsoft Office, sales and customer service', years: '10+', photo: P('Leslie_Borerwe'), bio: 'Corporate trainer delivering Microsoft 365, customer service, time management, communication, negotiation and sales management.' },
-  { slug: 'catherine-hovestad', name: 'Catherine Hovestad', credential: 'Adult Education Specialist', focus: 'Computer basics and fundamentals, Microsoft Office', years: '18+', photo: P('Catherine_Hovestad'), bio: 'Tailors training to each learner and supports workforce re-entry. Has trained teams at Vancouver Island Health Authority, Canada Revenue Agency and Sun Life.' },
-  { slug: 'shruti-shrivastava', name: 'Shruti Shrivastava', credential: 'PGDBM', focus: 'Animation, soft skills, computer fundamentals, marketing, customer care and block-based coding', years: '17+', photo: P('shruti'), bio: 'Corporate trainer and facilitator. Her animated short film “Kulhad” won an award for a corporate project.' },
-  { slug: 'shantanu-tambat', name: 'Shantanu Tambat', credential: 'B.Com, Diploma in Animation and VFX', focus: 'Digital marketing, animation, graphics and VFX', years: '17+', photo: P('tutor4'), bio: 'Industry expert across media, technology and business skills. Teaches AI literacy, prompt engineering, sales and digital marketing.' },
+  { slug: 'ben-j-cote', name: 'Ben J. Cote', credential: 'Certified Graphic Designer', focus: 'Graphic design, Adobe and Microsoft Office', years: '30+', photo: P('Ben_J_Cote'), bio: 'Ran a full-service computer business for more than two decades. Has taught Photoshop through the Edmonton School Board adult education program and Canadore College.' },
+  { slug: 'leslie-borerwe', name: 'Leslie Borerwe', credential: 'PhD', focus: 'Business and soft skills', years: '10+', photo: P('Leslie_Borerwe'), bio: 'Corporate trainer delivering Microsoft 365, customer service, time management, communication, negotiation and sales management.' },
+  { slug: 'catherine-hovestad', name: 'Catherine Hovestad', credential: 'Adult Education Specialist', focus: 'Computer basics and Microsoft Office', years: '18+', photo: P('Catherine_Hovestad'), bio: 'Tailors training to each learner and supports workforce re-entry. Has trained teams at Vancouver Island Health Authority, Canada Revenue Agency and Sun Life.' },
+  { slug: 'shruti-shrivastava', name: 'Shruti Shrivastava', credential: 'PGDBM', focus: 'Animation and marketing', years: '17+', photo: P('Shruti_Shrivastava'), bio: 'Corporate trainer and facilitator. Her animated short film “Kulhad” won an award for a corporate project.' },
+  { slug: 'shantanu-tambat', name: 'Shantanu Tambat', credential: 'B.Com, Diploma in Animation and VFX', focus: 'Digital marketing and animation', years: '17+', photo: P('Shantanu_Tambat'), bio: 'Industry expert across media, technology and business skills. Teaches AI literacy, prompt engineering, sales and digital marketing.' },
   { slug: 'gaurav-hajela', name: 'Dr. Gaurav Hajela', credential: 'PhD, Computer Science', focus: 'Data analytics, machine learning, big data and high-performance computing', years: '8+', photo: P('tutor2') },
   { slug: 'amit-kumar-singh', name: 'Amit Kumar Singh', credential: 'M.Tech', focus: 'Cyber security and ethical hacking', years: '9+' },
   { slug: 'ivaturi-sai-vighnesh', name: 'Ivaturi Sai Vighnesh', credential: 'B.Tech', focus: 'Data science', years: '4+', photo: P('vighnesh') },
@@ -60,17 +60,15 @@ const ALL_INSTRUCTORS: Instructor[] = [
   { slug: 'basishta-chatterjee', name: 'Basishta Chatterjee', credential: 'PhD', focus: 'Managerial economics', years: '18+' },
 ]
 
-// Only people with a signed agreement and written consent on file are shown (change list items 26-28,
-// Appendix G). Consent recorded: Mukesh Kumar, Amit Jain, Raunak Ansari, Meher (no profile yet),
-// Dev Vishwakarma, Sahil Nagpal, Anand Srivastava, Ritesh Mukherjee and Basishta Chatterjee.
-// Add a slug here only when HR confirms the agreement and consent; remove it within 10 business days of exit.
-const CONSENT_ON_FILE = ['mukesh-kumar', 'amit-jain', 'raunak-ansari', 'dev-prakash-vishwakarma', 'sahil-nagpal', 'anand-shrivastava', 'ritesh-mukherjee', 'basishta-chatterjee']
-export const INSTRUCTORS = ALL_INSTRUCTORS.filter((i) => CONSENT_ON_FILE.includes(i.slug))
+// Instructors shown on the site: the five Nikhil Sharda confirmed on 11 Dec 2026, replacing the earlier list.
+// Change list items 26-28 / Appendix G: show only people with a signed agreement and written consent on file,
+// and remove anyone within 10 business days of exit.
+const SHOWN = ['ben-j-cote', 'leslie-borerwe', 'catherine-hovestad', 'shruti-shrivastava', 'shantanu-tambat']
+export const INSTRUCTORS = SHOWN.flatMap((s) => ALL_INSTRUCTORS.find((i) => i.slug === s) ?? [])
 
-// Master Instructors, shown with photos (agreed with Tejal, 30 November): from the Appendix G shortlist,
-// only those with consent on file. Add more as consent and contracts arrive (target 10 to 15).
-const FEATURED = ['mukesh-kumar', 'ritesh-mukherjee', 'raunak-ansari', 'dev-prakash-vishwakarma']
-export const FEATURED_INSTRUCTORS = FEATURED.flatMap((s) => INSTRUCTORS.find((i) => i.slug === s) ?? [])
+// All five are Master Instructors with photo cards. Photos are cut out and placed on one shared background
+// (public/media/instructor/*.jpg, 800x600, eye line at 42%).
+export const FEATURED_INSTRUCTORS = INSTRUCTORS
 
 // ---------- careers (qacademy.ca/careers) ----------
 export type Role = { slug: string; title: string; summary: string; team: string; location: string; mode: string }

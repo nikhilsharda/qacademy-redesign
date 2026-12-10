@@ -3,7 +3,7 @@
 import sanitizeHtml from 'sanitize-html'
 import { courseKey, tidy } from './curate.mjs'
 
-const OLD = /qacademy\.tech|wpenginepowered\.com|learn\.qacademy|qrangers\.com/i
+const OLD = /^https?:\/\/(?:[^/]+\.)?(?:qacademy\.tech|wpenginepowered\.com|learn\.qacademy|qrangers\.com)(?=\/|$)/i
 
 export function linkMapper(blogSlugs, courses) {
   const byKey = new Map(courses.map((c) => [courseKey(c.name), c.slug]))
@@ -20,7 +20,7 @@ export function linkMapper(blogSlugs, courses) {
       if (path.includes('blog')) return '/blog'
       return path ? '/courses' : '/'
     }
-    return href.startsWith('http') ? href : ''
+    return /^https?:/i.test(href) ? href : ''
   }
 }
 
@@ -35,7 +35,7 @@ export function cleanArticle(html, mapLink) {
       a: (tag, attribs) => {
         const href = mapLink(attribs.href)
         if (!href) return { tagName: 'span', attribs: {} }
-        return { tagName: 'a', attribs: href.startsWith('http') ? { href, target: '_blank', rel: 'noopener' } : { href } }
+        return { tagName: 'a', attribs: /^https?:/i.test(href) ? { href, target: '_blank', rel: 'noopener' } : { href } }
       },
     },
     exclusiveFilter: (frame) => ['p', 'li', 'h2', 'h3', 'h4', 'strong', 'em', 'span'].includes(frame.tag) && !frame.text.trim(),
@@ -45,7 +45,19 @@ export function cleanArticle(html, mapLink) {
     .trim()
 }
 
-const plain = (s = '') => tidy(String(s).replace(/<[^>]+>/g, ' '))
+const plain = (s = '') => tidy(sanitizeHtml(String(s), { allowedTags: [], allowedAttributes: {} }))
+
+/** Fetch all published WordPress posts across pages (100 per page). */
+export async function fetchAllPosts(host, getJson) {
+  const all = []
+  for (let page = 1; page <= 20; page++) {
+    const batch = await getJson(`${host}/wp-json/wp/v2/posts?per_page=100&page=${page}&_fields=id,slug,date,title,content,excerpt`)
+    if (!Array.isArray(batch) || !batch.length) break
+    all.push(...batch)
+    if (batch.length < 100) break
+  }
+  return all
+}
 
 /** posts: WordPress wp/v2/posts items; index: lmscourses/v2/view-blog items (for cover images). */
 export function curateBlog(posts, index, courses) {

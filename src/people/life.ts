@@ -106,12 +106,27 @@ export function initLife(root: HTMLElement, ctx: PeopleCtx) {
       ['16:30', 'One useful insight', 'One finding the VP did not ask for, written up with a clear recommendation.'] ] },
   }
   const tabs = $('dayTabs'), tl = $('timeline')
+  tl.setAttribute('role', 'tabpanel')
   Object.entries(days).forEach(([k, d]) => {
     const b = document.createElement('button')
     b.className = 'pill'; b.setAttribute('role', 'tab'); b.dataset.k = k
     b.innerHTML = `<i class="ph ${d.icon}"></i><span></span>`; b.querySelector('span')!.textContent = d.label
     b.addEventListener('click', () => setDay(k))
     tabs.appendChild(b)
+  })
+  tabs.addEventListener('keydown', (e) => {
+    const btns = [...tabs.children] as HTMLButtonElement[]
+    const i = btns.indexOf(document.activeElement as HTMLButtonElement)
+    if (i < 0) return
+    let next = -1
+    if (e.key === 'ArrowRight') next = (i + 1) % btns.length
+    else if (e.key === 'ArrowLeft') next = (i - 1 + btns.length) % btns.length
+    else if (e.key === 'Home') next = 0
+    else if (e.key === 'End') next = btns.length - 1
+    if (next < 0) return
+    e.preventDefault()
+    btns[next].focus()
+    if (btns[next].dataset.k) setDay(btns[next].dataset.k!)
   })
   let dayCur: string | null = null
   function paintDay(k: string) {
@@ -125,7 +140,11 @@ export function initLife(root: HTMLElement, ctx: PeopleCtx) {
   }
   function setDay(k: string) {
     if (k === dayCur) return
-    ;[...tabs.children].forEach((b) => b.setAttribute('aria-selected', String((b as HTMLElement).dataset.k === k)))
+    ;[...tabs.children].forEach((b) => {
+      const active = (b as HTMLElement).dataset.k === k
+      b.setAttribute('aria-selected', String(active))
+      ;(b as HTMLElement).tabIndex = active ? 0 : -1
+    })
     if (!dayCur || reduce) { paintDay(k); dayCur = k; return }
     tl.classList.add('swap')
     later(() => { paintDay(k); tl.classList.add('swap'); requestAnimationFrame(() => requestAnimationFrame(() => tl.classList.remove('swap'))) }, 200)

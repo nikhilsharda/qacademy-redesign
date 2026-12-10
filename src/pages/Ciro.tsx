@@ -2,8 +2,9 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Certificate, ClipboardText, Buildings, SealCheck, MagnifyingGlass, Plus, Minus, ArrowDown } from '@phosphor-icons/react'
 import { Container, Reveal, SectionHeading } from '../components/ui'
-import { CiroCard, CIRO_GOLD, CIRO_NAVY } from '../components/cards'
-import { CIRO_CE, CIRO_COURSES, CIRO_LABEL, CIRO_PROGRAMS, type CiroProgram } from '../data/ciro'
+import { CiroCard } from '../components/cards'
+import { CIRO_GOLD, CIRO_NAVY } from '../components/cardTheme'
+import { CIRO_CE, CIRO_COURSE_IDS, CIRO_COURSES, CIRO_LABEL, CIRO_PROGRAMS, type CiroProgram } from '../data/ciro'
 import { cad, courseForCiro, coursePath, useCatalog } from '../lib/catalog'
 import { useMeta } from '../lib/meta'
 
@@ -166,6 +167,7 @@ export default function Ciro() {
                   <th scope="col" className="px-5 py-3 font-medium">Track</th>
                   <th scope="col" className="px-5 py-3 font-medium">Level</th>
                   <th scope="col" className="px-5 py-3 text-right font-medium">Hours</th>
+                  <th scope="col" className="px-5 py-3 font-medium">CIRO course ID</th>
                   <th scope="col" className="px-5 py-3 text-right font-medium">PD credits</th>
                   <th scope="col" className="px-5 py-3 text-right font-medium">Price</th>
                 </tr>
@@ -181,6 +183,7 @@ export default function Ciro() {
                     <td className="px-5 py-3.5 text-ink-2">{c.program}</td>
                     <td className="px-5 py-3.5 text-ink-2">{course?.level ?? 'All levels'}</td>
                     <td className="px-5 py-3.5 text-right tabular-nums">{c.hours}</td>
+                    <td className="px-5 py-3.5 whitespace-nowrap tabular-nums text-ink-2">{CIRO_COURSE_IDS[c.slug] ?? 'Pending'}</td>
                     <td className="px-5 py-3.5 text-right tabular-nums">{c.ceCredits.toFixed(2)}</td>
                     <td className="px-5 py-3.5 text-right font-medium tabular-nums">{cad(course?.price ?? null)}</td>
                   </tr>
@@ -199,14 +202,13 @@ export default function Ciro() {
         <Container>
           <SectionHeading eyebrow="Featured" title="Start with the core courses." />
           <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {['canadian-investment-and-securities-essentials', 'personal-financial-services', 'advanced-financial-planning-strategies'].map((slug) => {
-              const c = CIRO_COURSES.find((x) => x.slug === slug)!
-              return (
-                <li key={slug}>
+            {['canadian-investment-and-securities-essentials', 'personal-financial-services', 'advanced-financial-planning-strategies']
+              .flatMap((slug) => CIRO_COURSES.find((x) => x.slug === slug) ?? [])
+              .map((c) => (
+                <li key={c.slug}>
                   <CiroCard c={c} course={courseForCiro(c, COURSES)} />
                 </li>
-              )
-            })}
+              ))}
           </ul>
         </Container>
       </section>

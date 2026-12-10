@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getConsent, setConsent } from '../lib/analytics'
 
 /** Cookie notice: analytics tags load only after "Accept". The choice is remembered in this browser. */
 export default function ConsentBanner() {
-  const [show, setShow] = useState(false)
-  useEffect(() => setShow(getConsent() === null), [])
+  const [show, setShow] = useState(() => getConsent() === null)
   if (!show) return null
   const choose = (v: 'granted' | 'denied') => {
     setConsent(v)
@@ -16,7 +15,7 @@ export default function ConsentBanner() {
       role="region"
       aria-label="Cookie notice"
       data-noprerender
-      className="soft-shadow fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-line bg-surface p-4 sm:left-4 sm:right-auto sm:max-w-md sm:p-5"
+      className="soft-shadow fixed inset-x-3 bottom-20 z-50 rounded-2xl border border-line bg-surface p-4 sm:inset-x-auto sm:bottom-3 sm:left-4 sm:max-w-md sm:p-5"
     >
       <p className="text-[15px] leading-relaxed text-ink-2">
         We use analytics cookies to understand how visitors use this site and improve it. See our{' '}

@@ -62,7 +62,7 @@ qacademy-redesign.vercel.app and branch `feedback-dec-06` (pull request into `st
 | C6 | Terms | Proposed | Legal name, three clauses softened. For legal review. |
 | C7 | Instructor lists | Done | Home and About show the same four Master Instructors (since 6 Dec). |
 | C8 | CIRO prices | Open (Nalin) | LMS prices: SFP $450 (50 h), PFS $650, PFP $750, AFPS $875. Change in the LMS. |
-| A1 | CIRO course IDs | Waiting on Compliance | Slot ready in CIRO_COURSE_IDS (src/data/ciro.ts). |
+| A1 | CIRO course IDs | Done | All 15 IDs from Ramkumar's CIRO Course ID List (9 Dec), shown on each course page and in the CIRO page table. His list titles 26-0395P "Personal Financial Services Advice"; the site keeps "Personal Financial Services" (C4) until Compliance confirms. |
 | A2 | FAQ answers | Waiting on Compliance | Current answers stay until Compliance text arrives. |
 | A3 | Privacy policy | Proposed | Privacy Officer (name needed), retention periods, storage outside Canada, Ask Q, marketing consent. For legal review. |
 | A4 | Terms sections | Proposed | Payment, Certificates, Complaints and disputes added. For legal review. |

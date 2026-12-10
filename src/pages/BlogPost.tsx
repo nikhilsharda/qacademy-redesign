@@ -10,13 +10,16 @@ export default function BlogPost() {
   const { slug = '' } = useParams()
   const POSTS = usePosts()
   const p = POSTS.find((x) => x.slug === slug)
-  const [body, setBody] = useState<string | null>(null)
+  const [loaded, setLoaded] = useState<{ slug: string; html: string } | null>(null)
+  const body = p && loaded?.slug === p.slug ? loaded.html : null
   useMeta(p ? p.title : 'Blog', p?.excerpt)
 
   useEffect(() => {
+    if (!p) return
     let live = true
-    setBody(null)
-    if (p) loadPostBody(p.slug).then((b) => live && setBody(b ?? ''))
+    loadPostBody(p.slug)
+      .then((b) => live && setLoaded({ slug: p.slug, html: b ?? '' }))
+      .catch(() => live && setLoaded({ slug: p.slug, html: '' }))
     return () => {
       live = false
     }

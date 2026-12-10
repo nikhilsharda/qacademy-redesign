@@ -5,12 +5,13 @@
 // chromium). Where none exists it skips with a warning and the site still works as a single-page app.
 import { createServer } from 'node:http'
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs'
-import { dirname, extname, join } from 'node:path'
+import { dirname, extname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const DIST = join(ROOT, 'dist')
-const ORIGIN = 'https://qacademy.ca'
+const DIST = resolve(ROOT, 'dist')
+const DIST_ROOT = DIST + sep
+const ORIGIN = process.env.SITE_URL || 'https://qacademy.ca'
 
 let chromium
 try {
@@ -27,10 +28,20 @@ const TYPES = { '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg
 // Static server over dist that answers every unknown path with the untouched app shell.
 // API calls go to the deployed functions so pages are rendered with live LMS data; if that fails
 // the app falls back to its bundled snapshot.
-const API = process.env.PRERENDER_API ?? 'https://qacademy-redesign.vercel.app'
+const API = process.env.PRERENDER_API || ORIGIN
 const server = createServer(async (req, res) => {
-  const path = decodeURIComponent(new URL(req.url, 'http://x').pathname)
-  const file = join(DIST, path)
+  let path
+  try {
+    path = decodeURIComponent(new URL(req.url, 'http://x').pathname)
+  } catch {
+    res.writeHead(400).end('Bad request')
+    return
+  }
+  const file = resolve(DIST, path.replace(/^\/+/, ''))
+  if (file !== DIST && !file.startsWith(DIST_ROOT)) {
+    res.writeHead(403).end('Forbidden')
+    return
+  }
   if (path.startsWith('/api/')) {
     try {
       const r = await fetch(API + req.url, { signal: AbortSignal.timeout(20000) })
@@ -50,8 +61,8 @@ const server = createServer(async (req, res) => {
   }
   res.writeHead(200, { 'content-type': 'text/html' }).end(shell)
 })
-await new Promise((r) => server.listen(0, r))
-const base = `http://localhost:${server.address().port}`
+await new Promise((r) => server.listen(0, '127.0.0.1', r))
+const base = `http://127.0.0.1:${server.address().port}`
 
 const routes = [...readFileSync(join(ROOT, 'public/sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(ORIGIN, '') || '/')
 routes.push('/__not-found__')

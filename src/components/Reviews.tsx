@@ -9,7 +9,7 @@ export default function Reviews() {
   const { rating, count, asOf } = GOOGLE_RATING
   if (!reviews.length) return null
   return (
-    <section className="border-t border-line bg-surface py-24 sm:py-28" aria-labelledby="reviews-h">
+    <section className="border-t border-line bg-surface py-24 sm:py-28" aria-label="Learner reviews">
       <Container>
         <SectionHeading
           eyebrow="Learner reviews"
@@ -28,7 +28,6 @@ export default function Reviews() {
             </p>
           }
         />
-        <h2 id="reviews-h" className="sr-only">Learner reviews</h2>
         <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {reviews.slice(0, 6).map((r) => (
             <li key={r.name + r.when} className="flex flex-col rounded-2xl border border-line bg-bg p-6">

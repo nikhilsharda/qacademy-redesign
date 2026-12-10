@@ -108,7 +108,7 @@
 "4806","Introduction to Principals of Programming","publish","Yes","Introduction to Principles of Programming","/courses/introduction-to-principles-of-programming"
 "6055","Introduction to QuickBooks","publish","Yes","Introduction to QuickBooks","/courses/introduction-to-quickbooks"
 "6100","Introduction to Sage","publish","Yes","Introduction to Sage","/courses/introduction-to-sage"
-"6478","Introduction to Sales","publish","No","Introduction to Sales","BC PTIB threshold: 40+ hours and $4,000+, hidden until Compliance confirms (item 11)"
+"6478","Introduction to Sales","publish","Yes","Introduction to Sales","/courses/introduction-to-sales"
 "10277","Investment and Portfolio planning","publish","Yes","Investment and Portfolio planning","/courses/investment-and-portfolio-planning"
 "830","Java Full Stack Program","publish","No","Java Full Stack Program","BC PTIB threshold: 40+ hours and $4,000+, hidden until Compliance confirms (item 11)"
 "1770","Learn AWS Database and Migration","publish","Merged","Learn AWS Database and Migration","Same course as another LMS record, shown once at /courses/learn-aws-database-and-migration"

@@ -7,6 +7,8 @@ import { CIRO_LABEL } from '../data/ciro'
 import { TRACKS } from '../data/tracks'
 import { STUDENT_LOGIN } from '../lib/lms'
 
+const YEAR = new Date().getFullYear()
+
 const cols = [
   {
     heading: 'Q Academy',
@@ -112,7 +114,7 @@ export default function Footer() {
         </div>
       </Container>
       <Container className="flex flex-col gap-2 border-t border-line py-6 text-sm text-muted sm:flex-row sm:justify-between">
-        <p>© {new Date().getFullYear()} Q Academy Ltd. All rights reserved.</p>
+        <p>© {YEAR} Q Academy Ltd. All rights reserved.</p>
         <p>Prices in Canadian dollars, before tax.</p>
       </Container>
       <Container className="pb-8 text-xs leading-relaxed text-muted">
