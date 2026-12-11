@@ -9,8 +9,8 @@ import CONTENT from '../data/course-content.json'
 import { EXAMS } from '../data/exams'
 import { DELIVERY, bodyLabel, cad, ciroFor, courseForCiro, hoursLabel, loadCourseDetail, useCatalog, type CourseDetail } from '../lib/catalog'
 import { CIRO_CE, CIRO_COURSE_IDS, CIRO_COURSES, CIRO_SHORT, ciroLabelFor, type CiroModule } from '../data/ciro'
-import { ONE_ON_ONE, SCHEDULE, nextIntake, weeksFor } from '../data/intakes'
-import { examFeeLink } from '../data/exams'
+import { ONE_ON_ONE, SCHEDULE, SCHEDULE_SHORT, nextIntake, upcomingIntakes } from '../data/intakes'
+import { examBookWith, examCertSeparate, examCode, examFeeLink, examFeeSeparate, examPrepares, examStatement } from '../data/exams'
 import { useJsonLd, useMeta, useNoIndex } from '../lib/meta'
 import { CONTACT } from '../data/site'
 import { trackOf } from '../data/tracks'
@@ -69,7 +69,7 @@ export default function Course() {
             ? 'A laptop or desktop with a reliable internet connection is recommended. You can review course material on a phone or tablet.'
             : 'A laptop or desktop with a webcam and a reliable internet connection. Phones are not suitable for live classes.',
         },
-        { q: 'Do I get a certificate?', a: 'Yes. Learners who complete the course receive a Q Academy certificate of completion showing the course name and hours. It is not a vendor certification or a professional designation.' + (letter ? ` This course carries 20.00 CIRO CE Professional Development credits for ${CIRO_CE.cycle}. ${CIRO_CE.disclaimer}` : '') },
+        { q: 'Do I get a certificate?', a: 'Yes. Learners who complete the course receive a Q Academy certificate of completion showing the course name and hours. It is not a vendor certification or a professional designation.' + (EXAMS[c.slug] ? ` ${examStatement(EXAMS[c.slug])}` : '') + (letter ? ` This course carries 20.00 CIRO CE Professional Development credits for ${CIRO_CE.cycle}. ${CIRO_CE.disclaimer}` : '') },
         {
           q: 'Can I cancel?',
           a: selfPaced
@@ -137,10 +137,10 @@ export default function Course() {
     (ciro ? related[0] : pool.find((x) => (LEVEL_RANK[x.level] ?? 1) > (LEVEL_RANK[c.level] ?? 1)))
   const exam = EXAMS[c.slug]
   const careerTrack = trackOf(c.slug)
-  const credential = letter ? '20 PD credits' : 'Certificate'
+  const credential = letter ? '20 PD credits' : 'Q Academy certificate of completion'
   // Group live intakes are published for the career-track courses only (Appendix E).
   const intake = !selfPaced && careerTrack ? nextIntake() : null
-  const weeks = intake ? weeksFor(c.hours) : null
+  const startDates = intake ? upcomingIntakes() : ''
   // Prerequisites: the LMS list where there is one, otherwise a plain statement by level.
   const prereqs = requirements.length
     ? requirements
@@ -177,6 +177,7 @@ export default function Course() {
               </div>
               <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl">{c.name}</h1>
               {/certification/i.test(c.name) && <p className="mt-3 text-sm font-medium text-muted">Learners receive a Q Academy certificate of completion. This is not a professional designation.</p>}
+              {exam && !ciro && <p className="mt-3 max-w-[60ch] text-sm font-medium text-ink-2">{examStatement(exam)}</p>}
               {intro && <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ink-2">{intro}</p>}
               <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {(
@@ -354,20 +355,20 @@ export default function Course() {
                 {selfPaced
                   ? 'Get access as soon as you enrol and study on your own schedule.'
                   : intake
-                    ? `Next group intake: ${intake}${weeks ? `, about ${weeks} weeks at 4 live hours a week` : ''}. ${SCHEDULE} ${ONE_ON_ONE}`
+                    ? `Group start dates: ${startDates}. ${SCHEDULE} ${ONE_ON_ONE}`
                     : `Live online. An advisor confirms the start date and class times (Pacific Time) when you enrol. ${ONE_ON_ONE}`}
               </p>
               <p className="mt-3 text-sm text-muted">{DELIVERY[c.delivery]}</p>
             </div>
             <div className="rounded-2xl border border-line bg-surface p-6">
               <Certificate size={24} className="text-accent-text" />
-              <h3 className="mt-3 text-lg font-semibold">Course certificate</h3>
+              <h3 className="mt-3 text-lg font-semibold">Certificate of completion</h3>
               <p className="mt-1.5 leading-relaxed text-ink-2">
-                Complete the course to earn a Q Academy course certificate
+                Complete the course to earn a Q Academy certificate of completion
                 {letter
                   ? `. It is not a professional designation. The course carries 20.00 CIRO CE Professional Development credits for ${CIRO_CE.cycle}, subject to your sponsoring firm’s acceptance.`
                   : exam
-                    ? `. It prepares for the ${exam} exam. The exam is booked with the vendor and the exam fee is not included in the course price.`
+                    ? `. ${examStatement(exam)}`
                     : '.'}
               </p>
             </div>
@@ -411,9 +412,9 @@ export default function Course() {
             <h2 id="profile-h" className="text-2xl font-semibold tracking-tight">What you can show employers</h2>
             <ul className="mt-6 space-y-3">
               {[
-                [Certificate, 'Q Academy course certificate', 'Issued when you complete the course, with the course name and hours.'],
+                [Certificate, 'Q Academy certificate of completion', 'Issued when you complete the course, with the course name and hours.'],
                 ...(letter ? [[SealCheck, letter.badge, `20.00 Professional Development credits for Investment Dealer and Mutual Fund Dealer Approved Persons, ${CIRO_CE.cycle}, subject to your sponsoring firm’s acceptance.`] as const] : []),
-                ...(exam && !ciro ? [[Medal, 'Vendor exam', `Prepares for the ${exam} exam, booked and paid separately with the vendor.`] as const] : []),
+                ...(exam && !ciro ? [[Medal, `${exam} exam`, `${examPrepares(exam)} ${examFeeSeparate(exam)} ${examCertSeparate(exam)}`] as const] : []),
                 [LinkedinLogo, 'Add it to LinkedIn', 'List the certificate under Licences and certifications to show the skills on your profile.'],
               ].map(([Icon, t, d]) => (
                 <li key={t as string} className="flex gap-4 rounded-2xl border border-line bg-surface p-5">
@@ -474,21 +475,21 @@ export default function Course() {
           <div className="rounded-2xl border border-line bg-surface p-6 shadow-[0_24px_50px_-36px_rgba(12,35,64,0.5)]">
             <p className="text-sm text-muted">{c.price ? 'Course fee' : 'Price'}</p>
             <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">{cad(c.price)}</p>
-            <p className="mt-1 text-sm text-muted">{exam ? 'CAD, before tax. Vendor exam fee not included.' : 'CAD, before tax'}</p>
+            <p className="mt-1 text-sm text-muted">{exam ? `CAD, before tax. ${examFeeSeparate(exam)}` : 'CAD, before tax'}</p>
             <ul className="mt-5 space-y-2.5 border-t border-line pt-5 text-[15px] text-ink-2">
               <li className="flex justify-between gap-3"><span>Length</span><span className="font-medium text-ink">{hoursLabel(c.hours)}</span></li>
               <li className="flex justify-between gap-3"><span>Level</span><span className="font-medium text-ink">{c.level}</span></li>
               <li className="flex justify-between gap-3"><span>Delivery</span><span className="font-medium text-ink">{c.delivery}</span></li>
               {intake && <li className="flex justify-between gap-3"><span>Next intake</span><span className="text-right font-medium text-ink">{intake.replace(/^\w+, /, '')}</span></li>}
-              {weeks && <li className="flex justify-between gap-3"><span>Weeks</span><span className="text-right font-medium text-ink">About {weeks} weeks</span></li>}
-              <li className="flex justify-between gap-3"><span>Schedule</span><span className="text-right font-medium text-ink">{selfPaced ? 'Your own pace' : intake ? 'Sat mornings or Tue/Thu evenings (PT)' : 'Set with your advisor'}</span></li>
+              <li className="flex justify-between gap-3"><span>Schedule</span><span className="text-right font-medium text-ink">{selfPaced ? 'Your own pace' : intake ? SCHEDULE_SHORT : 'Set with your advisor'}</span></li>
               {letter && <li className="flex justify-between gap-3"><span>CIRO CE credits</span><span className="text-right font-medium text-ink">{ciro ? `${ciro.hours} hours · 20 PD credits` : '20 PD credits'}</span></li>}
               {exam && <li className="flex justify-between gap-3"><span>Prepares for</span><span className="text-right font-medium text-ink">{exam}</span></li>}
               {exam && (
                 <li className="flex justify-between gap-3">
                   <span>Exam fee</span>
                   <span className="text-right font-medium text-ink">
-                    Not included{examFeeLink(exam) && <> · <a href={examFeeLink(exam)!} target="_blank" rel="noopener noreferrer" className="text-accent-text underline underline-offset-4">vendor price</a></>}
+                    Not included. Book and pay for {examCode(exam)} directly with{' '}
+                    {examFeeLink(exam) ? <a href={examFeeLink(exam)!} target="_blank" rel="noopener noreferrer" className="text-accent-text underline underline-offset-4">{examBookWith(exam)}</a> : examBookWith(exam)}.
                   </span>
                 </li>
               )}

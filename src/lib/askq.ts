@@ -132,7 +132,7 @@ const TOPICS: Topic[] = [
   {
     test: /\b(certificate|certification|certified|exam|aws|azure|microsoft|comptia|cissp|ccsp|ceh|ec.?council|credential|accredited|accreditation)\b/,
     answer: () => ({
-      text: 'You receive a Q Academy certificate when you complete a course. Some courses prepare you for vendor exams, booked and paid separately, including AWS, Microsoft Azure, CompTIA, EC-Council and (ISC)², and we run a separate finance track.',
+      text: 'You receive a Q Academy certificate of completion when you finish a course. Some courses prepare for exams from AWS, Microsoft, CompTIA, EC-Council and ISC2. The exam fee is not part of the course fee: you book and pay for the exam directly with the provider, and the Q Academy certificate is separate from the provider’s certification. We also run a separate finance track.',
       links: [
         { label: 'AWS', to: '/courses?body=AWS' },
         { label: 'Microsoft', to: '/courses?body=Microsoft' },

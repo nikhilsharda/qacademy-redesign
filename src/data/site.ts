@@ -70,7 +70,7 @@ export const FAQ = [
   },
   {
     q: 'How long does it take to complete a course?',
-    a: 'Each course page shows the total hours and the length in weeks. For example, a 30-hour live course with 4 hours of class a week takes about 8 weeks. Self-paced courses move at your speed.',
+    a: 'Each course page shows the total hours. Live group courses run in a Saturday group (3 live hours a week) or an evening group on Tuesday and Thursday (4 live hours a week), so the length depends on the group you join. Your advisor confirms the dates when you enrol. Self-paced courses move at your speed.',
   },
   {
     q: 'Do you offer online learning?',

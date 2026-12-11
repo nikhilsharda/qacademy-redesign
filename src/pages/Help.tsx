@@ -19,15 +19,15 @@ export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
       { q: 'How are courses delivered?', a: 'All courses are online. Self-paced courses open on our learning platform as soon as you enrol. Live courses are taught by an instructor over Zoom in scheduled classes (Pacific Time), in a small group or one-on-one.' },
       { q: 'What do I need to take part?', a: 'You need a laptop or desktop (not a phone or tablet), an up-to-date Chrome or Edge browser and reliable internet. Live classes also need a webcam and microphone. Some software runs only on Windows, for example Power BI Desktop. The course page lists anything extra.' },
       { q: 'When does my course start?', a: 'Live group courses start on set dates, shown on each course page. One-on-one courses start within a week of enrolment, at times agreed with an advisor. Self-paced courses start as soon as you receive your access email.' },
-      { q: 'How long does a course take?', a: 'Each course page shows the total hours and the length in weeks. For example, a 30-hour live course with 4 hours of class a week takes about 8 weeks.' },
+      { q: 'How long does a course take?', a: 'Each course page shows the total hours. Live group courses run in a Saturday group (3 live hours a week) or an evening group on Tuesday and Thursday (4 live hours a week), so the length depends on the group you join. Your advisor confirms the dates when you enrol.' },
     ],
   },
   {
     title: 'Certificates and exams',
     items: [
       { q: 'Do I get a certificate?', a: 'Yes. You receive a Q Academy certificate of completion showing the course name and hours. It is not a vendor certification or a professional designation.' },
-      { q: 'Do courses prepare me for industry exams?', a: 'Some do. If a course prepares you for a vendor exam (for example Microsoft AZ-900 or PL-300, or AWS Certified Cloud Practitioner), the exam is named on the course page. You book the exam with the vendor. Passing is not guaranteed.' },
-      { q: 'Are exam fees included?', a: 'No, unless the course page says so. Exam fees are set by the vendor and paid directly to the vendor.' },
+      { q: 'Do courses prepare me for industry exams?', a: 'Some do. If a course prepares for an exam, such as Microsoft PL-300 or AZ-900, the course page says so. The exam fee is not part of the course fee: you book and pay for the exam directly with the exam provider, such as Microsoft. The Q Academy certificate of completion is separate from the provider’s certification. Passing is not guaranteed.' },
+      { q: 'Are exam fees included?', a: 'No. The exam fee is not part of the course fee. You book and pay for the exam directly with the exam provider, such as Microsoft for PL-300.' },
       { q: 'What about CIRO continuing education credit?', a: 'Courses marked “CIRO CE accredited” carry 20 Professional Development credits for Investment Dealer and Mutual Fund Dealer Approved Persons in CE Cycle 11 (2026–2027), subject to your sponsoring firm’s acceptance. They do not count toward Compliance credits. Check with your compliance team before you enrol.', link: { to: '/ciro', label: 'See the CIRO CE-accredited courses' } },
     ],
   },

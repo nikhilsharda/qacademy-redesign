@@ -5,7 +5,7 @@ import { CourseCard } from '../components/cards'
 import { TrackCard, TRACK_LOOK } from '../components/TrackCard'
 import EnquiryForm from '../components/EnquiryForm'
 import { START_HERE, TRACKS, trackBySlug } from '../data/tracks'
-import { EXAMS } from '../data/exams'
+import { EXAMS, examFeeSeparate, examPrepares } from '../data/exams'
 import { cad, coursePath, hoursLabel, useCatalog } from '../lib/catalog'
 import { useMeta } from '../lib/meta'
 
@@ -64,7 +64,7 @@ export function TrackPage() {
       </section>
       <Container className="py-16 sm:py-20">
         <h2 className="text-3xl font-semibold tracking-tight">The courses, in order</h2>
-        <p className="mt-2 text-ink-2">Prices are in Canadian dollars, before tax. Vendor exam fees are separate.</p>
+        <p className="mt-2 text-ink-2">Prices are in Canadian dollars, before tax. Exam fees are not part of the course fee.</p>
         <ol className="mt-8 space-y-4">
           {list.map((c, i) => (
             <li key={c.slug}>
@@ -73,7 +73,7 @@ export function TrackPage() {
                 <span>
                   <span className="block text-lg font-semibold group-hover:text-accent-text">{c.name}</span>
                   <span className="mt-1 block text-ink-2">{[c.level, c.delivery, hoursLabel(c.hours)].join(', ')}</span>
-                  {EXAMS[c.slug] && <span className="mt-1 block text-sm text-ink-2">Prepares for: {EXAMS[c.slug]}. Exam fee not included.</span>}
+                  {EXAMS[c.slug] && <span className="mt-1 block text-sm text-ink-2">{examPrepares(EXAMS[c.slug])} {examFeeSeparate(EXAMS[c.slug])}</span>}
                 </span>
                 <span className="flex items-center gap-3 font-semibold tabular-nums">{cad(c.price)} <ArrowRight size={18} weight="bold" className="text-accent-text" /></span>
               </Link>
