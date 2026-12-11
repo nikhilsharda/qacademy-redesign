@@ -84,7 +84,7 @@ writeFileSync(join(ROOT, 'docs/price-review.csv'), csv + '\n')
 
 const SITE = 'https://qacademy.ca'
 const today = new Date().toISOString().slice(0, 10)
-const statics = ['', 'courses', 'ciro', 'for-corporate', 'for-individuals', 'for-universities-colleges', 'about-us', 'instructors', 'life-at-qacademy', 'start-here', 'career-tracks', 'blog', 'contact-us', 'how-to-enrol', 'faq', 'become-an-instructor', 'become-a-partner', 'become-an-affiliate', 'terms-and-conditions', 'privacy-policy', 'cancellations-refund']
+const statics = ['', 'courses', 'ciro', 'for-corporate', 'for-individuals', 'for-universities-colleges', 'about-us', 'instructors', 'life-at-qacademy', 'careers', 'start-here', 'career-tracks', 'blog', 'contact-us', 'how-to-enrol', 'faq', 'become-an-instructor', 'become-a-partner', 'become-an-affiliate', 'terms-and-conditions', 'privacy-policy', 'cancellations-refund']
 const TRACKS = [...readFileSync(join(ROOT, 'src/data/tracks.ts'), 'utf8').matchAll(/^    slug: '([a-z0-9-]+)'/gm)].map((m) => m[1])
 const urls = [
   ...statics.map((p) => `${SITE}/${p}`),

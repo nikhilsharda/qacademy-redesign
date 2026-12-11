@@ -140,7 +140,7 @@ const worker = async () => {
       if (m) hits.push(`${u}: ${m[0]}`)
       if (r.over > 0) hits.push(`${u} scrolls sideways ${r.over}px`)
       ;(titles[r.title] ??= []).push(u)
-      for (const l of r.links) if (/^\/careers/.test(l) || (/qacademy\.tech/.test(l) && !/dashboard-2/.test(l))) hits.push(`${u} link ${l}`)
+      for (const l of r.links) if ((/qacademy\.tech/.test(l) && !/dashboard-2/.test(l))) hits.push(`${u} link ${l}`)
     } catch (e) {
       hits.push(`${u} ERROR ${e.message.slice(0, 220)}`)
     }
@@ -156,7 +156,7 @@ await go('/faq')
 const faq = await p.$$eval('main dt', (qs) => qs.map((q) => { const a = q.nextElementSibling; return a && a.tagName === 'DD' && a.checkVisibility() ? a.textContent.length : 0 }))
 ok('FAQ answers visible and filled', faq.length > 10 && faq.every((n) => n > 30), `${faq.length} questions`)
 await go('/careers')
-ok('careers hidden', /not|find|moved|exist/i.test(await p.textContent('#main h1')), await p.textContent('#main h1'))
+ok('careers live', /teaches/i.test(await p.textContent('#main h1')), await p.textContent('#main h1'))
 for (const [u, f] of [['/career-tracks/data-analyst', 'track'], ['/start-here', 'start'], ['/how-to-enrol', 'enrol'], ['/courses/data-engineering-on-microsoft-azure', 'course'], ['/ciro', 'ciro'], ['/', 'home']]) {
   await go(u)
   await p.waitForTimeout(500)

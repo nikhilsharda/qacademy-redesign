@@ -42,9 +42,9 @@ const HowToEnrol = lazy(() => import('./pages/Help').then((m) => ({ default: m.H
 const CheckoutSuccess = lazy(() => import('./pages/Cart').then((m) => ({ default: m.CheckoutSuccess })))
 const CheckoutFailed = lazy(() => import('./pages/Cart').then((m) => ({ default: m.CheckoutFailed })))
 
-// Careers is hidden until the open roles are confirmed (Neha). Set to true, and restore the footer and Life
-// page links, the sitemap entry and the vercel.json /careers/:slug rewrite, to bring it back.
-const CAREERS_LIVE = false
+// Careers went live again on 11 Dec 2026 with the role list from qacademy-careers/roles.js. Set to false, and remove
+// the footer and Life page links, the sitemap entry and the vercel.json /careers/:slug rewrite, to hide it.
+const CAREERS_LIVE = true
 
 // The artifact preview runs in a sandboxed frame where path URLs do not exist, so it routes in memory.
 const Router = import.meta.env.MODE === 'artifact' ? MemoryRouter : BrowserRouter

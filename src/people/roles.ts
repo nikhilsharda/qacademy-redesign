@@ -133,30 +133,6 @@ export const QA_ROLES: Role[] = [
     nice: ["Training in public administration, project management or grant writing", "Direct government contract experience in BC"]
   },
   {
-    id: "manager-ai-digital-programs",
-    title: "Manager, AI and Digital Workforce Programs",
-    team: "programs", location: "Vancouver, BC", country: "Canada", mode: "On-site", type: "Full-time",
-    experience: "5 to 8 years", posted: "2026-11-19",
-    summary: "Own the AI, IT, cloud and cybersecurity training catalogue, so what we sell is current, well taught and profitable.",
-    about: "You will be the product owner for our digital skills programs. You will find out which skills BC employers actually need, design or source programs to meet that need, build a bench of credentialed instructors, track completion and satisfaction, and protect margins.",
-    do: [
-      "Launch at least 2 new or revised programs each quarter, each backed by a business case and an employer pilot",
-      "Give the sales team a one-page sheet for every program in the catalogue",
-      "Review AI, cloud and cybersecurity content every 6 months",
-      "Keep at least two qualified instructors for every program, and observe each new instructor's first cohort",
-      "Hold completion at 80% or more and employer satisfaction at 4.2 out of 5 or more",
-      "Model margins and aim for 40% or more across the catalogue"
-    ],
-    bring: [
-      "5 to 8 years in digital skills training, instructional design or edtech product management, in a commercial setting",
-      "At least one industry certification in AI/ML, cybersecurity, cloud or digital project management",
-      "Experience recruiting and assessing technical instructors",
-      "Experience pricing training for employer (B2B) buyers",
-      "A bachelor's degree in computer science, IT, business technology, education or a related field"
-    ],
-    nice: ["Hands-on experience with an LMS such as Canvas, Moodle, TalentLMS or Docebo", "Graduate study in educational technology or learning design"]
-  },
-  {
     id: "manager-workplace-compliance-programs",
     title: "Manager, Workplace Skills and Compliance Programs",
     team: "programs", location: "Vancouver, BC", country: "Canada", mode: "On-site", type: "Full-time",

@@ -17,7 +17,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/career-tracks/:slug",
+      "source": "/(career-tracks|careers)/:slug",
       "destination": "/index.html"
     },
     {

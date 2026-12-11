@@ -16,6 +16,7 @@ const cols = [
       { label: 'About us', to: '/about-us' },
       { label: 'Our instructors', to: '/instructors' },
       { label: 'Life at Q Academy', to: '/life-at-qacademy' },
+      { label: 'Careers', to: '/careers' },
       { label: 'Blog', to: '/blog' },
       { label: 'Contact us', to: '/contact-us' },
       { label: 'How to enrol', to: '/how-to-enrol' },
